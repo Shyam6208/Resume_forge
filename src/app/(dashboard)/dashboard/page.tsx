@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DashboardClient } from "@/components/dashboard/DashboardClient";
+import { DashboardSidebar } from "@/components/navigation/DashboardSidebar";
 import type { Resume } from "@/types/resume.types";
 
 export const dynamic = "force-dynamic";
@@ -56,10 +57,12 @@ export default async function DashboardPage(props: {
   }
 
   return (
-    <DashboardClient
-      initialResumes={resumes}
-      userEmail={userEmail}
-      hasAdminError={hasAdminError}
-    />
+    <DashboardSidebar>
+      <DashboardClient
+        initialResumes={resumes}
+        userEmail={userEmail}
+        hasAdminError={hasAdminError}
+      />
+    </DashboardSidebar>
   );
 }

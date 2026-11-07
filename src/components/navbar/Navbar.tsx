@@ -13,6 +13,7 @@ import {
   Menu,
   X,
   ShieldCheck,
+  Map,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -43,7 +44,7 @@ export function Navbar() {
           }
         });
     } else {
-      setIsAdmin(false);
+      queueMicrotask(() => setIsAdmin(false));
     }
   }, [user?.id]);
 
@@ -96,6 +97,16 @@ export function Navbar() {
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   Dashboard
+                </Link>
+                <Link
+                  href="/career-roadmap"
+                  className="flex items-center gap-1.5 px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
+                >
+                  <Map className="w-4 h-4 text-cyan-400" />
+                  <span>Roadmaps</span>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 font-bold uppercase tracking-wider">
+                    New
+                  </span>
                 </Link>
                 {isAdmin && (
                   <Link
@@ -152,6 +163,18 @@ export function Navbar() {
                   >
                     <LayoutDashboard className="w-4 h-4" />
                     Dashboard
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => router.push("/career-roadmap")}
+                    className="flex items-center justify-between cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Map className="w-4 h-4 text-cyan-400" />
+                      <span>Career Roadmap</span>
+                    </div>
+                    <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 font-bold uppercase tracking-wider">
+                      New
+                    </span>
                   </DropdownMenuItem>
                   {isAdmin && (
                     <DropdownMenuItem
@@ -254,6 +277,19 @@ export function Navbar() {
                 >
                   <LayoutDashboard className="w-4 h-4" />
                   Dashboard
+                </Link>
+                <Link
+                  href="/career-roadmap"
+                  className="flex items-center justify-between px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <div className="flex items-center gap-2">
+                    <Map className="w-4 h-4 text-cyan-400" />
+                    <span>Career Roadmap</span>
+                  </div>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 font-bold uppercase tracking-wider">
+                    New
+                  </span>
                 </Link>
                 {isAdmin && (
                   <Link

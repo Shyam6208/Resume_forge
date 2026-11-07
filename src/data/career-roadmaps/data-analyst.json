@@ -1,0 +1,247 @@
+{
+  "id": "data-analyst",
+  "title": "Data Analyst",
+  "slug": "data-analyst",
+  "tagline": "Turn messy raw data into executive insights, predictive metrics, interactive BI dashboards, and strategic business decisions.",
+  "overview": "Data Analysts bridge the gap between complex datasets and strategic business execution. They extract, clean, model, and analyze data to uncover trends, optimize operations, and guide leadership decisions. A modern data analyst masters Advanced SQL, Python (Pandas/NumPy), statistical modeling, and modern BI visualization tools like Power BI and Tableau.",
+  "iconName": "BarChart3",
+  "category": "Data",
+  "difficulty": "Beginner Friendly",
+  "estimatedDuration": "5 - 7 Months (15 hrs/week)",
+  "averageSalary": {
+    "india": "₹5 - ₹16 LPA",
+    "us": "$75,000 - $130,000"
+  },
+  "targetRoles": [
+    "Junior Data Analyst",
+    "Business Intelligence (BI) Analyst",
+    "Product Data Analyst",
+    "SQL / Reporting Analyst"
+  ],
+  "requiredSkills": [
+    {
+      "category": "Data Extraction & Querying",
+      "skills": ["Advanced SQL (PostgreSQL / Snowflake)", "Window Functions & CTEs", "Data Warehousing Basics", "ETL Pipelines"]
+    },
+    {
+      "category": "Programming & Statistics",
+      "skills": ["Python (Pandas, NumPy)", "Descriptive & Inferential Stats", "Hypothesis Testing (A/B Testing)", "Jupyter Notebooks"]
+    },
+    {
+      "category": "BI & Data Visualization",
+      "skills": ["Power BI / DAX", "Tableau", "Matplotlib & Seaborn", "Executive Storytelling"]
+    },
+    {
+      "category": "Spreadsheets & Business",
+      "skills": ["Advanced Excel (XLOOKUP, Pivot Tables)", "KPI Modeling", "Financial & Cohort Analysis", "Stakeholder Communication"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "da-phase-1",
+      "title": "Phase 1: Advanced Excel & Business Statistics",
+      "level": "Beginner",
+      "duration": "5 - 6 Weeks",
+      "description": "Master spreadsheet modeling, business metrics, descriptive statistics, probability distributions, and exploratory data analysis.",
+      "topics": [
+        {
+          "id": "da-t1",
+          "title": "Advanced Excel for Business & Data Analysis",
+          "description": "XLOOKUP, INDEX/MATCH, Dynamic Arrays (FILTER, UNIQUE, SORT), Pivot Tables, Power Query data cleaning, and dynamic dashboard creation.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Dynamic Array Formulas", "Power Query ETL Cleaning", "Pivot Tables & Slicers", "Conditional Formatting & Modeling"],
+          "resources": [
+            { "title": "Microsoft Excel Documentation & Training", "url": "https://support.microsoft.com/en-us/excel", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "da-t2",
+          "title": "Descriptive Statistics & Probability for Analysts",
+          "description": "Mean, median, mode, variance, standard deviation, IQR, normal distribution, skewness, outliers detection, and probability basics.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Measures of Central Tendency", "Standard Deviation & Z-Scores", "Interquartile Range & Outlier Detection", "Normal Distribution"],
+          "resources": [
+            { "title": "Khan Academy: Statistics and Probability", "url": "https://www.khanacademy.org/math/statistics-probability", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "da-t3",
+          "title": "KPIs, Unit Economics & Business Metric Trees",
+          "description": "Understanding core SaaS and E-Commerce metrics: CAC, LTV, Churn Rate, MRR, Net Promoter Score, Conversion Funnels, and Cohort retention.",
+          "estimatedHours": 16,
+          "keyConcepts": ["CAC vs LTV Ratios", "Customer Churn & Retention Rates", "Cohort Analysis Matrices", "Conversion Funnel Drop-offs"],
+          "resources": [
+            { "title": "Andreessen Horowitz: 16 Startup Metrics", "url": "https://a16z.com/16-startup-metrics/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "da-p1",
+          "title": "E-Commerce Customer Retention & Cohort Dashboard (Excel)",
+          "difficulty": "Beginner",
+          "description": "An interactive Excel workbook tracking 50,000+ simulated customer transactions, generating monthly cohort retention heatmaps and CAC:LTV analysis.",
+          "keyFeatures": [
+            "Power Query automated pipeline cleaning messy raw transaction CSVs",
+            "Monthly cohort retention heatmap showing repeat purchase rates",
+            "Dynamic KPI cards with conditional format warning indicators",
+            "Executive summary sheet with actionable pricing and marketing recommendations"
+          ],
+          "techStack": ["Advanced Excel", "Power Query", "Pivot Tables"],
+          "resumeTip": "Quantify outcomes: identified 14% drop in Month-2 retention and modeled an estimated $45K recovery strategy."
+        }
+      ]
+    },
+    {
+      "id": "da-phase-2",
+      "title": "Phase 2: Advanced SQL & Data Warehousing",
+      "level": "Intermediate",
+      "duration": "6 - 8 Weeks",
+      "description": "Master SQL querying from simple joins to complex window functions, CTEs, subqueries, and database performance tuning.",
+      "topics": [
+        {
+          "id": "da-t4",
+          "title": "Relational Databases & Core SQL Queries",
+          "description": "SELECT, WHERE, GROUP BY, HAVING, ORDER BY, INNER/LEFT/RIGHT/FULL JOINs, UNION, and handling NULL values correctly.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Multi-Table Joins", "Aggregations with GROUP BY", "COALESCE & NULL Handling", "CASE WHEN Conditional Logic"],
+          "resources": [
+            { "title": "Mode Analytics SQL Tutorial", "url": "https://mode.com/sql-tutorial/", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "da-t5",
+          "title": "Advanced SQL: Window Functions & CTEs",
+          "description": "Common Table Expressions (WITH), recursive CTEs, ROW_NUMBER(), RANK(), DENSE_RANK(), NTILE(), LAG(), LEAD(), and moving averages over sliding windows.",
+          "estimatedHours": 28,
+          "keyConcepts": ["OVER (PARTITION BY ... ORDER BY)", "LAG & LEAD Period-over-Period Growth", "Running Totals & Moving Averages", "Modular CTE Pipeline"],
+          "resources": [
+            { "title": "PostgreSQL Window Functions Guide", "url": "https://www.postgresql.org/docs/current/tutorial-window.html", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "da-t6",
+          "title": "Data Warehousing Concepts & Star Schema",
+          "description": "OLTP vs OLAP, Fact and Dimension tables, Star and Snowflake schemas, Slowly Changing Dimensions (SCD), and data modeling basics.",
+          "estimatedHours": 18,
+          "keyConcepts": ["Fact vs Dimension Tables", "Star Schema Modeling", "OLAP Query Performance", "Data Integrity & Deduplication"],
+          "resources": [
+            { "title": "Snowflake Data Warehouse Fundamentals", "url": "https://docs.snowflake.com/en/user-guide/intro-key-concepts", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "da-p2",
+          "title": "SaaS Churn & Revenue Analytics SQL Engine",
+          "difficulty": "Intermediate",
+          "description": "A comprehensive SQL analysis script executed on PostgreSQL / BigQuery analyzing subscription renewals, calculating MoM MRR growth, and flagging high churn risks.",
+          "keyFeatures": [
+            "Window functions calculating running ARR and Month-over-Month growth rates",
+            "CTEs staging churn predictive features (usage drop-off, support ticket spikes)",
+            "Automated view definitions powering live reporting dashboards",
+            "Documented queries optimized with composite indexes and clean aliases"
+          ],
+          "techStack": ["PostgreSQL", "DBeaver", "SQL Window Functions", "CTEs"],
+          "resumeTip": "Highlight handling datasets with 500K+ records and optimizing query execution times by 40% with indexes and CTEs."
+        }
+      ]
+    },
+    {
+      "id": "da-phase-3",
+      "title": "Phase 3: Python for Analytics, BI Dashboards & A/B Testing",
+      "level": "Advanced",
+      "duration": "8 - 10 Weeks",
+      "description": "Analyze datasets with Python (Pandas/NumPy), build executive dashboards in Power BI / Tableau, and design statistically sound A/B tests.",
+      "topics": [
+        {
+          "id": "da-t7",
+          "title": "Python for Data Analysis: Pandas & NumPy",
+          "description": "DataFrames, Series, reading CSV/Excel/SQL, data cleaning (handling missing values, type casting), groupby operations, and merging/joining.",
+          "estimatedHours": 30,
+          "keyConcepts": ["Pandas DataFrame Manipulations", "Data Cleaning & Imputation", "NumPy Vectorized Operations", "Exporting Cleaned Data"],
+          "resources": [
+            { "title": "Pandas Documentation & Getting Started", "url": "https://pandas.pydata.org/docs/getting_started/index.html", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "da-t8",
+          "title": "Data Visualization: Seaborn, Matplotlib & Storytelling",
+          "description": "Creating distribution plots, scatter matrices, correlation heatmaps, box plots for anomaly detection, and visual communication principles.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Correlation Heatmaps", "Box Plots for Outliers", "Time Series Trend Lines", "Data Storytelling Principles"],
+          "resources": [
+            { "title": "Seaborn Official Gallery", "url": "https://seaborn.pydata.org/examples/index.html", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "da-t9",
+          "title": "Power BI & DAX / Tableau Interactive Dashboards",
+          "description": "Importing data, establishing relationships, writing DAX measures (CALCULATE, RELATED, SUMX), building drill-down visuals, and publishing reports.",
+          "estimatedHours": 28,
+          "keyConcepts": ["Power BI Data Modeling", "DAX Measures & Time Intelligence", "Interactive Cross-Filtering", "Executive Storytelling Canvas"],
+          "resources": [
+            { "title": "Microsoft Learn: Power BI Training", "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "da-t10",
+          "title": "A/B Testing & Statistical Hypothesis Testing",
+          "description": "Formulating null vs alternative hypotheses, p-values, significance levels (alpha=0.05), sample size calculation, statistical power, and t-tests / chi-squared tests.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Null vs Alternative Hypothesis", "P-Value & Significance (alpha)", "Type I & Type II Errors", "Two-Sample T-Tests"],
+          "resources": [
+            { "title": "Evan Miller: A/B Testing Sample Size Calculator", "url": "https://www.evanmiller.org/ab-testing/sample-size.html", "type": "cheatsheet", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "da-p3",
+          "title": "End-to-End Product Analytics & A/B Experimentation Suite",
+          "difficulty": "Advanced",
+          "description": "Complete analytics workflow: cleaning user event data with Python Pandas, running hypothesis tests to evaluate a checkout redesign, and publishing an executive Power BI dashboard.",
+          "keyFeatures": [
+            "Python Jupyter notebook with thorough EDA and statistical significance evaluation",
+            "Statistically robust A/B test analysis confirming a 4.2% lift in conversion with p < 0.01",
+            "Interactive Power BI dashboard with DAX time-intelligence metrics and scenario filters",
+            "One-page executive memo summarizing ROI and business decision recommendations"
+          ],
+          "techStack": ["Python", "Pandas", "SciPy", "Power BI", "DAX", "Jupyter"],
+          "resumeTip": "Frame the project around business impact: 'Analyzed 120K user experiment, yielding 4.2% conversion lift and informing executive launch decision.'"
+        }
+      ]
+    }
+  ],
+  "jobPrepChecklist": [
+    {
+      "id": "da-jp1",
+      "category": "Technical Interview",
+      "title": "Master Advanced SQL Live Coding Rounds",
+      "description": "Practice writing queries on the fly using window functions (DENSE_RANK, LAG, LEAD) and self-joins under interview time limits.",
+      "actionableTip": "Practice all 50 SQL questions on StrataScratch and LeetCode SQL 50 study plan."
+    },
+    {
+      "id": "da-jp2",
+      "category": "Technical Interview",
+      "title": "A/B Testing & Metrics Case Studies",
+      "description": "Prepare structured answers for product sense questions: 'If Uber rides dropped 10% in Chicago, how would you diagnose it?'",
+      "actionableTip": "Use the diagnostic framework: Verify Data -> Segment by Dimension (Device, Region, Time) -> External Factors -> Form Hypotheses."
+    },
+    {
+      "id": "da-jp3",
+      "category": "Resume & Portfolio",
+      "title": "Publish an Interactive Portfolio on GitHub / Tableau Public",
+      "description": "Include screenshots of dashboards, links to Tableau Public or Power BI web reports, and clean Jupyter Notebooks with Markdown narratives.",
+      "actionableTip": "Make sure your GitHub repository README has the executive business summary right at the top."
+    },
+    {
+      "id": "da-jp4",
+      "category": "Behavioral & Outreach",
+      "title": "Showcase Business Problem-Solving Mindset",
+      "description": "In behavioral interviews, avoid speaking purely about code. Emphasize how your analytical findings influenced stakeholder decisions.",
+      "actionableTip": "Use the STAR method: Situation, Task, Action (Analysis/Tool), Result (Revenue saved, metric improved)."
+    }
+  ]
+}
+

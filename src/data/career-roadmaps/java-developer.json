@@ -1,0 +1,258 @@
+{
+  "id": "java-developer",
+  "title": "Java Developer",
+  "slug": "java-developer",
+  "tagline": "Master modern Java 21, Spring Boot 3 microservices, enterprise relational databases, Kafka, and cloud architectures.",
+  "overview": "Java remains the backbone of global enterprise software, fintech, banking, and high-throughput systems. A modern Java developer leverages modern language features (Java 17/21 virtual threads, records, pattern matching), the Spring Boot 3 ecosystem, Hibernate/JPA, Apache Kafka, Docker containerization, and cloud deployment to engineer rock-solid backend services.",
+  "iconName": "Coffee",
+  "category": "Programming",
+  "difficulty": "Intermediate",
+  "estimatedDuration": "6 - 9 Months (15-20 hrs/week)",
+  "averageSalary": {
+    "india": "₹7 - ₹24 LPA",
+    "us": "$95,000 - $155,000"
+  },
+  "targetRoles": [
+    "Junior Java Developer",
+    "Spring Boot Microservices Engineer",
+    "Java Backend Software Engineer",
+    "Enterprise Applications Developer"
+  ],
+  "requiredSkills": [
+    {
+      "category": "Core Java",
+      "skills": ["Java 17/21 LTS", "OOP & Design Patterns", "Collections & Streams API", "Multithreading & Virtual Threads"]
+    },
+    {
+      "category": "Spring Ecosystem",
+      "skills": ["Spring Boot 3", "Spring Data JPA & Hibernate", "Spring Security & JWT", "Spring Cloud Microservices"]
+    },
+    {
+      "category": "Data & Messaging",
+      "skills": ["PostgreSQL / MySQL", "Redis Caching", "Apache Kafka / RabbitMQ", "Flyway DB Migrations"]
+    },
+    {
+      "category": "Testing & DevOps",
+      "skills": ["JUnit 5 & Mockito", "Docker Containerization", "Maven / Gradle", "AWS / Cloud Deployment"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "java-phase-1",
+      "title": "Phase 1: Modern Java Core & Object-Oriented Mastery",
+      "level": "Beginner",
+      "duration": "8 - 10 Weeks",
+      "description": "Master Java fundamentals, Object-Oriented Design principles (SOLID), collections, streams, exception handling, and modern Java 17/21 syntax.",
+      "topics": [
+        {
+          "id": "java-t1",
+          "title": "Java 17/21 Syntax, OOP & SOLID Principles",
+          "description": "Encapsulation, inheritance, polymorphism, abstraction, interfaces vs abstract classes, records, sealed classes, and pattern matching.",
+          "estimatedHours": 28,
+          "keyConcepts": ["SOLID Principles", "Java Records & Sealed Classes", "Pattern Matching", "Interface Default Methods"],
+          "resources": [
+            { "title": "Oracle Java Tutorials", "url": "https://docs.oracle.com/javase/tutorial/", "type": "doc", "isFree": true },
+            { "title": "Baeldung: Modern Java Features", "url": "https://www.baeldung.com/category/java/", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t2",
+          "title": "Collections Framework & Generics",
+          "description": "Deep understanding of List, Set, Map implementations (ArrayList, LinkedList, HashSet, HashMap, ConcurrentHashMap), internal hashing, and time complexity.",
+          "estimatedHours": 24,
+          "keyConcepts": ["HashMap Internal Working", "Comparable vs Comparator", "Generic Constraints & Wildcards", "Thread-Safe Collections"],
+          "resources": [
+            { "title": "Baeldung: Java Collections Guide", "url": "https://www.baeldung.com/java-collections", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t3",
+          "title": "Functional Programming with Streams & Lambdas",
+          "description": "Lambda expressions, Functional Interfaces (Predicate, Consumer, Function, Supplier), Stream operations (map, filter, reduce, collect), and Parallel Streams.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Streams Pipeline & Lazy Evaluation", "Collectors & GroupingBy", "Method References", "Optional Class Usage"],
+          "resources": [
+            { "title": "Oracle Stream API Guide", "url": "https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/package-summary.html", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t4",
+          "title": "Concurrency, Multithreading & Virtual Threads",
+          "description": "Thread lifecycles, Synchronization, Locks, ExecutorService, ThreadPools, CompletableFuture, and Java 21 Project Loom Virtual Threads.",
+          "estimatedHours": 26,
+          "keyConcepts": ["ExecutorService & ThreadPools", "CompletableFuture Async Pipeline", "Virtual Threads (Project Loom)", "Deadlock & Race Conditions"],
+          "resources": [
+            { "title": "Java Concurrency in Practice Guide", "url": "https://www.baeldung.com/java-concurrency", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "java-p1",
+          "title": "Concurrent Banking Transaction & Audit Engine (CLI)",
+          "difficulty": "Beginner",
+          "description": "A thread-safe simulated banking core managing multi-account transfers, concurrent balance updates, transaction locks, and CSV transaction statements.",
+          "keyFeatures": [
+            "Deadlock-free account-to-account money transfers using explicit reentrant locks",
+            "Multi-threaded audit log generator using ExecutorService and CompletableFuture",
+            "Functional data analysis with Java Streams (top spending categories, fee summaries)",
+            "Comprehensive JUnit 5 test suite with edge-case race condition tests"
+          ],
+          "techStack": ["Java 21", "Maven", "JUnit 5", "Concurrency API"],
+          "resumeTip": "Emphasize concurrency management, preventing race conditions, and clean OOP architecture."
+        }
+      ]
+    },
+    {
+      "id": "java-phase-2",
+      "title": "Phase 2: Spring Boot 3, JPA/Hibernate & REST APIs",
+      "level": "Intermediate",
+      "duration": "10 - 12 Weeks",
+      "description": "Build production-ready microservices using the Spring Boot 3 ecosystem, Spring Data JPA, Hibernate ORM, and Spring Security.",
+      "topics": [
+        {
+          "id": "java-t5",
+          "title": "Spring Boot 3 Core & Dependency Injection",
+          "description": "Inversion of Control (IoC), Beans lifecycle, ApplicationContext, Autowired, Component, Service, Repository annotations, and configuration profiles.",
+          "estimatedHours": 25,
+          "keyConcepts": ["IoC Container & Beans", "Application Properties & Profiles", "Spring Boot Starters & Auto-Config", "Actuator Monitoring"],
+          "resources": [
+            { "title": "Spring Boot Official Reference", "url": "https://docs.spring.io/spring-boot/docs/current/reference/html/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t6",
+          "title": "REST APIs with Spring MVC & Validation",
+          "description": "RestController, RequestMapping, path variables, request bodies, Jakarta Bean Validation (@NotNull, @Email), and global exception handling (@ControllerAdvice).",
+          "estimatedHours": 22,
+          "keyConcepts": ["RestController Best Practices", "Jakarta Validation", "@ControllerAdvice & Custom Exceptions", "Swagger / OpenAPI Docs"],
+          "resources": [
+            { "title": "Spring MVC Guide", "url": "https://spring.io/guides/gs/rest-service/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t7",
+          "title": "Spring Data JPA, Hibernate & Flyway",
+          "description": "Entity relationships (@OneToMany, @ManyToMany), Lazy vs Eager loading, Spring Data repositories, custom JPQL queries, and database migrations with Flyway.",
+          "estimatedHours": 30,
+          "keyConcepts": ["Entity Mappings & Cascades", "N+1 Query Problem & EntityGraph", "Flyway Database Versioning", "Transactional Boundaries"],
+          "resources": [
+            { "title": "Spring Data JPA Reference", "url": "https://docs.spring.io/spring-data/jpa/reference/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t8",
+          "title": "Spring Security 6 & JWT Authentication",
+          "description": "SecurityFilterChain, authentication providers, JWT token generation & validation filters, password encoders (BCrypt), and role-based route security.",
+          "estimatedHours": 26,
+          "keyConcepts": ["SecurityFilterChain Configuration", "Custom OncePerRequestFilter", "JWT Authentication Flow", "Method Security (@PreAuthorize)"],
+          "resources": [
+            { "title": "Spring Security Documentation", "url": "https://docs.spring.io/spring-security/reference/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "java-p2",
+          "title": "Enterprise Employee & Payroll Management Microservice",
+          "difficulty": "Intermediate",
+          "description": "A RESTful Spring Boot microservice managing company departments, employee profiles, automated salary calculations, role permissions, and audit trails.",
+          "keyFeatures": [
+            "JWT-secured endpoints with RBAC (Admin, Manager, Employee)",
+            "PostgreSQL database integration with Flyway version-controlled schema migrations",
+            "Automated PDF payslip generation and Excel reports",
+            "Integration tests using Testcontainers running real PostgreSQL in Docker"
+          ],
+          "techStack": ["Java 21", "Spring Boot 3", "Spring Data JPA", "PostgreSQL", "Flyway", "Testcontainers"],
+          "resumeTip": "Mention production-grade patterns: Testcontainers for realistic DB integration testing and Flyway for zero-downtime migrations."
+        }
+      ]
+    },
+    {
+      "id": "java-phase-3",
+      "title": "Phase 3: Microservices, Kafka, Docker & Cloud Scale",
+      "level": "Advanced",
+      "duration": "8 - 10 Weeks",
+      "description": "Scale your Java applications with event-driven architecture using Apache Kafka, Redis caching, Docker containerization, and AWS cloud deployment.",
+      "topics": [
+        {
+          "id": "java-t9",
+          "title": "Apache Kafka & Event-Driven Architecture",
+          "description": "Topics, Partitions, Producers, Consumers, Consumer Groups, Spring for Apache Kafka, message serialization, and idempotent message processing.",
+          "estimatedHours": 28,
+          "keyConcepts": ["Kafka Producer & Consumer Groups", "Partitioning & Ordering Guarantees", "Dead Letter Topics (DLT)", "Event-Driven Sagas"],
+          "resources": [
+            { "title": "Apache Kafka Documentation", "url": "https://kafka.apache.org/documentation/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t10",
+          "title": "Redis Caching in Spring Boot",
+          "description": "Spring Cache abstraction (@Cacheable, @CachePut, @CacheEvict), Redis template, TTL configurations, and cache invalidation strategies.",
+          "estimatedHours": 18,
+          "keyConcepts": ["@Cacheable & Key Generators", "Redis Serialization", "Cache Stampede Prevention", "Distributed Locks with Redisson"],
+          "resources": [
+            { "title": "Spring Data Redis Guide", "url": "https://docs.spring.io/spring-data/redis/reference/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "java-t11",
+          "title": "Dockerizing Spring Boot & Kubernetes Basics",
+          "description": "Writing optimized multi-stage Dockerfiles with Eclipse Temurin / GraalVM, Spring Boot layered JARs, docker-compose orchestration, and K8s manifests.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Layered JARs Docker Optimization", "Docker Compose Multi-Service", "Kubernetes Deployment & Service Specs", "Health Probes"],
+          "resources": [
+            { "title": "Spring Boot Docker Guide", "url": "https://spring.io/guides/topicals/spring-boot-docker/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "java-p3",
+          "title": "Event-Driven E-Commerce Order & Notification System",
+          "difficulty": "Advanced",
+          "description": "A distributed microservices architecture consisting of Order Service, Payment Service, and Notification Service communicating via Apache Kafka events.",
+          "keyFeatures": [
+            "Asynchronous event-driven order processing via Kafka topics with retry topics",
+            "Redis distributed caching cutting inventory lookup latency down to < 5ms",
+            "Resilience4j circuit breakers and fallbacks handling downstream payment failures",
+            "Docker-compose setup orchestrating Kafka, Zookeeper, Redis, and Postgres"
+          ],
+          "techStack": ["Java 21", "Spring Boot 3", "Apache Kafka", "Redis", "Resilience4j", "Docker"],
+          "resumeTip": "Highlight event-driven microservices decoupling, fault tolerance with circuit breakers, and sub-5ms caching performance."
+        }
+      ]
+    }
+  ],
+  "jobPrepChecklist": [
+    {
+      "id": "java-jp1",
+      "category": "Technical Interview",
+      "title": "Master Java Core & JVM Internals Questions",
+      "description": "Prepare in-depth explanations for JVM memory model (Heap, Metaspace, Stack), Garbage Collection algorithms (G1, ZGC), and HashMap collisions.",
+      "actionableTip": "Practice answering 'How does a HashMap work internally in Java 8+ with LinkedList and Red-Black Trees?'"
+    },
+    {
+      "id": "java-jp2",
+      "category": "Technical Interview",
+      "title": "Spring Boot & Hibernate Pitfalls",
+      "description": "Understand Spring Bean scopes, Transaction propagation levels (REQUIRED, REQUIRES_NEW), and resolving Hibernate LazyInitializationException & N+1.",
+      "actionableTip": "Be ready to demonstrate fixing N+1 queries using JOIN FETCH or @EntityGraph."
+    },
+    {
+      "id": "java-jp3",
+      "category": "DSA & Coding",
+      "title": "DSA Practice in Java Collections",
+      "description": "Practice tree traversal, graph algorithms, dynamic programming, and binary search using Java PriorityQueue, Deque, and ArrayList.",
+      "actionableTip": "Solve 80+ medium difficulty problems on LeetCode using standard Java idiomatic code."
+    },
+    {
+      "id": "java-jp4",
+      "category": "Resume & Portfolio",
+      "title": "Showcase Clean Code & Architecture Diagrams",
+      "description": "Provide architectural diagrams for your microservices projects in GitHub and showcase clean code adherence (Checkstyle/SonarQube).",
+      "actionableTip": "Include a Test Coverage badge (>80%) from JaCoCo in your primary repository README."
+    }
+  ]
+}
+

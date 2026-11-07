@@ -1,0 +1,258 @@
+{
+  "id": "python-developer",
+  "title": "Python Developer",
+  "slug": "python-developer",
+  "tagline": "Build high-speed asynchronous APIs with FastAPI, data-driven web apps with Django, background workers with Celery, and automated workflows.",
+  "overview": "Python is one of the most versatile and demanded programming languages in the world, dominating backend web development, automation scripting, data engineering, and AI integration. A modern Python developer writes clean, type-hinted code, designs lightning-fast async REST APIs using FastAPI, builds robust applications with Django, manages async queues with Celery, and packages apps in Docker.",
+  "iconName": "Terminal",
+  "category": "Programming",
+  "difficulty": "Beginner Friendly",
+  "estimatedDuration": "6 - 8 Months (15 hrs/week)",
+  "averageSalary": {
+    "india": "₹6 - ₹20 LPA",
+    "us": "$90,000 - $150,000"
+  },
+  "targetRoles": [
+    "Junior Python Developer",
+    "FastAPI / Backend Engineer",
+    "Django Web Developer",
+    "Python Automation & Cloud Engineer"
+  ],
+  "requiredSkills": [
+    {
+      "category": "Core Python",
+      "skills": ["Python 3.12+ Syntax", "OOP & Design Patterns", "Type Hints & Pydantic", "Asyncio & Coroutines"]
+    },
+    {
+      "category": "Frameworks",
+      "skills": ["FastAPI", "Django & Django REST Framework", "SQLAlchemy / Django ORM", "Alembic Migrations"]
+    },
+    {
+      "category": "Data & Queues",
+      "skills": ["PostgreSQL", "Redis Caching", "Celery Task Queue", "BeautifulSoup & Playwright"]
+    },
+    {
+      "category": "DevOps & Quality",
+      "skills": ["PyTest & Mocking", "Docker & Compose", "Git & GitHub Actions", "Poetry / uv Package Manager"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "py-phase-1",
+      "title": "Phase 1: Modern Python Core, OOP & Scripting",
+      "level": "Beginner",
+      "duration": "6 - 8 Weeks",
+      "description": "Master clean Python syntax, object-oriented programming, modern type hinting, file handling, and package management with uv or Poetry.",
+      "topics": [
+        {
+          "id": "py-t1",
+          "title": "Python 3.12+ Fundamentals & Data Structures",
+          "description": "Lists, tuples, sets, dictionaries, list/dict comprehensions, generator expressions, iterators, and the collections module (defaultdict, Counter).",
+          "estimatedHours": 22,
+          "keyConcepts": ["List/Dict Comprehensions", "Generators & Yield", "Collections Module", "Virtual Environments & uv/Poetry"],
+          "resources": [
+            { "title": "Official Python Tutorial", "url": "https://docs.python.org/3/tutorial/", "type": "doc", "isFree": true },
+            { "title": "Real Python Tutorials", "url": "https://realpython.com/", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t2",
+          "title": "OOP in Python & Advanced Magic Methods",
+          "description": "Classes, inheritance, encapsulation, polymorphism, dunder methods (__init__, __str__, __repr__, __getitem__), properties, and dataclasses.",
+          "estimatedHours": 24,
+          "keyConcepts": ["Dunder / Magic Methods", "Dataclasses & Pydantic Basics", "Inheritance & Super()", "@property & Decorators"],
+          "resources": [
+            { "title": "Real Python: OOP in Python", "url": "https://realpython.com/python3-object-oriented-programming/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t3",
+          "title": "Modern Type Hints, Static Checking & Decorators",
+          "description": "Writing type annotations (Union, Optional, TypedDict, Generics), checking with Mypy, and building custom function decorators with args/kwargs.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Typing Module & Mypy", "Function & Class Decorators", "Context Managers (with statement)", "Error & Exception Hierarchies"],
+          "resources": [
+            { "title": "Python Typing Documentation", "url": "https://docs.python.org/3/library/typing.html", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t4",
+          "title": "Asynchronous Programming with Asyncio",
+          "description": "Understanding cooperative multitasking, async/await keywords, tasks, gathering coroutines with asyncio.gather, and preventing event loop blocking.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Coroutines & Tasks", "asyncio.gather & wait", "Event Loop Mechanics", "Async Context Managers"],
+          "resources": [
+            { "title": "Real Python: Async IO in Python", "url": "https://realpython.com/async-io-python/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "py-p1",
+          "title": "Automated Web Scraper & Multi-Source CLI Aggregator",
+          "difficulty": "Beginner",
+          "description": "An asynchronous command-line tool that concurrently scrapes tech job postings from multiple websites, validates schema with Pydantic, and exports CSV/JSON summaries.",
+          "keyFeatures": [
+            "Concurrent HTTP scraping with httpx and BeautifulSoup",
+            "Data validation and normalization using Pydantic models",
+            "Command-line interface with interactive progress bars using Rich / Click",
+            "Export cleanly formatted CSV, JSON, and terminal summary tables"
+          ],
+          "techStack": ["Python 3.12", "Httpx", "Asyncio", "BeautifulSoup4", "Pydantic", "Rich"],
+          "resumeTip": "Demonstrate async I/O concurrency that executes 10x faster than synchronous scraping scripts."
+        }
+      ]
+    },
+    {
+      "id": "py-phase-2",
+      "title": "Phase 2: FastAPI, PostgreSQL & Async ORM",
+      "level": "Intermediate",
+      "duration": "8 - 10 Weeks",
+      "description": "Build high-throughput REST APIs with FastAPI, relational databases with SQLAlchemy 2.0 (async), and secure JWT authentication.",
+      "topics": [
+        {
+          "id": "py-t5",
+          "title": "FastAPI Architecture & Dependency Injection",
+          "description": "FastAPI routes, request validation with Pydantic v2, dependency injection system (Depends), response models, and automatic OpenAPI interactive docs.",
+          "estimatedHours": 28,
+          "keyConcepts": ["FastAPI Depends() System", "Pydantic v2 Serialization", "Status Codes & HTTP Exceptions", "Interactive Swagger & ReDoc"],
+          "resources": [
+            { "title": "FastAPI Official Documentation", "url": "https://fastapi.tiangolo.com/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t6",
+          "title": "SQLAlchemy 2.0 (Async) & Alembic Migrations",
+          "description": "Async session management, declarative models, relationships, select queries, joins, and tracking database schema changes with Alembic migrations.",
+          "estimatedHours": 26,
+          "keyConcepts": ["AsyncSession & Engine", "Declarative ORM Mappings", "Alembic Auto-Generated Migrations", "Query Optimization"],
+          "resources": [
+            { "title": "SQLAlchemy 2.0 Documentation", "url": "https://docs.sqlalchemy.org/en/20/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t7",
+          "title": "JWT Auth, Passlib Hashing & Role Permissions",
+          "description": "Implementing OAuth2 password bearer flow, password hashing with bcrypt, issuing signed JWT tokens, and protecting endpoints with dependency gates.",
+          "estimatedHours": 20,
+          "keyConcepts": ["OAuth2PasswordBearer", "Bcrypt Password Salting", "JWT Payload Encoding & Expiry", "Current User Dependency"],
+          "resources": [
+            { "title": "FastAPI Security & Auth Tutorial", "url": "https://fastapi.tiangolo.com/tutorial/security/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t8",
+          "title": "Automated Testing with PyTest & HTTPX AsyncClient",
+          "description": "PyTest fixtures, conftest.py configuration, mocking external services, testing async endpoints with HTTPX AsyncClient, and measuring test coverage.",
+          "estimatedHours": 20,
+          "keyConcepts": ["PyTest Fixtures & Scopes", "AsyncClient Endpoint Testing", "Mocking Third-Party APIs", "Pytest-cov Reporting"],
+          "resources": [
+            { "title": "PyTest Official Documentation", "url": "https://docs.pytest.org/en/stable/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "py-p2",
+          "title": "Production-Grade SaaS API with Async SQLAlchemy & Auth",
+          "difficulty": "Intermediate",
+          "description": "A RESTful backend providing user authentication, organization workspaces, document uploads, and granular permission enforcement.",
+          "keyFeatures": [
+            "FastAPI with 100% async database transactions via AsyncSession and asyncpg",
+            "Alembic version-controlled migrations for PostgreSQL tables",
+            "JWT authentication with role checks (Admin, Member, Guest)",
+            "Automated PyTest test suite with 90%+ code coverage executing in CI"
+          ],
+          "techStack": ["Python 3.12", "FastAPI", "SQLAlchemy 2.0", "PostgreSQL", "Pydantic v2", "PyTest"],
+          "resumeTip": "Emphasize asynchronous performance benchmarks and clean repository/service design pattern."
+        }
+      ]
+    },
+    {
+      "id": "py-phase-3",
+      "title": "Phase 3: Celery Workers, Redis, Docker & Production",
+      "level": "Advanced",
+      "duration": "8 - 10 Weeks",
+      "description": "Scale Python apps with asynchronous distributed background workers, Redis caching, Docker containerization, and production cloud deployments.",
+      "topics": [
+        {
+          "id": "py-t9",
+          "title": "Celery Distributed Task Queue & Redis Broker",
+          "description": "Setting up Celery with Redis broker, task retries with backoff, Celery Beat periodic scheduling, task progress tracking, and Flower monitoring.",
+          "estimatedHours": 26,
+          "keyConcepts": ["Celery Task Execution Lifecycle", "Celery Beat Scheduled Tasks", "Redis as Broker & Result Backend", "Worker Concurrency Pools"],
+          "resources": [
+            { "title": "Celery Project Documentation", "url": "https://docs.celeryq.dev/en/stable/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t10",
+          "title": "Redis Caching & Fast Rate Limiting",
+          "description": "Integrating Redis for response caching, rate limiting API endpoints with slowapi / redis-py, and cache invalidation strategies.",
+          "estimatedHours": 18,
+          "keyConcepts": ["Redis String & Hash Operations", "FastAPI Response Caching", "API Rate Limiting with SlowAPI", "Pub/Sub Messaging"],
+          "resources": [
+            { "title": "Redis-py Documentation", "url": "https://redis-py.readthedocs.io/en/stable/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "py-t11",
+          "title": "Docker, Poetry / uv & Cloud Deployment",
+          "description": "Writing lightweight Python Dockerfiles with multi-stage builds, non-root users, docker-compose for multi-service environments, and AWS / Railway deployment.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Non-Root User Docker Security", "Docker Compose Multi-Container", "Uvicorn Gunicorn Worker Processors", "Healthcheck Endpoints"],
+          "resources": [
+            { "title": "FastAPI in Docker Guide", "url": "https://fastapi.tiangolo.com/deployment/docker/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "py-p3",
+          "title": "Distributed Asynchronous Job Dispatcher & Report Generator",
+          "difficulty": "Advanced",
+          "description": "A background task processing system that generates heavy analytical reports, exports PDFs/Excels, uploads to S3, and notifies users via email webhooks.",
+          "keyFeatures": [
+            "FastAPI endpoint returning instant 202 Accepted status with task tracking ID",
+            "Celery distributed workers executing PDF generation without blocking web thread",
+            "Flower dashboard for real-time worker monitoring and failure alerts",
+            "Single docker-compose orchestration launching API, Redis, Celery worker, and DB"
+          ],
+          "techStack": ["FastAPI", "Celery", "Redis", "PostgreSQL", "Docker", "Flower", "ReportLab"],
+          "resumeTip": "Highlight decoupling long-running jobs from HTTP requests, resulting in sub-50ms API response times."
+        }
+      ]
+    }
+  ],
+  "jobPrepChecklist": [
+    {
+      "id": "py-jp1",
+      "category": "Technical Interview",
+      "title": "Master Python Core & Internals Questions",
+      "description": "Be ready to answer questions on GIL (Global Interpreter Lock), mutable default arguments, pass-by-object-reference, memory management, and generators.",
+      "actionableTip": "Practice explaining why `def append_to(item, target=[])` causes insidious shared state bugs."
+    },
+    {
+      "id": "py-jp2",
+      "category": "DSA & Coding",
+      "title": "Algorithms & Problem Solving in Python",
+      "description": "Master Python standard libraries: bisect, heapq, itertools, collections.deque for solving LeetCode problems cleanly and idiomatically.",
+      "actionableTip": "Solve 75 curated problems from Grind 75 using Pythonic one-liners where appropriate."
+    },
+    {
+      "id": "py-jp3",
+      "category": "System Design",
+      "title": "API Design & Asynchronous Architecture",
+      "description": "Practice designing scalable notification systems, web scraping crawlers, and asynchronous task execution engines.",
+      "actionableTip": "Focus on idempotency, rate limiting, and handling third-party webhook retries gracefully."
+    },
+    {
+      "id": "py-jp4",
+      "category": "Resume & Portfolio",
+      "title": "Publish Well-Documented Repositories on GitHub",
+      "description": "Include type hints everywhere, maintain a clean pyproject.toml, add GitHub Actions test badges, and deploy live Swagger docs.",
+      "actionableTip": "Provide 1-command setup via `docker compose up` in all your project README files."
+    }
+  ]
+}
+

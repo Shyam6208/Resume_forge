@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase/client";
-import { User, LayoutDashboard, UserCheck, LogOut, ChevronDown, ShieldCheck } from "lucide-react";
+import { User, LayoutDashboard, UserCheck, LogOut, ChevronDown, ShieldCheck, Map } from "lucide-react";
 
 export function UserMenu() {
   const { user, signOut } = useAuth();
@@ -138,6 +138,20 @@ export function UserMenu() {
           >
             <LayoutDashboard className="w-4 h-4 text-cyan-400" />
             <span>Dashboard</span>
+          </Link>
+
+          <Link
+            href="/career-roadmap"
+            onClick={() => setIsOpen(false)}
+            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-foreground/70 hover:text-foreground hover:bg-white/[0.04] transition-colors"
+          >
+            <div className="flex items-center gap-2.5">
+              <Map className="w-4 h-4 text-cyan-400" />
+              <span>Career Roadmap</span>
+            </div>
+            <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-cyan-500/20 text-cyan-300 font-bold uppercase tracking-wider">
+              New
+            </span>
           </Link>
 
           {isAdmin && (

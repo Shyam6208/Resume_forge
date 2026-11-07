@@ -1,0 +1,268 @@
+{
+  "id": "backend-developer",
+  "title": "Backend Developer",
+  "slug": "backend-developer",
+  "tagline": "Design high-performance APIs, robust database architectures, microservices, and scalable cloud systems.",
+  "overview": "Backend developers build and maintain the server-side logic, database architectures, authentication systems, and cloud infrastructure that power modern digital products. A modern backend engineer understands API design, relational and NoSQL databases, caching strategies, distributed messaging, containerization, and system design principles.",
+  "iconName": "Server",
+  "category": "Backend",
+  "difficulty": "Intermediate",
+  "estimatedDuration": "6 - 9 Months (15-20 hrs/week)",
+  "averageSalary": {
+    "india": "₹7 - ₹22 LPA",
+    "us": "$95,000 - $160,000"
+  },
+  "targetRoles": [
+    "Junior Backend Engineer",
+    "Node.js / Express Developer",
+    "API & Cloud Services Engineer",
+    "Software Engineer - Backend"
+  ],
+  "requiredSkills": [
+    {
+      "category": "Languages & Runtimes",
+      "skills": ["JavaScript / TypeScript", "Node.js (LTS)", "Python / Go Basics"]
+    },
+    {
+      "category": "Databases & Caching",
+      "skills": ["PostgreSQL & Relational Modeling", "Redis Caching", "Prisma / TypeORM", "MongoDB (NoSQL)"]
+    },
+    {
+      "category": "APIs & Security",
+      "skills": ["RESTful API Standards", "OAuth 2.0 & JWT", "Rate Limiting & CORS", "Input Validation (Zod)"]
+    },
+    {
+      "category": "DevOps & Scale",
+      "skills": ["Docker & Containers", "Message Queues (RabbitMQ/Kafka)", "AWS / Cloud Hosting", "CI/CD & Monitoring"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "be-phase-1",
+      "title": "Phase 1: Backend Fundamentals & Server Architecture",
+      "level": "Beginner",
+      "duration": "6 - 8 Weeks",
+      "description": "Learn how the internet works under the hood, master Node.js event-driven architecture, and build robust RESTful APIs.",
+      "topics": [
+        {
+          "id": "be-t1",
+          "title": "Internet Protocols, HTTP/HTTPS & Networking",
+          "description": "Deep understanding of IP, TCP/UDP, DNS, HTTP verbs, status codes, headers, TLS/SSL certificates, and request/response lifecycles.",
+          "estimatedHours": 18,
+          "keyConcepts": ["HTTP Verbs & Status Codes", "TCP Handshake", "DNS Resolution", "CORS & Security Headers"],
+          "resources": [
+            { "title": "MDN: HTTP Overview", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t2",
+          "title": "Node.js Runtime & Asynchronous Event Loop",
+          "description": "V8 engine, libuv, call stack, microtask vs macrotask queues, streams, buffers, file system operations, and process management.",
+          "estimatedHours": 25,
+          "keyConcepts": ["Event Loop Phases", "Streams & Buffers", "fs & path Modules", "Child Processes & Worker Threads"],
+          "resources": [
+            { "title": "Node.js Official Documentation", "url": "https://nodejs.org/docs/latest/api/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t3",
+          "title": "RESTful API Design & Express.js / Fastify",
+          "description": "Building modular APIs, custom middleware, global error handling, route validation with Zod, and API documentation with Swagger / OpenAPI.",
+          "estimatedHours": 28,
+          "keyConcepts": ["Controller-Service Pattern", "Middleware Chaining", "Zod Validation", "OpenAPI Specification"],
+          "resources": [
+            { "title": "Express.js Guide", "url": "https://expressjs.com/en/guide/routing.html", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t4",
+          "title": "Authentication & Authorization (JWT, Cookies & OAuth)",
+          "description": "Secure password hashing with argon2/bcrypt, stateless JWTs vs stateful sessions, HTTP-only secure cookies, and role-based access control (RBAC).",
+          "estimatedHours": 22,
+          "keyConcepts": ["Argon2 Password Hashing", "JWT Refresh Token Rotation", "HttpOnly Cookies & CSRF", "RBAC / Permissions"],
+          "resources": [
+            { "title": "OWASP Authentication Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", "type": "cheatsheet", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p1",
+          "title": "Secure Multi-Tenant Auth & User Management API",
+          "difficulty": "Beginner",
+          "description": "A production-ready authentication service supporting user signup, email verification simulation, JWT access & refresh token rotation, and RBAC.",
+          "keyFeatures": [
+            "Password hashing with salt rounds and validation rules",
+            "Access tokens (short-lived) + Refresh tokens stored in DB with revocation",
+            "Role-based middleware protecting admin vs standard user endpoints",
+            "Rate limiting on login attempts to prevent brute-force attacks"
+          ],
+          "techStack": ["Node.js", "Express", "TypeScript", "Zod", "PostgreSQL"],
+          "resumeTip": "Emphasize security hardening: rate limiting, token revocation lists, and OWASP compliance."
+        }
+      ]
+    },
+    {
+      "id": "be-phase-2",
+      "title": "Phase 2: Databases, ORMs & Caching Strategies",
+      "level": "Intermediate",
+      "duration": "8 - 10 Weeks",
+      "description": "Master relational database schema design, transactions, indexing for query speed, and caching with Redis.",
+      "topics": [
+        {
+          "id": "be-t5",
+          "title": "PostgreSQL & Relational Data Modeling",
+          "description": "Normal forms (1NF-3NF), primary/foreign keys, joins, aggregation, subqueries, indexes (B-Tree, GIN), EXPLAIN ANALYZE, and migrations.",
+          "estimatedHours": 32,
+          "keyConcepts": ["ACID Transactions", "B-Tree Indexes", "EXPLAIN Query Plans", "Database Migrations"],
+          "resources": [
+            { "title": "PostgreSQL Official Tutorial", "url": "https://www.postgresql.org/docs/current/tutorial.html", "type": "doc", "isFree": true },
+            { "title": "Use The Index, Luke (SQL Indexing Guide)", "url": "https://use-the-index-luke.com/", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t6",
+          "title": "Prisma ORM & Type-Safe Database Access",
+          "description": "Schema definitions, relation queries, transactions, seed scripts, performance optimization, and avoiding N+1 query problems.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Prisma Client & Schema", "N+1 Query Resolution", "Interactive Transactions", "Database Introspection"],
+          "resources": [
+            { "title": "Prisma Documentation", "url": "https://www.prisma.io/docs", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t7",
+          "title": "High-Speed Caching & In-Memory Storage with Redis",
+          "description": "Redis data structures (strings, hashes, sets, sorted sets), Cache-Aside pattern, TTL expiration, cache invalidation, and session storage.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Cache-Aside Pattern", "TTL & Eviction Policies", "Redis Pub/Sub", "Distributed Locks"],
+          "resources": [
+            { "title": "Redis University & Documentation", "url": "https://redis.io/docs/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t8",
+          "title": "API Testing, Mocking & Automated Unit Tests",
+          "description": "Testing controllers, services, and integration flows using Jest / Vitest and Supertest with automated in-memory or containerized databases.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Unit vs Integration Tests", "Supertest API Assertions", "Test Database Fixtures", "CI Test Workflows"],
+          "resources": [
+            { "title": "Supertest API Testing Guide", "url": "https://github.com/ladjs/supertest", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p2",
+          "title": "High-Throughput E-Commerce Inventory & Checkout Engine",
+          "difficulty": "Intermediate",
+          "description": "A transactional backend engine managing product stock, concurrent checkout locks with Redis, order processing, and payment webhook verification.",
+          "keyFeatures": [
+            "PostgreSQL ACID transactions preventing double-spending / inventory oversell",
+            "Redis caching layer reducing DB read load by up to 80%",
+            "Stripe webhook handler with idempotency keys and signature validation",
+            "Comprehensive integration test suite with 85%+ code coverage"
+          ],
+          "techStack": ["Node.js", "TypeScript", "PostgreSQL", "Prisma", "Redis", "Supertest"],
+          "resumeTip": "Quantify outcomes: prevented race conditions with row-level locks and Redis distributed locking."
+        }
+      ]
+    },
+    {
+      "id": "be-phase-3",
+      "title": "Phase 3: System Design, Scalability & Microservices",
+      "level": "Advanced",
+      "duration": "8 - 10 Weeks",
+      "description": "Scale beyond a single monolithic server with Docker, asynchronous background workers, message brokers, and architectural design patterns.",
+      "topics": [
+        {
+          "id": "be-t9",
+          "title": "Docker, Containerization & Microservices Architecture",
+          "description": "Writing Dockerfiles, multi-stage builds, docker-compose for multi-container development, networking, and volume persistence.",
+          "estimatedHours": 25,
+          "keyConcepts": ["Multi-stage Dockerfiles", "Docker Compose Multi-Container", "Container Networking", "Image Optimization"],
+          "resources": [
+            { "title": "Docker Getting Started Tutorial", "url": "https://docs.docker.com/get-started/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t10",
+          "title": "Message Brokers & Background Processing (RabbitMQ / BullMQ)",
+          "description": "Asynchronous job queues, worker processes, event-driven architectures, retries with exponential backoff, and dead-letter queues (DLQ).",
+          "estimatedHours": 28,
+          "keyConcepts": ["Message Queues vs Pub/Sub", "BullMQ Redis Workers", "Dead Letter Queues", "At-Least-Once Delivery"],
+          "resources": [
+            { "title": "BullMQ Guide for Node.js", "url": "https://docs.bullmq.io/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t11",
+          "title": "System Design & Distributed Scalability Patterns",
+          "description": "Load balancers, horizontal vs vertical scaling, database sharding/read replicas, CDN caching, CAP theorem, and rate-limiting algorithms (Token Bucket).",
+          "estimatedHours": 30,
+          "keyConcepts": ["Horizontal Scaling & Load Balancing", "Database Read Replicas", "CAP Theorem Tradeoffs", "Token Bucket Rate Limiting"],
+          "resources": [
+            { "title": "System Design Primer by Donne Martin", "url": "https://github.com/donnemartin/system-design-primer", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "be-t12",
+          "title": "Cloud Infrastructure, Logging & Observability",
+          "description": "Deploying containerized apps to AWS ECS / Render, structured logging with Pino / Winston, health checks, and metrics tracking.",
+          "estimatedHours": 18,
+          "keyConcepts": ["Cloud VPS & Managed DBs", "Structured JSON Logging", "Liveness & Readiness Probes", "APM Monitoring"],
+          "resources": [
+            { "title": "AWS Architecture Center", "url": "https://aws.amazon.com/architecture/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "be-p3",
+          "title": "Distributed Media Processing & Transcoding Pipeline",
+          "difficulty": "Advanced",
+          "description": "An asynchronous video/audio processing pipeline that uploads large files to S3/Cloudinary, queues background jobs, transcodes, and sends webhooks.",
+          "keyFeatures": [
+            "Presigned URLs for direct client uploads to object storage",
+            "BullMQ + Redis background worker pool handling CPU-heavy processing",
+            "WebSocket server sending real-time progress updates to connected clients",
+            "Fully dockerized setup with docker-compose for one-command local runs"
+          ],
+          "techStack": ["Node.js", "TypeScript", "BullMQ", "Redis", "PostgreSQL", "Docker", "S3"],
+          "resumeTip": "Highlight decoupled asynchronous architecture and handling high concurrency without blocking the main event loop."
+        }
+      ]
+    }
+  ],
+  "jobPrepChecklist": [
+    {
+      "id": "be-jp1",
+      "category": "Technical Interview",
+      "title": "Master Database Query Optimization & Indexing",
+      "description": "Be ready to explain how B-Tree indexes work, when an index is ignored, composite index ordering, and how to debug slow queries with EXPLAIN ANALYZE.",
+      "actionableTip": "Practice writing complex multi-table SQL queries with window functions and CTEs on LeetCode Database section."
+    },
+    {
+      "id": "be-jp2",
+      "category": "System Design",
+      "title": "Whiteboard System Design Case Studies",
+      "description": "Practice designing scalable systems: URL shortener (TinyURL), Rate Limiter, Notification Service, or Twitter/Instagram feed.",
+      "actionableTip": "Follow the 4-step framework: Scope Requirements, Capacity Estimation, High-Level Architecture, Deep Dives."
+    },
+    {
+      "id": "be-jp3",
+      "category": "DSA & Coding",
+      "title": "Algorithms & Data Structures for Backend",
+      "description": "Focus on Hash Maps, Trees, Graphs (BFS/DFS), Queues, and Concurrency patterns.",
+      "actionableTip": "Solve 75 curated questions from NeetCode 75 or Blind 75 in your primary backend language."
+    },
+    {
+      "id": "be-jp4",
+      "category": "Resume & Portfolio",
+      "title": "Deploy API with Swagger / Postman Documentation",
+      "description": "Ensure your featured project has an interactive Swagger UI or Postman Collection link right at the top of the repository README.",
+      "actionableTip": "Include architecture diagrams created with Excalidraw or Mermaid in your repository docs."
+    }
+  ]
+}
+

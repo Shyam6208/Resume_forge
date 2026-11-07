@@ -131,45 +131,52 @@ export function AdminUsersClient() {
   };
 
   // ── Data Fetching ────────────────────────────────────────────
-  const fetchUsers = useCallback(async () => {
-    setLoadingState("loading");
-    setErrorMessage("");
-
-    try {
-      const params = new URLSearchParams({
-        page: String(page),
-        pageSize: String(PAGE_SIZE),
-      });
-      if (debouncedSearch.trim()) {
-        params.set("search", debouncedSearch.trim());
-      }
-
-      const res = await fetch(`/api/admin/users?${params.toString()}`);
-
-      if (res.status === 401 || res.status === 403) {
-        throw new Error("Unauthorized");
-      }
-
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Failed to load users");
-      }
-
-      const data: UsersApiResponse = await res.json();
-      setUsers(data.users);
-      setTotalCount(data.totalCount);
-      setLoadingState("loaded");
-    } catch (err: unknown) {
-      console.error("Fetch users error:", err);
-      const msg = err instanceof Error ? err.message : "Unable to load users.";
-      setErrorMessage(msg);
-      setLoadingState("error");
-    }
-  }, [page, debouncedSearch]);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   useEffect(() => {
-    fetchUsers();
-  }, [fetchUsers]);
+    let isCancelled = false;
+    async function loadUsers() {
+      try {
+        const params = new URLSearchParams({
+          page: String(page),
+          pageSize: String(PAGE_SIZE),
+        });
+        if (debouncedSearch.trim()) {
+          params.set("search", debouncedSearch.trim());
+        }
+
+        const res = await fetch(`/api/admin/users?${params.toString()}`);
+
+        if (res.status === 401 || res.status === 403) {
+          throw new Error("Unauthorized");
+        }
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.error || "Failed to load users");
+        }
+
+        const data: UsersApiResponse = await res.json();
+        if (!isCancelled) {
+          setUsers(data.users);
+          setTotalCount(data.totalCount);
+          setLoadingState("loaded");
+        }
+      } catch (err: unknown) {
+        if (!isCancelled) {
+          console.error("Fetch users error:", err);
+          const msg = err instanceof Error ? err.message : "Unable to load users.";
+          setErrorMessage(msg);
+          setLoadingState("error");
+        }
+      }
+    }
+
+    loadUsers();
+    return () => {
+      isCancelled = true;
+    };
+  }, [page, debouncedSearch, refreshTrigger]);
 
   // ── Modal Handlers ───────────────────────────────────────────
   const handleViewDetails = (user: AdminUser) => {
@@ -245,7 +252,10 @@ export function AdminUsersClient() {
         <h2 className="text-2xl font-bold text-foreground mb-2">Unable to load users.</h2>
         <p className="text-muted-foreground max-w-md mb-8 whitespace-pre-wrap">{errorMessage}</p>
         <button
-          onClick={fetchUsers}
+          onClick={() => {
+            setLoadingState("loading");
+            setRefreshTrigger((p) => p + 1);
+          }}
           className="px-6 py-2.5 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-sm font-bold rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]"
         >
           Try Again

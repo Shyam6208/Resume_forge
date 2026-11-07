@@ -1,0 +1,273 @@
+{
+  "id": "frontend-developer",
+  "title": "Frontend Developer",
+  "slug": "frontend-developer",
+  "tagline": "Master modern web user interfaces, responsive design, React 19, Next.js, and web performance.",
+  "overview": "Frontend developers build the visual and interactive parts of websites and web applications that users directly interact with. In 2026, a world-class frontend engineer combines deep fundamentals in HTML/CSS/JavaScript with modern component architectures (React, Next.js), TypeScript type safety, design systems (Tailwind CSS), and web performance optimization.",
+  "iconName": "Layout",
+  "category": "Frontend",
+  "difficulty": "Beginner Friendly",
+  "estimatedDuration": "6 - 8 Months (15 hrs/week)",
+  "averageSalary": {
+    "india": "₹6 - ₹18 LPA",
+    "us": "$85,000 - $145,000"
+  },
+  "targetRoles": [
+    "Junior Frontend Developer",
+    "React / Next.js Engineer",
+    "UI/UX Frontend Engineer",
+    "Web Application Developer"
+  ],
+  "requiredSkills": [
+    {
+      "category": "Core Languages",
+      "skills": ["HTML5 Semantic Elements", "Modern CSS3 & Flexbox/Grid", "JavaScript (ES6+)", "TypeScript"]
+    },
+    {
+      "category": "Frameworks & Libraries",
+      "skills": ["React 19", "Next.js App Router", "Tailwind CSS", "Zustand / Redux Toolkit"]
+    },
+    {
+      "category": "Tools & Quality",
+      "skills": ["Git & GitHub", "Vite", "ESLint & Prettier", "Chrome DevTools", "Jest & React Testing Library"]
+    },
+    {
+      "category": "Performance & Deployment",
+      "skills": ["Core Web Vitals", "Lighthouse Optimization", "Vercel / Netlify", "REST & GraphQL APIs"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "fe-phase-1",
+      "title": "Phase 1: Web Fundamentals & Modern JavaScript",
+      "level": "Beginner",
+      "duration": "6 - 8 Weeks",
+      "description": "Establish an unshakeable foundation in semantic HTML, modern responsive CSS layouts, and vanilla JavaScript programming.",
+      "topics": [
+        {
+          "id": "fe-t1",
+          "title": "Semantic HTML5 & Web Accessibility (a11y)",
+          "description": "Understand proper semantic tags (<main>, <article>, <section>, <nav>), forms, accessibility attributes (ARIA), and SEO fundamentals.",
+          "estimatedHours": 18,
+          "keyConcepts": ["Semantic Tags", "ARIA Roles", "Form Validation", "Meta & OpenGraph Tags"],
+          "resources": [
+            { "title": "MDN: Semantic HTML", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Semantics", "type": "doc", "isFree": true },
+            { "title": "W3C Web Accessibility Initiative", "url": "https://www.w3.org/WAI/fundamentals/accessibility-intro/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t2",
+          "title": "Modern CSS3: Flexbox, Grid & Responsive Design",
+          "description": "Master modern responsive design patterns without framework reliance, media queries, CSS variables, and layout systems.",
+          "estimatedHours": 24,
+          "keyConcepts": ["Flexbox Alignment", "CSS Grid Areas", "Clamp & Responsive Units", "Mobile-First Design"],
+          "resources": [
+            { "title": "A Complete Guide to Flexbox (CSS-Tricks)", "url": "https://css-tricks.com/snippets/css/a-guide-to-flexbox/", "type": "cheatsheet", "isFree": true },
+            { "title": "A Complete Guide to CSS Grid (CSS-Tricks)", "url": "https://css-tricks.com/snippets/css/complete-guide-grid/", "type": "cheatsheet", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t3",
+          "title": "JavaScript ES6+ Deep Dive & DOM Manipulation",
+          "description": "Core JavaScript: variables (let/const), arrow functions, destructuring, spread/rest, promises, async/await, closures, and the Event Loop.",
+          "estimatedHours": 35,
+          "keyConcepts": ["Event Loop & Async", "Promises & Fetch API", "Array Higher-Order Methods", "Closures & Scope"],
+          "resources": [
+            { "title": "JavaScript.info — Modern JS Tutorial", "url": "https://javascript.info/", "type": "course", "isFree": true },
+            { "title": "MDN JavaScript Guide", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t4",
+          "title": "Git, GitHub & Terminal Workflow",
+          "description": "Essential version control commands, branching workflows, pull requests, resolving merge conflicts, and GitHub collaboration.",
+          "estimatedHours": 12,
+          "keyConcepts": ["git branch & merge", "Pull Requests", "Commit Conventions", "SSH & Git Config"],
+          "resources": [
+            { "title": "Pro Git Book (Free)", "url": "https://git-scm.com/book/en/v2", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p1",
+          "title": "Responsive Product Landing Page with Dark/Light Theme",
+          "difficulty": "Beginner",
+          "description": "Build a responsive product landing page with mobile hamburger drawer, CSS custom property themes, and accessible form validations.",
+          "keyFeatures": [
+            "100% responsive across mobile, tablet, and widescreen",
+            "Theme switcher toggle stored in localStorage",
+            "Accessible contact/newsletter form with regex validation",
+            "Interactive FAQ accordion written in pure vanilla JS"
+          ],
+          "techStack": ["HTML5", "Modern CSS", "JavaScript ES6"],
+          "resumeTip": "Emphasize responsive layout implementation, zero external CSS dependencies, and 100/100 Lighthouse accessibility score."
+        }
+      ]
+    },
+    {
+      "id": "fe-phase-2",
+      "title": "Phase 2: React 19, TypeScript & Modern Styling",
+      "level": "Intermediate",
+      "duration": "8 - 10 Weeks",
+      "description": "Transition from vanilla web development to production-grade component architecture using React 19, TypeScript, and Tailwind CSS.",
+      "topics": [
+        {
+          "id": "fe-t5",
+          "title": "TypeScript Fundamentals for Frontend",
+          "description": "Type annotations, interfaces vs type aliases, generics, union types, narrowing, and typing React props, state, and event handlers.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Interfaces & Types", "Generics in Functions", "React.FC & ComponentProps", "Strict Null Checks"],
+          "resources": [
+            { "title": "TypeScript Handbook (Official)", "url": "https://www.typescriptlang.org/docs/handbook/intro.html", "type": "doc", "isFree": true },
+            { "title": "Total TypeScript Tutorials", "url": "https://www.totaltypescript.com/tutorials", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t6",
+          "title": "React 19 Architecture & Hooks",
+          "description": "Component lifecycle, useState, useEffect, useMemo, useCallback, useRef, custom hooks, and React 19 actions & use hook.",
+          "estimatedHours": 35,
+          "keyConcepts": ["Custom Hooks", "React 19 Actions", "Component Re-render Optimization", "Context API"],
+          "resources": [
+            { "title": "React Official Documentation (react.dev)", "url": "https://react.dev/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t7",
+          "title": "Tailwind CSS & Component Design Systems",
+          "description": "Utility-first styling, responsive prefixes, dark mode variants, arbitrary values, and building reusable shadcn/ui style components.",
+          "estimatedHours": 18,
+          "keyConcepts": ["Tailwind v4 Setup", "Variant Modifiers", "Compound Components", "Design Tokens"],
+          "resources": [
+            { "title": "Tailwind CSS Docs", "url": "https://tailwindcss.com/docs", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t8",
+          "title": "State Management with Zustand & TanStack Query",
+          "description": "Global client state with Zustand and server state management (caching, deduplication, background revalidation) with TanStack Query.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Zustand Store Slices", "Query Caching & Invalidation", "Optimistic Updates", "Loading & Error States"],
+          "resources": [
+            { "title": "Zustand Documentation", "url": "https://docs.pmnd.rs/zustand/getting-started/introduction", "type": "doc", "isFree": true },
+            { "title": "TanStack Query Docs", "url": "https://tanstack.com/query/latest", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p2",
+          "title": "Interactive Kanban / Task Management Board",
+          "difficulty": "Intermediate",
+          "description": "A feature-rich Trello-style board with drag-and-drop, persistent state, priority tagging, and fuzzy search filtering.",
+          "keyFeatures": [
+            "Drag and drop cards across columns using dnd-kit",
+            "State persistence with Zustand + LocalStorage / Supabase",
+            "Search and multi-tag filtering with instant UI feedback",
+            "Strict TypeScript with zero any types across all components"
+          ],
+          "techStack": ["React 19", "TypeScript", "Tailwind CSS", "Zustand", "dnd-kit"],
+          "resumeTip": "Highlight complex UI state management, accessible keyboard drag-and-drop, and optimistic UI rendering."
+        }
+      ]
+    },
+    {
+      "id": "fe-phase-3",
+      "title": "Phase 3: Next.js App Router, Performance & Production",
+      "level": "Advanced",
+      "duration": "8 - 10 Weeks",
+      "description": "Build full-fledged production applications with Next.js, Core Web Vitals, automated testing, and CI/CD deployment.",
+      "topics": [
+        {
+          "id": "fe-t9",
+          "title": "Next.js App Router & Server Components (RSC)",
+          "description": "Server vs Client components, file-based routing, parallel & intercepting routes, Server Actions, streaming with Suspense.",
+          "estimatedHours": 30,
+          "keyConcepts": ["React Server Components", "Server Actions", "Streaming & Suspense", "Route Handlers / API"],
+          "resources": [
+            { "title": "Next.js App Router Documentation", "url": "https://nextjs.org/docs/app", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t10",
+          "title": "Web Performance, SEO & Core Web Vitals",
+          "description": "Mastering Largest Contentful Paint (LCP), Interaction to Next Paint (INP), Cumulative Layout Shift (CLS), image optimization, and bundle analysis.",
+          "estimatedHours": 20,
+          "keyConcepts": ["LCP & CLS Optimization", "Dynamic Imports & Code Splitting", "Font & Image Optimization", "Bundle Analysis"],
+          "resources": [
+            { "title": "web.dev: Core Web Vitals", "url": "https://web.dev/explore/learn-core-web-vitals", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t11",
+          "title": "Frontend Testing: Unit, Integration & E2E",
+          "description": "Writing tests with Vitest / Jest, testing user interactions with React Testing Library, and end-to-end tests with Playwright.",
+          "estimatedHours": 25,
+          "keyConcepts": ["Component Testing", "Mocking API Requests (MSW)", "E2E User Flows with Playwright", "Test Coverage"],
+          "resources": [
+            { "title": "React Testing Library Docs", "url": "https://testing-library.com/docs/react-testing-library/intro/", "type": "doc", "isFree": true },
+            { "title": "Playwright Official Docs", "url": "https://playwright.dev/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fe-t12",
+          "title": "Production Deployment & CI/CD",
+          "description": "Setting up GitHub Actions for linting and test runs, deploying to Vercel/Cloudflare, environment variable management, and error monitoring.",
+          "estimatedHours": 15,
+          "keyConcepts": ["GitHub Actions Workflows", "Vercel Preview Deployments", "Environment Security", "Sentry Error Tracking"],
+          "resources": [
+            { "title": "GitHub Actions Documentation", "url": "https://docs.github.com/en/actions", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "fe-p3",
+          "title": "Full-Stack SaaS Analytics Dashboard with Auth & Charts",
+          "difficulty": "Advanced",
+          "description": "Production-ready web analytics dashboard featuring authentication, real-time data visual charts, CSV export, and responsive dark mode.",
+          "keyFeatures": [
+            "Next.js App Router with Server-Side Rendering and streaming",
+            "Interactive charts with Chart.js / Recharts with timeframe filters",
+            "Supabase Auth with session refresh and protected routes",
+            "95+ Lighthouse score across Performance, SEO, and Accessibility"
+          ],
+          "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Chart.js", "Supabase", "Playwright"],
+          "resumeTip": "Feature this prominently on your portfolio with live link, GitHub repo, test badges, and Lighthouse performance report."
+        }
+      ]
+    }
+  ],
+  "jobPrepChecklist": [
+    {
+      "id": "fe-jp1",
+      "category": "Resume & Portfolio",
+      "title": "Build a Live Portfolio with Real Projects",
+      "description": "Deploy at least 3 polished projects with live URLs, clean responsive UI, and well-documented GitHub READMEs.",
+      "actionableTip": "Include live demo links, Lighthouse scores, and short GIF previews in your project READMEs."
+    },
+    {
+      "id": "fe-jp2",
+      "category": "DSA & Coding",
+      "title": "Master Frontend Coding Challenges",
+      "description": "Practice JavaScript polyfills (map, filter, reduce, debounce, throttle, Promise.all) and DOM manipulation challenges.",
+      "actionableTip": "Solve at least 40 frontend challenges on platforms like GreatFrontEnd or BFE.dev."
+    },
+    {
+      "id": "fe-jp3",
+      "category": "Technical Interview",
+      "title": "Deep Dive into React & Browser Internals",
+      "description": "Be ready to explain Reconciliation, Fiber tree, Event bubbling/capturing, Critical Rendering Path, and Web Vitals.",
+      "actionableTip": "Practice whiteboard explanations of how the browser parses HTML, constructs DOM/CSSOM, and paints pixels."
+    },
+    {
+      "id": "fe-jp4",
+      "category": "Behavioral & Outreach",
+      "title": "LinkedIn Optimization & Recruiter Outreach",
+      "description": "Craft a high-converting headline, showcase featured projects, and reach out directly to tech leads with customized notes.",
+      "actionableTip": "Connect with 5 hiring managers or senior frontend engineers weekly with personalized project insights."
+    }
+  ]
+}
+

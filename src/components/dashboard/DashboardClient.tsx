@@ -23,6 +23,7 @@ import {
   Upload,
   Briefcase,
   ShieldAlert,
+  Map,
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -158,14 +159,12 @@ export function DashboardClient({
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col">
-      {/* Dashboard Top Header */}
-      <header className="sticky top-0 z-30 w-full h-16 bg-background/90 backdrop-blur border-b border-white/[0.06] px-4 sm:px-8 flex items-center justify-between">
+      {/* Dashboard Top Header (Desktop only - mobile header is handled by DashboardSidebar) */}
+      <header className="hidden md:flex sticky top-0 z-30 w-full h-16 bg-background/90 backdrop-blur border-b border-white/[0.06] px-4 sm:px-8 items-center justify-between">
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2 group" title="Go to Home Page">
-            <span className="font-black text-base text-foreground tracking-tight">
-              Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
-            </span>
-          </Link>
+          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+            Workspace / Resumes
+          </span>
         </div>
 
         <div className="flex items-center gap-3">
@@ -227,6 +226,17 @@ export function DashboardClient({
               New
             </span>
           </button>
+
+          <Link
+            href="/career-roadmap"
+            className="px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-muted-foreground hover:text-cyan-300 transition-all flex items-center gap-2 group"
+          >
+            <Map className="w-4 h-4 text-cyan-400 group-hover:rotate-12 transition-transform" />
+            <span>Career Roadmap</span>
+            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold uppercase tracking-wider border border-cyan-500/30">
+              New
+            </span>
+          </Link>
         </div>
       </div>
 

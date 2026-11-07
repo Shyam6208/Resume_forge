@@ -1,0 +1,247 @@
+{
+  "id": "fullstack-developer",
+  "title": "Full Stack Developer",
+  "slug": "fullstack-developer",
+  "tagline": "Build complete, production-ready web applications from pixel-perfect UI to scalable cloud backend and database systems.",
+  "overview": "Full Stack developers possess end-to-end expertise across user interfaces, client state, server logic, database design, API integrations, and cloud deployments. A modern full stack engineer can take an idea from napkin sketch to a deployed, revenue-generating SaaS product with Next.js, TypeScript, PostgreSQL, and modern cloud primitives.",
+  "iconName": "Layers",
+  "category": "Full Stack",
+  "difficulty": "Intermediate",
+  "estimatedDuration": "8 - 12 Months (20 hrs/week)",
+  "averageSalary": {
+    "india": "₹8 - ₹25 LPA",
+    "us": "$100,000 - $165,000"
+  },
+  "targetRoles": [
+    "Full Stack Software Engineer",
+    "Next.js / TypeScript Full Stack Developer",
+    "SaaS Product Engineer",
+    "Full Stack Web Developer"
+  ],
+  "requiredSkills": [
+    {
+      "category": "Frontend Core",
+      "skills": ["React 19 & Next.js", "TypeScript", "Tailwind CSS", "Zustand & React Hook Form"]
+    },
+    {
+      "category": "Backend Core",
+      "skills": ["Node.js / Server Actions", "PostgreSQL & Prisma", "REST & Server-Sent Events", "Redis Caching"]
+    },
+    {
+      "category": "Auth & Billing",
+      "skills": ["Supabase Auth / NextAuth", "Stripe Checkout & Webhooks", "Role-Based Access Control", "File Storage (S3 / Cloudinary)"]
+    },
+    {
+      "category": "DevOps & Tooling",
+      "skills": ["Docker", "Git & GitHub Actions", "Vercel / Cloudflare", "Playwright & Vitest"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "fs-phase-1",
+      "title": "Phase 1: Unified TypeScript & Frontend Mastery",
+      "level": "Beginner",
+      "duration": "8 - 10 Weeks",
+      "description": "Establish total fluency in TypeScript across the entire stack, paired with modern responsive UI and component design in React 19.",
+      "topics": [
+        {
+          "id": "fs-t1",
+          "title": "Full-Stack TypeScript Architecture",
+          "description": "Sharing types between frontend and backend, zod schema validation, generics, Discriminated Unions, and strict type safety.",
+          "estimatedHours": 25,
+          "keyConcepts": ["End-to-End Type Safety", "Zod Validation Schemas", "Shared DTOs", "Generics & Utility Types"],
+          "resources": [
+            { "title": "TypeScript Official Handbook", "url": "https://www.typescriptlang.org/docs/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fs-t2",
+          "title": "Modern React 19, Hooks & State Patterns",
+          "description": "Component hierarchies, controlled vs uncontrolled forms, custom hooks, context, memoization, and Zustand global state stores.",
+          "estimatedHours": 32,
+          "keyConcepts": ["React 19 Core Hooks", "Custom Reusable Hooks", "Zustand Store Slices", "Complex Form Management"],
+          "resources": [
+            { "title": "React.dev Documentation", "url": "https://react.dev", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fs-t3",
+          "title": "Tailwind CSS Design Systems & Headless UI",
+          "description": "Building design systems with Tailwind CSS, base-ui / Radix headless accessible primitives, responsive styling, and dark mode tokens.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Design Tokens & CSS Variables", "Accessible Modals & Menus", "Dark Theme Optimization", "Micro-Interactions"],
+          "resources": [
+            { "title": "Tailwind CSS Docs", "url": "https://tailwindcss.com/docs", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p1",
+          "title": "Interactive Multi-Step Form & Document Generator",
+          "difficulty": "Beginner",
+          "description": "A dynamic multi-step form wizard with real-time preview, draft auto-saving to local storage, and client-side PDF export.",
+          "keyFeatures": [
+            "Zod-validated multi-step wizard with step navigation",
+            "Real-time visual preview reflecting user inputs synchronously",
+            "Auto-save state with rollback and reset functionality",
+            "Accessible keyboard navigation and mobile-first responsive layout"
+          ],
+          "techStack": ["React 19", "TypeScript", "Tailwind CSS", "React Hook Form", "Zod"],
+          "resumeTip": "Demonstrate handling complex client-side state, form validations, and zero runtime errors."
+        }
+      ]
+    },
+    {
+      "id": "fs-phase-2",
+      "title": "Phase 2: Full-Stack Next.js, Databases & Auth",
+      "level": "Intermediate",
+      "duration": "10 - 12 Weeks",
+      "description": "Bridge frontend and backend using Next.js App Router, Server Components, Server Actions, PostgreSQL, and Supabase / NextAuth.",
+      "topics": [
+        {
+          "id": "fs-t4",
+          "title": "Next.js 15 App Router & React Server Components",
+          "description": "Hybrid server/client architecture, Server Actions for mutations, parallel/intercepting routes, dynamic segment matching, and caching semantics.",
+          "estimatedHours": 35,
+          "keyConcepts": ["Server Components vs Client Components", "Server Actions & Mutations", "Data Caching & Revalidation", "Streaming with Suspense"],
+          "resources": [
+            { "title": "Next.js App Router Guide", "url": "https://nextjs.org/docs/app", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fs-t5",
+          "title": "Relational Databases: PostgreSQL & Supabase",
+          "description": "SQL schema design, foreign keys, cascade deletes, Row Level Security (RLS) policies, indexes, and full-text search.",
+          "estimatedHours": 30,
+          "keyConcepts": ["PostgreSQL Schema Design", "Row Level Security (RLS)", "Database Migrations", "Realtime Subscriptions"],
+          "resources": [
+            { "title": "Supabase PostgreSQL Guide", "url": "https://supabase.com/docs/guides/database", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fs-t6",
+          "title": "Authentication, Session Security & Middleware",
+          "description": "OAuth (Google / GitHub), magic links, JWT vs DB sessions, Next.js Edge middleware route protection, and RBAC authorization.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Edge Middleware Auth Checks", "Protected Route Redirects", "Session Token Refresh", "Role Gates (Admin/User)"],
+          "resources": [
+            { "title": "Supabase SSR Auth Documentation", "url": "https://supabase.com/docs/guides/auth/server-side", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fs-t7",
+          "title": "Stripe Payments & Webhook Architecture",
+          "description": "Implementing Stripe Checkout, subscription billing, customer portal, webhook verification, and handling failed payments gracefully.",
+          "estimatedHours": 24,
+          "keyConcepts": ["Stripe Checkout Sessions", "Webhook Signature Verification", "Idempotency Handling", "Subscription Tier Lifecycle"],
+          "resources": [
+            { "title": "Stripe Documentation: Subscriptions", "url": "https://stripe.com/docs/billing/subscriptions/overview", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p2",
+          "title": "Full-Stack SaaS Platform with Tiered Subscriptions",
+          "difficulty": "Intermediate",
+          "description": "A production SaaS app featuring Supabase Auth, PostgreSQL with RLS, Stripe recurring subscriptions, dashboard analytics, and CSV exports.",
+          "keyFeatures": [
+            "Complete authentication with Google OAuth and email login",
+            "Stripe webhook integration managing Free, Pro, and Enterprise tiers",
+            "Protected dashboard routes enforced via Next.js middleware",
+            "Fast database queries protected with PostgreSQL Row Level Security"
+          ],
+          "techStack": ["Next.js App Router", "TypeScript", "PostgreSQL", "Supabase", "Stripe", "Tailwind CSS"],
+          "resumeTip": "Mention production deployment, revenue-ready billing flow, and zero vulnerability audit."
+        }
+      ]
+    },
+    {
+      "id": "fs-phase-3",
+      "title": "Phase 3: Real-Time Systems, DevOps & Scaling",
+      "level": "Advanced",
+      "duration": "8 - 10 Weeks",
+      "description": "Elevate your projects to enterprise standards with Docker containers, Redis caching, real-time WebSockets, automated CI/CD, and system design.",
+      "topics": [
+        {
+          "id": "fs-t8",
+          "title": "Redis Caching, Rate Limiting & Background Jobs",
+          "description": "Accelerating Next.js apps with Redis caching, Upstash rate limiting for API endpoints, and asynchronous queue workers.",
+          "estimatedHours": 24,
+          "keyConcepts": ["Upstash Redis Integration", "Sliding Window Rate Limiting", "Background Worker Queues", "Cache Busting"],
+          "resources": [
+            { "title": "Upstash Redis Documentation", "url": "https://docs.upstash.com/redis", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fs-t9",
+          "title": "Real-Time Collaboration & WebSockets",
+          "description": "Building real-time experiences using WebSockets, Server-Sent Events (SSE), or Supabase Realtime presence channels.",
+          "estimatedHours": 22,
+          "keyConcepts": ["WebSockets vs SSE vs Polling", "Real-Time Presence Tracking", "Optimistic State Reconciliation", "Connection Reconnection"],
+          "resources": [
+            { "title": "MDN: WebSockets API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "fs-t10",
+          "title": "Docker, GitHub Actions CI/CD & Cloud Deployment",
+          "description": "Multi-stage Docker builds, automated test pipelines in GitHub Actions, preview environments, and production deployment on Vercel/AWS.",
+          "estimatedHours": 25,
+          "keyConcepts": ["Docker Containerization", "Automated Pull Request CI", "Environment Variable Security", "Health Check Monitoring"],
+          "resources": [
+            { "title": "GitHub Actions for Next.js", "url": "https://nextjs.org/docs/deployment#github-actions", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "fs-p3",
+          "title": "Real-Time Collaborative Workspace & Document Editor",
+          "difficulty": "Advanced",
+          "description": "A Figma/Notion-style real-time collaborative workspace with multiplayer cursors, optimistic offline updates, document versioning, and cloud attachments.",
+          "keyFeatures": [
+            "Real-time multiplayer cursor and presence tracking",
+            "Rich text document editing with optimistic updates and conflict resolution",
+            "Cloudinary / S3 integration for direct image and asset uploads",
+            "Automated Playwright E2E test suite running on every commit in GitHub Actions"
+          ],
+          "techStack": ["Next.js", "TypeScript", "Tailwind CSS", "Supabase Realtime", "Playwright", "Docker"],
+          "resumeTip": "Describe the real-time multiplayer architecture and conflict resolution strategy in technical interviews."
+        }
+      ]
+    }
+  ],
+  "jobPrepChecklist": [
+    {
+      "id": "fs-jp1",
+      "category": "Resume & Portfolio",
+      "title": "Deploy 2 End-to-End Flagship SaaS Applications",
+      "description": "Have at least two live, fully functioning applications with active domains, demo credentials, and detailed README walkthroughs.",
+      "actionableTip": "Add a 1-click 'Login as Demo User' button so recruiters and hiring managers can test without signing up."
+    },
+    {
+      "id": "fs-jp2",
+      "category": "Technical Interview",
+      "title": "Explain End-to-End Data Flow from Browser to DB",
+      "description": "Be ready to trace a request: User Click -> React State -> Server Action -> DB Transaction -> Cache Invalidation -> UI Update.",
+      "actionableTip": "Draw diagrams illustrating how Server Components stream HTML while Client Components hydrate on the browser."
+    },
+    {
+      "id": "fs-jp3",
+      "category": "System Design",
+      "title": "Prepare Full-Stack System Design Scenarios",
+      "description": "Review architectures for high-traffic products: URL shortener, collaborative document editor, and e-commerce flash sales.",
+      "actionableTip": "Focus on database indexing, read replicas, Redis caching, and CDN caching strategies."
+    },
+    {
+      "id": "fs-jp4",
+      "category": "Behavioral & Outreach",
+      "title": "Build in Public & Showcase Technical Decisions",
+      "description": "Write technical LinkedIn posts or short articles detailing trade-offs you made (e.g., Zustand vs Redux, Supabase RLS vs Express Middleware).",
+      "actionableTip": "Sharing one technical architecture post per week boosts inbound recruiter messages by 3-5x."
+    }
+  ]
+}
+

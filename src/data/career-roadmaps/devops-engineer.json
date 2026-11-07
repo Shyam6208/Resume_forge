@@ -1,0 +1,258 @@
+{
+  "id": "devops-engineer",
+  "title": "DevOps Engineer",
+  "slug": "devops-engineer",
+  "tagline": "Automate cloud infrastructure with Terraform, orchestrate containers with Kubernetes, build robust CI/CD pipelines, and ensure 99.99% system reliability.",
+  "overview": "DevOps Engineers bridge software development and IT operations to shorten the systems development life cycle and provide continuous delivery with high software quality. A modern DevOps engineer automates cloud infrastructure as code (Terraform), orchestrates containerized workloads (Docker & Kubernetes), builds zero-downtime CI/CD pipelines (GitHub Actions), and implements comprehensive observability (Prometheus/Grafana).",
+  "iconName": "Cloud",
+  "category": "DevOps",
+  "difficulty": "Challenging",
+  "estimatedDuration": "7 - 10 Months (15-20 hrs/week)",
+  "averageSalary": {
+    "india": "₹8 - ₹26 LPA",
+    "us": "$105,000 - $170,000"
+  },
+  "targetRoles": [
+    "Junior DevOps Engineer",
+    "Site Reliability Engineer (SRE)",
+    "Cloud Infrastructure Engineer",
+    "Platform Engineer"
+  ],
+  "requiredSkills": [
+    {
+      "category": "Linux & Scripting",
+      "skills": ["Linux System Administration (Ubuntu/RHEL)", "Bash Scripting", "Python for Automation", "Networking (TCP/IP, DNS, SSL/TLS, SSH)"]
+    },
+    {
+      "category": "Containers & Orchestration",
+      "skills": ["Docker & Multi-Stage Builds", "Kubernetes (K8s)", "Helm Charts", "Docker Compose"]
+    },
+    {
+      "category": "Infrastructure as Code & Cloud",
+      "skills": ["Terraform (HCL)", "AWS / GCP Cloud Architecture", "Ansible Configuration", "Cloud Security & IAM"]
+    },
+    {
+      "category": "CI/CD & Monitoring",
+      "skills": ["GitHub Actions / GitLab CI", "Prometheus & Grafana", "ELK / Loki Logging", "ArgoCD (GitOps)"]
+    }
+  ],
+  "phases": [
+    {
+      "id": "devops-phase-1",
+      "title": "Phase 1: Linux Administration, Networking & Scripting",
+      "level": "Beginner",
+      "duration": "6 - 8 Weeks",
+      "description": "Establish absolute confidence in the Linux terminal, system administration, network diagnostics, and automated Bash scripting.",
+      "topics": [
+        {
+          "id": "devops-t1",
+          "title": "Linux Fundamentals, File Systems & Permissions",
+          "description": "File hierarchy, permissions (chmod, chown, SUID), process management (ps, top, systemctl, journalctl), package managers (apt, yum), and user administration.",
+          "estimatedHours": 22,
+          "keyConcepts": ["Linux File Permissions (chmod/chown)", "Systemd Service Units & Daemons", "Process Monitoring & Signals", "Disk & Storage Management (df, du)"],
+          "resources": [
+            { "title": "Linux Journey (Free Interactive Tutorial)", "url": "https://linuxjourney.com/", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t2",
+          "title": "Networking Protocols, DNS, Firewalls & SSH",
+          "description": "TCP/IP model, DNS resolution, subnetting, CIDR notations, routing, firewalls (ufw, iptables), reverse proxies (Nginx), and SSH hardening.",
+          "estimatedHours": 24,
+          "keyConcepts": ["DNS Records (A, CNAME, MX)", "Subnetting & CIDR", "Nginx Reverse Proxy & Load Balancing", "SSH Key Pairs & Config Hardening"],
+          "resources": [
+            { "title": "Cloudflare Learning Center: Networking", "url": "https://www.cloudflare.com/learning/network-layer/what-is-networking/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t3",
+          "title": "Bash Scripting for System Automation",
+          "description": "Writing robust Bash scripts, variables, loops, conditionals, exit codes, traps, cron jobs, sed/awk text stream editing, and CLI arguments.",
+          "estimatedHours": 20,
+          "keyConcepts": ["Error Handling with set -euo pipefail", "Cron Periodic Jobs", "Text Parsing with awk and sed", "Automated Backup Scripts"],
+          "resources": [
+            { "title": "Bash Hackers Wiki", "url": "https://wiki.bash-hackers.org/", "type": "cheatsheet", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t4",
+          "title": "Git & GitOps Workflow Fundamentals",
+          "description": "Branching strategies (GitFlow, Trunk-Based Development), commit signing, rebasing, merge conflict resolution, and Git repository hooks.",
+          "estimatedHours": 14,
+          "keyConcepts": ["Trunk-Based Development", "Interactive Rebasing", "Pre-Commit Hooks", "Semantic Versioning (SemVer)"],
+          "resources": [
+            { "title": "Trunk Based Development Guide", "url": "https://trunkbaseddevelopment.com/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "devops-p1",
+          "title": "Hardened Linux Web Server with Automated Backup & Nginx",
+          "difficulty": "Beginner",
+          "description": "Provision and harden a cloud Linux VPS (Ubuntu), configure an Nginx reverse proxy with SSL certificates, and set up an automated cron backup script pushing to cloud storage.",
+          "keyFeatures": [
+            "SSH hardening (disabled root login, custom port, key-only authentication)",
+            "Nginx reverse proxy with rate limiting, Gzip compression, and Let's Encrypt SSL",
+            "Idempotent Bash backup script compressing database dumps and syncing to S3",
+            "Systemd service and timer automating execution with Discord/Slack webhook failure notifications"
+          ],
+          "techStack": ["Linux (Ubuntu)", "Bash", "Nginx", "Certbot", "Systemd", "UFW"],
+          "resumeTip": "Demonstrate zero-trust security hardening, SSL automation, and fault-tolerant backup scripting."
+        }
+      ]
+    },
+    {
+      "id": "devops-phase-2",
+      "title": "Phase 2: Docker, Containers & Kubernetes Orchestration",
+      "level": "Intermediate",
+      "duration": "8 - 10 Weeks",
+      "description": "Master containerization from multi-stage lightweight images to distributed cluster orchestration with Kubernetes and Helm.",
+      "topics": [
+        {
+          "id": "devops-t5",
+          "title": "Docker Deep Dive & Container Best Practices",
+          "description": "Container internals (namespaces, cgroups), multi-stage builds, non-root users, volume persistence, bridge/overlay networks, and image security scanning with Trivy.",
+          "estimatedHours": 26,
+          "keyConcepts": ["Namespaces & Cgroups", "Multi-Stage Dockerfile Optimization", "Docker Compose Multi-Tier Networking", "Vulnerability Scanning with Trivy"],
+          "resources": [
+            { "title": "Docker Best Practices Guide", "url": "https://docs.docker.com/develop/develop-images/dockerfile_best-practices/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t6",
+          "title": "Kubernetes Architecture & Core Primitives",
+          "description": "Control plane (API server, etcd, scheduler, controller) and worker nodes (kubelet, kube-proxy, CRI), Pods, Deployments, ReplicaSets, and Namespaces.",
+          "estimatedHours": 32,
+          "keyConcepts": ["K8s Control Plane vs Worker Nodes", "Declarative YAML Manifests", "Deployments & Rolling Updates", "Resource Requests & Limits"],
+          "resources": [
+            { "title": "Kubernetes Official Tutorials", "url": "https://kubernetes.io/docs/tutorials/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t7",
+          "title": "Kubernetes Networking, Services & Ingress",
+          "description": "ClusterIP, NodePort, LoadBalancer service types, Ingress controllers (Nginx Ingress), ConfigMaps, Secrets, and Persistent Volume Claims (PVC).",
+          "estimatedHours": 26,
+          "keyConcepts": ["K8s Services & DNS Resolution", "Ingress Controller & SSL Termination", "ConfigMaps & Secret Management", "Persistent Volumes & StorageClasses"],
+          "resources": [
+            { "title": "Kubernetes Services & Ingress Guide", "url": "https://kubernetes.io/docs/concepts/services-networking/", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t8",
+          "title": "Helm Package Manager for Kubernetes",
+          "description": "Helm charts structure (Chart.yaml, values.yaml, templates), template functions, releases, rollback strategies, and hosting custom chart repositories.",
+          "estimatedHours": 18,
+          "keyConcepts": ["Helm Chart Templating", "Values Overrides across Environments", "Release Rollbacks & Upgrades", "Artifact Hub Charts"],
+          "resources": [
+            { "title": "Helm Official Documentation", "url": "https://helm.sh/docs/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "devops-p2",
+          "title": "Production-Ready Kubernetes Cluster Deployment with Helm",
+          "difficulty": "Intermediate",
+          "description": "Deploy a multi-tier microservices application (Frontend, Backend API, Redis cache, and Postgres DB) onto a local or cloud Kubernetes cluster using custom Helm charts.",
+          "keyFeatures": [
+            "Parametric Helm charts supporting dev, staging, and production environments",
+            "Horizontal Pod Autoscaler (HPA) automatically scaling pods based on CPU/Memory load",
+            "Liveness and readiness health probes ensuring zero-downtime rolling updates",
+            "Ingress controller with TLS termination and path-based routing"
+          ],
+          "techStack": ["Kubernetes", "Docker", "Helm", "Kind / Minikube", "Nginx Ingress"],
+          "resumeTip": "Highlight zero-downtime rolling deployments and dynamic autoscaling responding to traffic surges."
+        }
+      ]
+    },
+    {
+      "id": "devops-phase-3",
+      "title": "Phase 3: CI/CD Pipelines, Terraform (IaC) & Observability",
+      "level": "Advanced",
+      "duration": "8 - 10 Weeks",
+      "description": "Automate complete cloud infrastructure using Terraform, build automated CI/CD pipelines with GitHub Actions, and configure Prometheus/Grafana monitoring.",
+      "topics": [
+        {
+          "id": "devops-t9",
+          "title": "Infrastructure as Code (IaC) with Terraform",
+          "description": "HashiCorp Configuration Language (HCL), providers, resources, state file management, remote backends (S3 with DynamoDB locking), modules, and workspaces.",
+          "estimatedHours": 30,
+          "keyConcepts": ["Declarative HCL Syntax", "Terraform Remote State & Locking", "Reusable Infrastructure Modules", "terraform plan & apply Workflow"],
+          "resources": [
+            { "title": "HashiCorp Terraform Tutorials", "url": "https://developer.hashicorp.com/terraform/tutorials", "type": "course", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t10",
+          "title": "Automated CI/CD Pipelines with GitHub Actions",
+          "description": "Writing custom workflows, build matrix, caching dependencies, linting, running automated tests, building Docker images, and deploying to cloud/K8s.",
+          "estimatedHours": 24,
+          "keyConcepts": ["GitHub Actions Secrets & Environments", "Docker Buildx & Multi-Arch Publishing", "Automated K8s Deployment Steps", "Branch Protection Rules"],
+          "resources": [
+            { "title": "GitHub Actions Documentation", "url": "https://docs.github.com/en/actions", "type": "doc", "isFree": true }
+          ]
+        },
+        {
+          "id": "devops-t11",
+          "title": "Observability: Prometheus, Grafana & Logging",
+          "description": "Metrics collection, PromQL queries, configuring alert rules in Alertmanager, building Grafana dashboards, and centralized logging with Loki / Promtail.",
+          "estimatedHours": 24,
+          "keyConcepts": ["Pull-Based Metrics Scraping", "PromQL Syntax & Alert Rules", "Grafana Golden Signals Dashboards", "Log Aggregation with Loki"],
+          "resources": [
+            { "title": "Prometheus Getting Started", "url": "https://prometheus.io/docs/introduction/first_steps/", "type": "doc", "isFree": true },
+            { "title": "Grafana Tutorials", "url": "https://grafana.com/tutorials/", "type": "doc", "isFree": true }
+          ]
+        }
+      ],
+      "projects": [
+        {
+          "id": "devops-p3",
+          "title": "End-to-End GitOps Infrastructure & Automated Cloud Pipeline",
+          "difficulty": "Advanced",
+          "description": "A complete enterprise DevOps setup: Terraform provisions VPC, subnets, and an EKS cluster on AWS; GitHub Actions builds, tests, scans, and deploys containers via GitOps; Prometheus/Grafana monitors golden signals.",
+          "keyFeatures": [
+            "Terraform scripts with remote S3 state and DynamoDB state lock provisioning cloud infrastructure",
+            "GitHub Actions workflow building Docker image, scanning with Trivy, and pushing to container registry",
+            "ArgoCD / GitOps automatically synchronizing repository manifest changes to the Kubernetes cluster",
+            "Grafana dashboard monitoring CPU, memory, request latency, and HTTP 5xx error rates with Slack alerts"
+          ],
+          "techStack": ["Terraform", "AWS / LocalStack", "GitHub Actions", "Kubernetes", "Prometheus", "Grafana", "ArgoCD"],
+          "resumeTip": "Quantify operational results: automated 100% of deployment steps, reduced deployment time to under 4 minutes, and set up 24/7 proactive alerting."
+        }
+      ]
+    }
+  ],
+  "jobPrepChecklist": [
+    {
+      "id": "devops-jp1",
+      "category": "Technical Interview",
+      "title": "Master Linux & Troubleshooting Scenarios",
+      "description": "Be ready to debug production incidents: 'High CPU load but no running processes', 'Disk full due to unlinked open files', or 'DNS lookup failure inside container'.",
+      "actionableTip": "Practice standard diagnostic commands: `lsof -nP | grep '(deleted)'`, `strace`, `netstat`/`ss -tulpn`, and `tcpdump`."
+    },
+    {
+      "id": "devops-jp2",
+      "category": "System Design",
+      "title": "Cloud Architecture & High Availability Design",
+      "description": "Design highly available multi-region architectures with auto-scaling, disaster recovery RTO/RPO targets, and zero-downtime database failovers.",
+      "actionableTip": "Review AWS Well-Architected Framework: Reliability, Security, Performance Efficiency, Cost Optimization."
+    },
+    {
+      "id": "devops-jp3",
+      "category": "Resume & Portfolio",
+      "title": "Provide Public Terraform Modules & GitHub Actions Workflows",
+      "description": "Host modular, production-ready Terraform code and reusable GitHub Action workflows on GitHub with clear architectural diagrams.",
+      "actionableTip": "Include a Terraform architecture diagram made with Diagrams-as-Code (Python) or Draw.io in your repository."
+    },
+    {
+      "id": "devops-jp4",
+      "category": "Behavioral & Outreach",
+      "title": "Demonstrate SRE Post-Mortem & Incident Response Mindset",
+      "description": "In interviews, speak clearly about blame-free post-mortems, SLOs, SLIs, and Error Budgets to demonstrate maturity.",
+      "actionableTip": "Prepare a 3-minute story describing how you diagnosed and resolved a complex infrastructure outage."
+    }
+  ]
+}
+

@@ -181,46 +181,53 @@ export function AdminResumesClient() {
   };
 
   // ── Data Fetching ────────────────────────────────────────────
-  const fetchResumes = useCallback(async () => {
-    setLoadingState("loading");
-    setErrorMessage("");
-
-    try {
-      const params = new URLSearchParams({
-        page: String(page),
-        pageSize: String(PAGE_SIZE),
-        sort,
-      });
-      if (debouncedSearch.trim()) params.set("search", debouncedSearch.trim());
-      if (userId) params.set("userId", userId);
-      if (templateId) params.set("templateId", templateId);
-
-      const res = await fetch(`/api/admin/resumes?${params.toString()}`);
-
-      if (res.status === 401 || res.status === 403) {
-        throw new Error("Unauthorized");
-      }
-
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error || "Failed to load resumes");
-      }
-
-      const data: ResumesApiResponse = await res.json();
-      setResumes(data.resumes);
-      setTotalCount(data.totalCount);
-      setLoadingState("loaded");
-    } catch (err: unknown) {
-      console.error("Fetch resumes error:", err);
-      const msg = err instanceof Error ? err.message : "Unable to load resumes.";
-      setErrorMessage(msg);
-      setLoadingState("error");
-    }
-  }, [page, debouncedSearch, userId, templateId, sort]);
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   useEffect(() => {
-    fetchResumes();
-  }, [fetchResumes]);
+    let isCancelled = false;
+    async function loadResumes() {
+      try {
+        const params = new URLSearchParams({
+          page: String(page),
+          pageSize: String(PAGE_SIZE),
+          sort,
+        });
+        if (debouncedSearch.trim()) params.set("search", debouncedSearch.trim());
+        if (userId) params.set("userId", userId);
+        if (templateId) params.set("templateId", templateId);
+
+        const res = await fetch(`/api/admin/resumes?${params.toString()}`);
+
+        if (res.status === 401 || res.status === 403) {
+          throw new Error("Unauthorized");
+        }
+
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.error || "Failed to load resumes");
+        }
+
+        const data: ResumesApiResponse = await res.json();
+        if (!isCancelled) {
+          setResumes(data.resumes);
+          setTotalCount(data.totalCount);
+          setLoadingState("loaded");
+        }
+      } catch (err: unknown) {
+        if (!isCancelled) {
+          console.error("Fetch resumes error:", err);
+          const msg = err instanceof Error ? err.message : "Unable to load resumes.";
+          setErrorMessage(msg);
+          setLoadingState("error");
+        }
+      }
+    }
+
+    loadResumes();
+    return () => {
+      isCancelled = true;
+    };
+  }, [page, debouncedSearch, userId, templateId, sort, refreshTrigger]);
 
   // Fetch users for dropdown once
   useEffect(() => {
@@ -253,7 +260,8 @@ export function AdminResumesClient() {
   };
 
   const handleRefresh = () => {
-    fetchResumes();
+    setLoadingState("loading");
+    setRefreshTrigger((prev) => prev + 1);
   };
 
   const handleExportCSV = async () => {
