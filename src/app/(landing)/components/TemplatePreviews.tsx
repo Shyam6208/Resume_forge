@@ -2,9 +2,10 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { TEMPLATES, TemplateConfig } from "@/config/templates.config";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sparkles } from "lucide-react";
 
 function MiniTemplateCanvas({ template }: { template: TemplateConfig }) {
   const cat = template.category?.toLowerCase() || "minimal";
@@ -12,26 +13,22 @@ function MiniTemplateCanvas({ template }: { template: TemplateConfig }) {
   // Tech & Developer dark header style
   if (cat === "developer" || template.id === "dev-template") {
     return (
-      <div className="w-full h-full bg-[#FAF9F6] rounded-md overflow-hidden shadow-md flex flex-col text-zinc-900 border border-zinc-200/80 transition-transform duration-300 group-hover:scale-[1.02]">
-        <div className="bg-zinc-950 px-3.5 py-2.5 text-white">
-          <div className="text-[9px] font-bold tracking-tight">ALEX MORGAN</div>
-          <div className="text-[6.5px] text-zinc-400 font-[family-name:var(--font-code-mono)]">
-            Systems Engineer · github.com/amorgan
-          </div>
+      <div className="w-full h-full bg-white rounded-lg overflow-hidden shadow-lg flex flex-col text-neutral-900 transform group-hover:scale-[1.03] transition-transform duration-300">
+        <div className="bg-slate-900 px-3.5 py-2.5 text-white space-y-1">
+          <div className="text-[9px] font-black tracking-wide">ALEX MORGAN</div>
+          <div className="text-[7px] text-cyan-300 font-mono">Full Stack Engineer • github.com/alex</div>
         </div>
-        <div className="p-3.5 flex-1 flex flex-col justify-between gap-2 text-[6.5px] leading-[1.45] text-zinc-600">
-          <div className="space-y-1">
-            <div className="text-[6px] font-bold uppercase tracking-wider text-zinc-900">Experience</div>
-            <div className="font-semibold text-zinc-800">Senior Engineer · Northstar Labs</div>
-            <p>• Built distributed telemetry ingestion handling 90k events/s in Go &amp; Kafka.</p>
-            <p>• Cut container cold-start overhead by 38% across AWS EKS clusters.</p>
+        <div className="p-3.5 flex-1 flex flex-col justify-between">
+          <div className="space-y-1.5">
+            <div className="h-1.5 w-1/3 bg-slate-800 rounded" />
+            <div className="h-1 w-full bg-slate-200 rounded" />
+            <div className="h-1 w-11/12 bg-slate-200 rounded" />
+            <div className="h-1 w-4/5 bg-slate-200 rounded" />
           </div>
-          <div className="flex flex-wrap gap-1 pt-1 border-t border-zinc-200">
-            {["TypeScript", "Go", "PostgreSQL", "Docker"].map((s) => (
-              <span key={s} className="px-1.5 py-0.5 bg-zinc-100 border border-zinc-200 rounded text-[6px] font-medium text-zinc-800">
-                {s}
-              </span>
-            ))}
+          <div className="flex gap-1 pt-1">
+            <span className="px-1.5 py-0.5 bg-cyan-50 text-[7px] font-bold text-cyan-800 rounded">React</span>
+            <span className="px-1.5 py-0.5 bg-cyan-50 text-[7px] font-bold text-cyan-800 rounded">Node.js</span>
+            <span className="px-1.5 py-0.5 bg-cyan-50 text-[7px] font-bold text-cyan-800 rounded">AWS</span>
           </div>
         </div>
       </div>
@@ -41,95 +38,85 @@ function MiniTemplateCanvas({ template }: { template: TemplateConfig }) {
   // Modern Sidebar two-column split layout
   if (cat === "modern" || template.id === "modern-pro") {
     return (
-      <div className="w-full h-full bg-[#FAF9F6] rounded-md overflow-hidden shadow-md grid grid-cols-12 text-zinc-900 border border-zinc-200/80 transition-transform duration-300 group-hover:scale-[1.02]">
-        <div className="col-span-4 bg-zinc-900 p-2.5 text-zinc-100 flex flex-col justify-between text-[6px]">
+      <div className="w-full h-full bg-white rounded-lg overflow-hidden shadow-lg grid grid-cols-12 text-neutral-900 transform group-hover:scale-[1.03] transition-transform duration-300">
+        <div className="col-span-4 bg-slate-800 p-2.5 text-white flex flex-col justify-between">
           <div className="space-y-1.5">
-            <div className="w-6 h-6 rounded-full bg-zinc-700 border border-zinc-500 flex items-center justify-center text-[7px] font-semibold">
-              PM
-            </div>
-            <div className="font-bold text-[7px] leading-tight">PRIYA MENON</div>
-            <div className="text-zinc-400 text-[5.5px]">Product Designer &amp; UI Lead</div>
+            <div className="w-6 h-6 rounded-full bg-cyan-400/20 border border-cyan-400/40" />
+            <div className="h-1.5 w-full bg-white/80 rounded" />
+            <div className="h-1 w-3/4 bg-cyan-300/60 rounded" />
           </div>
-          <div className="space-y-1 border-t border-zinc-700 pt-1.5 text-zinc-300">
-            <div className="uppercase tracking-wider text-[5.5px] text-zinc-500">Skills</div>
-            <div>Design Systems</div>
-            <div>React / CSS</div>
-            <div>Figma Tokens</div>
+          <div className="space-y-1">
+            <div className="h-1 w-full bg-white/25 rounded" />
+            <div className="h-1 w-4/5 bg-white/25 rounded" />
           </div>
         </div>
-        <div className="col-span-8 p-3 flex flex-col justify-between text-[6px] leading-[1.45] text-zinc-600">
+        <div className="col-span-8 p-3 flex flex-col justify-between">
           <div className="space-y-1">
-            <div className="font-bold uppercase tracking-wider text-zinc-900">Summary</div>
-            <p>8 years shipping multi-brand enterprise software and design systems across SaaS teams.</p>
+            <div className="text-[8px] font-black text-slate-900">PRIYA MENON</div>
+            <div className="h-1 w-full bg-slate-200 rounded" />
+            <div className="h-1 w-5/6 bg-slate-200 rounded" />
           </div>
-          <div className="space-y-1 border-t border-zinc-200 pt-1.5">
-            <div className="font-bold uppercase tracking-wider text-zinc-900">Selected Role</div>
-            <div className="font-semibold text-zinc-800">Staff UI Engineer · Linear Flow</div>
-            <p>• Rebuilt component kit cutting UI bundle weight by 31%.</p>
+          <div className="space-y-1">
+            <div className="h-1.5 w-1/2 bg-slate-700 rounded" />
+            <div className="h-1 w-full bg-slate-200 rounded" />
+            <div className="h-1 w-11/12 bg-slate-200 rounded" />
           </div>
         </div>
       </div>
     );
   }
 
-  // Corporate Executive formal classic layout
+  // Corporate Executive formal border top style
   if (cat === "corporate" || template.id === "corporate-pro") {
     return (
-      <div className="w-full h-full bg-[#FAF9F6] rounded-md p-3.5 shadow-md flex flex-col justify-between text-zinc-900 border border-zinc-200/80 border-t-[3px] border-t-zinc-900 transition-transform duration-300 group-hover:scale-[1.02]">
-        <div className="text-center border-b border-zinc-300 pb-2 space-y-0.5">
-          <div className="text-[9px] font-serif font-bold tracking-wide text-zinc-950">RAHUL SHARMA</div>
-          <div className="text-[6px] text-zinc-500">Engineering Manager · Mumbai · +91 98XXX-XXXXX</div>
+      <div className="w-full h-full bg-white rounded-lg p-3.5 shadow-lg flex flex-col justify-between text-neutral-900 border-t-4 border-indigo-900 transform group-hover:scale-[1.03] transition-transform duration-300">
+        <div className="text-center border-b border-slate-200 pb-2 space-y-1">
+          <div className="text-[9px] font-black tracking-widest text-indigo-950">RAHUL SHARMA</div>
+          <div className="h-1 w-2/3 mx-auto bg-slate-400 rounded" />
         </div>
-        <div className="space-y-1 text-[6px] leading-[1.45] text-zinc-700">
-          <div className="text-[6px] font-bold uppercase tracking-[0.12em] text-zinc-900 border-b border-zinc-200 pb-0.5">
-            Leadership Experience
-          </div>
-          <div className="font-semibold text-zinc-900">VP Engineering · Meridian Fintech</div>
-          <p>• Scaled core settlement engineering from 12 to 44 engineers across 4 squads.</p>
-          <p>• Reduced quarterly cloud infrastructure spend by $1.4M via workload consolidation.</p>
+        <div className="space-y-1.5">
+          <div className="h-1.5 w-1/3 bg-indigo-900/80 rounded" />
+          <div className="h-1 w-full bg-slate-200 rounded" />
+          <div className="h-1 w-5/6 bg-slate-200 rounded" />
         </div>
-        <div className="border-t border-zinc-200 pt-1 text-[6px] text-zinc-600 flex justify-between">
-          <span className="font-semibold text-zinc-800">MBA, Finance &amp; Systems</span>
-          <span>2018</span>
+        <div className="space-y-1">
+          <div className="h-1.5 w-1/4 bg-indigo-900/80 rounded" />
+          <div className="h-1 w-full bg-slate-200 rounded" />
         </div>
       </div>
     );
   }
 
-  // Minimal / Fresher crisp single-column typeset specimen
+  // Minimal / Fresher clean single-column layout
   return (
-    <div className="w-full h-full bg-[#FAF9F6] rounded-md p-3.5 shadow-md flex flex-col justify-between text-zinc-900 border border-zinc-200/80 transition-transform duration-300 group-hover:scale-[1.02]">
-      <div className="space-y-0.5 border-b border-zinc-300 pb-2">
-        <div className="text-[9px] font-bold tracking-tight text-zinc-950">
+    <div className="w-full h-full bg-white rounded-lg p-4 shadow-lg flex flex-col justify-between text-neutral-900 transform group-hover:scale-[1.03] transition-transform duration-300">
+      <div className="space-y-1 border-b border-slate-200 pb-2">
+        <div className="text-[9px] font-black tracking-tight text-slate-900">
           {cat === "fresher" ? "ANANYA ROY" : "DAVID KIM"}
         </div>
-        <div className="text-[6px] text-zinc-600">
-          {cat === "fresher"
-            ? "B.Tech CS ’26 · Open Source Contributor · ananya.dev"
-            : "Software Engineer · Distributed Storage · davidkim.io"}
+        <div className="h-1.5 w-2/3 bg-emerald-600/60 rounded" />
+        <div className="h-1 w-full bg-neutral-200 rounded" />
+      </div>
+
+      <div className="space-y-1.5 py-1">
+        <div className="h-2 w-1/3 bg-neutral-800 rounded" />
+        <div className="space-y-1 pl-1.5 border-l border-cyan-500">
+          <div className="h-1.5 w-full bg-neutral-200 rounded" />
+          <div className="h-1.5 w-11/12 bg-neutral-200 rounded" />
+          <div className="h-1.5 w-3/4 bg-neutral-200 rounded" />
         </div>
       </div>
 
-      <div className="space-y-1 text-[6px] leading-[1.45] text-zinc-700 py-1">
-        <div className="font-bold uppercase tracking-[0.1em] text-zinc-900">
-          {cat === "fresher" ? "Education & Projects" : "Work History"}
+      <div className="flex gap-1 pt-1">
+        <div className="h-2.5 px-1.5 bg-cyan-50 rounded text-[7px] text-cyan-900 font-bold flex items-center justify-center">
+          Python
         </div>
-        <p className="font-semibold text-zinc-800">
-          {cat === "fresher" ? "Real-Time Code Sync Engine (Next.js)" : "Backend Engineer · Beacon Cloud"}
-        </p>
-        <p>• Implemented CRDT operational merging supporting 40+ concurrent editors under 25ms latency.</p>
-        <p>• Added integration suite achieving 92% critical-path test coverage.</p>
-      </div>
-
-      <div className="flex gap-1 pt-1 border-t border-zinc-200">
-        {(cat === "fresher" ? ["Python", "TypeScript", "SQL"] : ["Go", "React", "AWS"]).map((skill) => (
-          <span
-            key={skill}
-            className="px-1.5 py-0.5 bg-zinc-100 border border-zinc-200 rounded text-[5.5px] font-semibold text-zinc-800"
-          >
-            {skill}
-          </span>
-        ))}
+        <div className="h-2.5 px-1.5 bg-cyan-50 rounded text-[7px] text-cyan-900 font-bold flex items-center justify-center">
+          React
+        </div>
+        <div className="h-2.5 px-1.5 bg-cyan-50 rounded text-[7px] text-cyan-900 font-bold flex items-center justify-center">
+          SQL
+        </div>
       </div>
     </div>
   );
@@ -169,114 +156,121 @@ export function TemplatePreviews() {
       : templates.filter((t) => t.category?.toLowerCase() === selectedCat).slice(0, 8);
 
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 border-y border-white/[0.06] bg-[#0B0C0F]">
-      <div className="max-w-6xl mx-auto space-y-10">
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="space-y-3 max-w-2xl">
-            <div className="text-[11px] font-[family-name:var(--font-code-mono)] uppercase tracking-[0.16em] text-zinc-500">
-              02 / Document Specimens
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.03em] leading-[1.08] text-zinc-50">
-              Typeset for recruiters{" "}
-              <span className="font-[family-name:var(--font-display-serif)] italic font-normal text-zinc-300">
-                and parser readability.
-              </span>
-            </h2>
-            <p className="text-sm text-zinc-400 leading-relaxed max-w-xl">
-              Zero multi-layer image overlays or unreadable text boxes. Every layout exports clean, machine-selectable A4 typography.
-            </p>
+    <section className="py-20 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div className="space-y-3 max-w-xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Tested Layouts</span>
           </div>
-
-          <Link href="/templates" className="shrink-0">
-            <Button
-              type="button"
-              variant="outline"
-              className="h-10 px-5 text-xs bg-[#121318] border-white/[0.12] text-zinc-200 hover:bg-white/[0.06] hover:text-white flex items-center gap-2 rounded-md font-medium cursor-pointer"
-            >
-              <span>All Templates ({templates.length})</span>
-              <ArrowRight className="w-3.5 h-3.5 text-zinc-400" />
-            </Button>
-          </Link>
+          <h2 className="text-3xl sm:text-5xl font-black text-foreground tracking-[-0.025em]">
+            Architected for recruiters &amp; ATS parsers alike.
+          </h2>
+          <p className="text-sm sm:text-base text-muted-foreground">
+            No unreadable tables, nested graphics, or broken fonts. Every template compiles into searchable A4 text streams.
+          </p>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setSelectedCat(cat.id)}
-              className={`px-3.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
-                selectedCat === cat.id
-                  ? "bg-zinc-100 text-zinc-950 font-semibold"
-                  : "bg-[#121318] border border-white/[0.08] text-zinc-400 hover:text-zinc-200"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
-        </div>
+        <Link href="/templates">
+          <Button
+            type="button"
+            variant="outline"
+            className="h-11 px-6 text-xs bg-card border-white/[0.1] text-foreground hover:bg-white/[0.08] hover:border-cyan-500/30 flex items-center gap-2 rounded-xl transition-all font-bold cursor-pointer"
+          >
+            <span>Browse All Templates ({templates.length})</span>
+            <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />
+          </Button>
+        </Link>
+      </div>
 
-        {/* Templates Grid */}
-        {filtered.length === 0 ? (
-          <div className="p-12 text-center rounded-xl bg-[#111216] border border-white/[0.08] space-y-3">
-            <p className="text-sm font-medium text-zinc-200">No templates match this filter yet.</p>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setSelectedCat("all")}
-              className="text-xs rounded-md"
-            >
-              Show All Layouts
-            </Button>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filtered.map((tmpl) => (
-              <div
+      {/* Category Pills Filter */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-2">
+        {categories.map((cat) => (
+          <button
+            key={cat.id}
+            type="button"
+            onClick={() => setSelectedCat(cat.id)}
+            className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
+              selectedCat === cat.id
+                ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20"
+                : "bg-card/70 border border-white/[0.06] text-muted-foreground hover:text-foreground hover:bg-card"
+            }`}
+          >
+            {cat.label}
+          </button>
+        ))}
+      </div>
+
+      {/* Templates Grid */}
+      {filtered.length === 0 ? (
+        <div className="p-12 text-center rounded-2xl bg-card border border-white/[0.08] space-y-3">
+          <p className="text-sm font-bold text-foreground">No templates in this category yet.</p>
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setSelectedCat("all")}
+            className="text-xs rounded-xl"
+          >
+            View All Layouts
+          </Button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((tmpl, idx) => (
+              <motion.div
                 key={tmpl.id}
-                className="group rounded-xl bg-[#111216] border border-white/[0.08] hover:border-white/[0.2] transition-colors overflow-hidden flex flex-col justify-between"
+                layout
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.25, delay: idx * 0.04 }}
+                className="group rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/40 transition-all duration-300 overflow-hidden shadow-xl shadow-black/20 flex flex-col justify-between"
               >
-                {/* Paper Specimen Mat */}
-                <div className="relative h-64 bg-[#181920] p-5 border-b border-white/[0.06] flex flex-col justify-between overflow-hidden">
+                {/* Distinct Document Thumbnail Preview */}
+                <div className="relative h-60 bg-neutral-900/80 p-5 flex flex-col justify-between overflow-hidden border-b border-white/[0.06]">
                   <MiniTemplateCanvas template={tmpl} />
 
-                  {/* Hover Action Surface */}
-                  <div className="absolute inset-0 bg-[#09090B]/85 backdrop-blur-[2px] flex flex-col items-center justify-center gap-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-5">
+                  {/* Hover Quick Action Overlay */}
+                  <div className="absolute inset-0 bg-background/85 backdrop-blur-sm flex flex-col items-center justify-center gap-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 p-4">
                     <Link href={`/onboarding?template=${tmpl.id}`} className="w-full">
                       <Button
                         type="button"
-                        className="w-full h-9 text-xs bg-zinc-100 hover:bg-white text-zinc-950 font-semibold rounded-md transition-colors cursor-pointer"
+                        className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-cyan-500/20 transition-all cursor-pointer"
                       >
-                        Use Template
+                        Use This Template
                       </Button>
                     </Link>
-                    <span className="text-[11px] font-[family-name:var(--font-code-mono)] text-zinc-400 flex items-center gap-1.5">
+                    <span className="text-[11px] text-muted-foreground flex items-center gap-1">
                       <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                      ATS Score {tmpl.atsRating ?? 95}%
+                      Bypasses ATS Filters
                     </span>
                   </div>
                 </div>
 
-                {/* Card Footer Metadata */}
+                {/* Template Meta */}
                 <div className="p-4 space-y-2">
-                  <div className="flex items-center justify-between text-[10px] font-[family-name:var(--font-code-mono)]">
-                    <span className="uppercase tracking-wider text-zinc-400">{tmpl.category}</span>
-                    <span className="text-emerald-400">ATS {tmpl.atsRating ?? 95}%</span>
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400 font-mono">
+                      {tmpl.category}
+                    </span>
+                    <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                      ATS {tmpl.atsRating ?? 95}%
+                    </span>
                   </div>
-                  <h4 className="text-sm font-semibold text-zinc-100 group-hover:text-white transition-colors">
+                  <h4 className="text-sm font-bold text-foreground group-hover:text-cyan-400 transition-colors">
                     {tmpl.name}
                   </h4>
-                  <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">
                     {tmpl.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
-          </div>
-        )}
-      </div>
+          </AnimatePresence>
+        </div>
+      )}
     </section>
   );
 }

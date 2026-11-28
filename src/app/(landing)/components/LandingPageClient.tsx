@@ -17,35 +17,12 @@ import { FooterSection } from "./FooterSection";
 import { ArrowRight, Menu, X } from "lucide-react";
 
 const NAV_LINKS = [
-  { label: "Capabilities", href: "#features" },
+  { label: "Features", href: "#features" },
   { label: "Templates", href: "/templates" },
   { label: "ATS Checker", href: "/ats-checker" },
-  { label: "Roadmaps", href: "/career-roadmap" },
+  { label: "Career Roadmaps", href: "/career-roadmap" },
   { label: "FAQ", href: "#faq" },
 ];
-
-export function BrandMark() {
-  return (
-    <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-zinc-100 text-zinc-950 shadow-xs">
-      <svg
-        width="15"
-        height="15"
-        viewBox="0 0 16 16"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-      >
-        <path
-          d="M3.5 2.25H10L12.75 5V13.75H3.5V2.25Z"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-        <path d="M5.5 6.75H10.5M5.5 9.25H10.5M5.5 11.75H8.25" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-      </svg>
-    </span>
-  );
-}
 
 export function LandingPageClient() {
   const { isAuthenticated, loading } = useAuth();
@@ -53,57 +30,61 @@ export function LandingPageClient() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 flex flex-col font-sans selection:bg-zinc-100 selection:text-zinc-950 relative overflow-x-clip">
-      {/* Architectural Top Navigation */}
-      <header
-        className={`sticky top-0 z-50 w-full transition-colors duration-200 border-b ${
-          scrolled
-            ? "bg-[#09090B]/90 backdrop-blur-md border-white/[0.09]"
-            : "bg-[#09090B]/75 backdrop-blur-sm border-white/[0.05]"
-        }`}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-          {/* Brand */}
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-100 relative overflow-x-clip">
+      {/* ══════════════════════════════════════════════════════════════
+          FLOATING PILL GLASSMORPHIC NAVBAR
+          ══════════════════════════════════════════════════════════════ */}
+      <header className="fixed top-0 inset-x-0 z-50 px-4 sm:px-6 pt-3 pointer-events-none">
+        <div
+          className={`max-w-6xl mx-auto px-4 sm:px-5 py-2.5 rounded-full transition-all duration-300 pointer-events-auto flex items-center justify-between border ${
+            scrolled
+              ? "bg-card/90 backdrop-blur-xl border-white/[0.12] shadow-2xl shadow-black/50"
+              : "bg-card/65 backdrop-blur-lg border-white/[0.08] shadow-lg shadow-black/25"
+          }`}
+        >
+          {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <BrandMark />
-            <span className="text-[15px] font-semibold tracking-tight text-zinc-100">
-              ResumeForge
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-sm shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
+              RF
+            </div>
+            <span className="font-extrabold text-base tracking-tight text-foreground">
+              Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
             </span>
           </Link>
 
-          {/* Desktop Links */}
+          {/* Desktop Nav Links */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="Primary">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className="px-3.5 py-1.5 text-[13px] font-medium text-zinc-400 hover:text-zinc-100 rounded-md hover:bg-white/[0.04] transition-colors whitespace-nowrap"
+                className="px-3.5 py-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-white/[0.06] rounded-full transition-all whitespace-nowrap"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          {/* Right Actions */}
-          <div className="flex items-center gap-2.5 shrink-0">
+          {/* CTA & User Menu */}
+          <div className="flex items-center gap-2 shrink-0">
             {!loading && isAuthenticated ? (
               <>
                 <Link
                   href="/dashboard"
-                  className="text-[13px] font-medium text-zinc-400 hover:text-zinc-100 px-3 py-1.5 hidden sm:block transition-colors"
+                  className="text-xs font-semibold text-muted-foreground hover:text-foreground px-3 py-1.5 hidden sm:block transition-colors"
                 >
                   Dashboard
                 </Link>
                 <Link href="/onboarding" className="hidden sm:block">
                   <Button
                     type="button"
-                    className="h-9 px-4 text-[13px] bg-zinc-100 hover:bg-white text-zinc-950 font-semibold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 sm:h-9 px-4 sm:px-5 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-full shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>New Resume</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -115,14 +96,14 @@ export function LandingPageClient() {
               <>
                 <Link
                   href="/login"
-                  className="text-[13px] font-medium text-zinc-400 hover:text-zinc-100 px-3 py-1.5 transition-colors hidden sm:block"
+                  className="text-xs font-semibold text-muted-foreground hover:text-foreground px-3 py-1.5 transition-colors hidden sm:block"
                 >
                   Sign In
                 </Link>
                 <Link href="/login?redirectTo=/onboarding">
                   <Button
                     type="button"
-                    className="h-9 px-4 text-[13px] bg-zinc-100 hover:bg-white text-zinc-950 font-semibold rounded-md transition-colors flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 sm:h-9 px-4 sm:px-5 text-xs bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-full shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Start Free</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -131,10 +112,11 @@ export function LandingPageClient() {
               </>
             )}
 
+            {/* Mobile menu toggle */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen((v) => !v)}
-              className="p-2 rounded-md text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.06] lg:hidden transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-white/[0.06] lg:hidden transition-colors"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -142,34 +124,34 @@ export function LandingPageClient() {
           </div>
         </div>
 
-        {/* Mobile Menu Panel */}
+        {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-white/[0.08] bg-[#0B0C0F] px-4 py-4 space-y-1.5">
+          <div className="lg:hidden max-w-6xl mx-auto mt-2 p-4 rounded-2xl bg-card/95 backdrop-blur-xl border border-white/[0.1] shadow-2xl pointer-events-auto space-y-2">
             {NAV_LINKS.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.05] rounded-md transition-colors"
+                className="block px-3.5 py-2.5 text-sm font-semibold text-foreground hover:bg-white/[0.06] rounded-xl transition-colors"
               >
                 {item.label}
               </Link>
             ))}
 
-            <div className="pt-3 mt-2 border-t border-white/[0.08] flex flex-col gap-2">
+            <div className="pt-2 border-t border-white/[0.08] flex flex-col gap-2">
               {!loading && isAuthenticated ? (
                 <>
                   <Link
                     href="/dashboard"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full text-center px-4 py-2.5 text-xs font-semibold bg-white/[0.06] text-zinc-100 rounded-md"
+                    className="block w-full text-center px-4 py-2.5 text-xs font-bold bg-white/[0.06] text-foreground rounded-xl"
                   >
                     Go to Dashboard
                   </Link>
                   <Link
                     href="/onboarding"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full text-center px-4 py-2.5 text-xs font-semibold bg-zinc-100 text-zinc-950 rounded-md"
+                    className="block w-full text-center px-4 py-2.5 text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 rounded-xl"
                   >
                     Create New Resume
                   </Link>
@@ -178,9 +160,9 @@ export function LandingPageClient() {
                 <Link
                   href="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="block w-full text-center px-4 py-2.5 text-xs font-semibold bg-white/[0.06] text-zinc-100 rounded-md"
+                  className="block w-full text-center px-4 py-2.5 text-xs font-bold bg-white/[0.06] text-foreground rounded-xl"
                 >
-                  Sign In
+                  Sign In to Existing Account
                 </Link>
               )}
             </div>
@@ -188,18 +170,19 @@ export function LandingPageClient() {
         )}
       </header>
 
-      {/* Main Content */}
-      <main className="flex-1">
+      {/* Main Sections */}
+      <main className="flex-1 relative z-[2]">
         <HeroSection />
         <StatsSection />
         <FeaturesSection />
-        <TemplatePreviews />
         <HowItWorksSection />
+        <TemplatePreviews />
         <TestimonialsSection />
         <FAQSection />
         <CTASection />
       </main>
 
+      {/* Footer */}
       <FooterSection />
     </div>
   );
