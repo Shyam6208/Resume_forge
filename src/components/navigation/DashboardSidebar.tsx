@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { UserMenu } from "@/components/navigation/UserMenu";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 
 export type DashboardTabId =
   | "resumes"
@@ -193,9 +194,7 @@ export function DashboardSidebar({
             {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20">
-              RF
-            </div>
+            <BrandLogoIcon size={28} className="w-7 h-7 rounded-lg shadow-md shadow-cyan-500/20" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
               Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
             </span>
@@ -224,9 +223,7 @@ export function DashboardSidebar({
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-white/[0.06]">
             <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20">
-                RF
-              </div>
+              <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20" />
               <span className="font-extrabold text-base tracking-tight text-foreground">
                 Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
               </span>
@@ -290,9 +287,7 @@ export function DashboardSidebar({
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-2">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-                RF
-              </div>
+              <BrandLogoIcon size={32} className="w-8 h-8 rounded-xl shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
               <span className="font-black text-lg tracking-tight text-foreground">
                 Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
               </span>

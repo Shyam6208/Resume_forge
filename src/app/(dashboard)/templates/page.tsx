@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { UserMenu } from "@/components/navigation/UserMenu";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import { TemplatesPanel } from "@/components/templates/TemplatesPanel";
 
 export default function TemplatesPage() {
@@ -12,9 +13,7 @@ export default function TemplatesPage() {
       <header className="sticky top-0 z-40 w-full h-16 bg-background/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-              RF
-            </div>
+            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
               Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
             </span>

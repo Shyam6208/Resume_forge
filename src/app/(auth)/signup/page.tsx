@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase/client";
 import { formatAuthError } from "@/hooks/useAuth";
 import { User, Mail, Lock, Eye, EyeOff, Loader2, ArrowRight, CheckCircle2 } from "lucide-react";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import toast from "react-hot-toast";
 
 const containerVariants = {
@@ -126,9 +127,9 @@ function SignupFormContent() {
         <motion.div variants={itemVariants} className="text-center space-y-3">
           <Link
             href="/"
-            className="inline-flex items-center justify-center w-12 h-12 bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 rounded-2xl border border-cyan-500/30 text-cyan-300 font-black text-sm hover:scale-105 transition-transform shadow-lg shadow-cyan-500/10 mx-auto"
+            className="inline-flex items-center justify-center hover:scale-105 transition-transform mx-auto"
           >
-            RF
+            <BrandLogoIcon size={48} className="w-12 h-12 rounded-2xl shadow-lg shadow-cyan-500/15" />
           </Link>
           <div>
             <h1 className="text-2xl font-black text-foreground tracking-tight">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { UserMenu } from "@/components/navigation/UserMenu";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import { Button } from "@/components/ui/button";
 import { HeroSection } from "./HeroSection";
 import { StatsSection } from "./StatsSection";
@@ -50,9 +51,7 @@ export function LandingPageClient() {
         >
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-sm shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-              RF
-            </div>
+            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
               Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
             </span>

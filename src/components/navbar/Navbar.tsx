@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import { supabase } from "@/lib/supabase/client";
 import {
   FileText,
@@ -62,9 +63,7 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-              RF
-            </div>
+            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
               Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
             </span>

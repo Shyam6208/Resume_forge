@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ATSCheckerPanel } from "@/components/ats/ATSCheckerPanel";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import { ArrowRight } from "lucide-react";
 
 export function ATSCheckerClient() {
@@ -10,10 +11,8 @@ export function ATSCheckerClient() {
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
       {/* Header */}
       <header className="sticky top-0 z-40 h-16 bg-background/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 flex items-center justify-between shadow-sm">
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="p-1.5 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-300 font-black text-xs">
-            RF
-          </span>
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
           <span className="font-black text-base text-foreground tracking-tight">
             ResumeForge
           </span>

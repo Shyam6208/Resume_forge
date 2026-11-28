@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { JobRoleCombobox } from "@/components/ui/job-role-combobox";
 import { TEMPLATES } from "@/config/templates.config";
 import type { TemplateConfig } from "@/config/templates.config";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import {
   GraduationCap,
   Sparkles,
@@ -237,9 +238,7 @@ function OnboardingContent() {
       <header className="max-w-4xl mx-auto w-full pt-4 space-y-4 relative z-10">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <span className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-400 font-extrabold text-sm shadow-xs">
-              RF
-            </span>
+            <BrandLogoIcon size={36} className="w-9 h-9 rounded-xl shadow-xs" />
             <span className="font-extrabold text-lg text-white tracking-tight">ResumeForge</span>
           </div>
 

@@ -9,6 +9,7 @@ import { useAutoSave } from "@/hooks/useAutoSave";
 import { useSaveImportedResume } from "@/hooks/useSaveImportedResume";
 import { TEMPLATES, TemplateConfig } from "@/config/templates.config";
 import { useUIStore } from "@/store/ui.store";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import { AIChatDrawer } from "@/components/ai/AIChatDrawer";
 import { CoverLetterModal } from "@/components/ai/CoverLetterModal";
 import { InterviewPrepModal } from "@/components/ai/InterviewPrepModal";
@@ -127,9 +128,7 @@ export function EditorToolbar() {
           className="flex items-center gap-1.5 group shrink-0"
           title="Go to Home Page"
         >
-          <span className="p-1 rounded-lg bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-400 font-extrabold text-xs group-hover:bg-cyan-500/30 transition-colors shadow-xs">
-            RF
-          </span>
+          <BrandLogoIcon size={28} className="w-7 h-7 rounded-lg group-hover:scale-105 transition-transform shadow-xs" />
           <span className="font-bold text-sm text-white tracking-tight hidden sm:inline">
             ResumeForge
           </span>

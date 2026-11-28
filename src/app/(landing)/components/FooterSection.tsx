@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 
 const PRODUCT_LINKS = [
   { label: "Resume Templates", href: "/templates" },
@@ -24,9 +25,7 @@ export function FooterSection() {
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-3">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20">
-                RF
-              </div>
+              <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
               <span className="font-black text-base text-foreground tracking-tight">
                 Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
               </span>

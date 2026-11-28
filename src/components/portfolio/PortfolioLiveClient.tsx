@@ -3,6 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import type { ResumeData } from "@/types/resume.types";
 import { supabase } from "@/lib/supabase/client";
+import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import {
   Mail,
   Phone,
@@ -135,9 +136,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
           {/* Brand & Live Indicator */}
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-1.5 rounded-lg bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-400 font-extrabold text-xs shadow-xs">
-              RF
-            </div>
+            <BrandLogoIcon size={28} className="w-7 h-7 rounded-lg shadow-xs" />
             <div className="flex items-center gap-2 min-w-0">
               <span className="font-bold text-sm text-white truncate hidden sm:inline">
                 {candidateName}
@@ -470,7 +469,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
         {/* Footer */}
         <footer className="text-center py-10 text-xs text-slate-500 border-t border-white/[0.08]">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <span className="p-1 rounded bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-400 font-extrabold text-xs">RF</span>
+            <BrandLogoIcon size={20} className="w-5 h-5 rounded shadow-xs" />
             <span>
               Real-time Portfolio powered by <span className="text-cyan-400 font-semibold">ResumeForge</span>
             </span>
