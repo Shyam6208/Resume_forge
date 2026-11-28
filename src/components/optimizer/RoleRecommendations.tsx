@@ -34,7 +34,7 @@ export function RoleRecommendations() {
         onClick={() => setExpanded(!expanded)}
       >
         <div className="flex items-center gap-2.5">
-          <div className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          <div className="p-1.5 rounded-lg bg-cyan-500/10 text-cyan-400 border border-sky-500/20">
             <Target className="w-4 h-4 text-cyan-400" />
           </div>
           <div className="text-left">
@@ -68,7 +68,7 @@ export function RoleRecommendations() {
               <h4 className="text-[11px] font-semibold text-foreground">Skills to Consider</h4>
               <div className="flex flex-wrap gap-1.5">
                 {missingRecommendedSkills.map(skill => (
-                  <div key={skill} className="flex items-center gap-1 bg-white/[0.04] text-cyan-300 border border-cyan-500/20 px-2 py-0.5 rounded-lg text-[10px] font-medium">
+                  <div key={skill} className="flex items-center gap-1 bg-white/[0.04] text-cyan-300 border border-sky-500/20 px-2 py-0.5 rounded-lg text-[10px] font-medium">
                     <PlusCircle className="w-3 h-3 text-cyan-400" />
                     <span>{skill}</span>
                   </div>

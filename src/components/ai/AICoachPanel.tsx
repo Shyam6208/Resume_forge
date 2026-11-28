@@ -251,7 +251,7 @@ export function AICoachPanel() {
       {/* Header Tabs */}
       <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-sky-500/15 to-blue-500/10 text-cyan-400 border border-sky-500/25 shadow-md shadow-cyan-500/10">
             <Bot className="w-4 h-4 text-cyan-400" />
           </div>
           <div>
@@ -271,7 +271,7 @@ export function AICoachPanel() {
           onClick={() => setActiveTab("analysis")}
           className={`py-1.5 rounded-lg font-semibold transition-all ${
             activeTab === "analysis"
-              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
+              ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
           }`}
         >
@@ -282,7 +282,7 @@ export function AICoachPanel() {
           onClick={() => setActiveTab("jd-match")}
           className={`py-1.5 rounded-lg font-semibold transition-all ${
             activeTab === "jd-match"
-              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
+              ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
           }`}
         >
@@ -293,7 +293,7 @@ export function AICoachPanel() {
           onClick={() => setActiveTab("skill-gap")}
           className={`py-1.5 rounded-lg font-semibold transition-all ${
             activeTab === "skill-gap"
-              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
+              ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
               : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
           }`}
         >
@@ -306,7 +306,7 @@ export function AICoachPanel() {
         <div className="space-y-4">
           {!analysis && (
             <div className="p-5 rounded-2xl bg-card/70 border border-white/[0.08] text-center space-y-3 shadow-lg shadow-black/20">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto shadow-md shadow-cyan-500/10">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500/15 to-blue-500/10 border border-sky-500/25 text-cyan-400 flex items-center justify-center mx-auto shadow-md shadow-cyan-500/10">
                 <BrainCircuit className="w-6 h-6 animate-pulse" />
               </div>
               <div className="space-y-1">
@@ -319,7 +319,7 @@ export function AICoachPanel() {
                 type="button"
                 disabled={isAnalyzing}
                 onClick={handleRunAnalysis}
-                className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all"
+                className="w-full h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center justify-center gap-2 transition-all"
               >
                 {isAnalyzing ? (
                   <>
@@ -376,7 +376,7 @@ export function AICoachPanel() {
 
               {/* ATS Shortlist Improvements */}
               {analysis.atsImprovements?.length > 0 && (
-                <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 space-y-2">
+                <div className="p-3.5 rounded-2xl bg-cyan-500/10 border border-sky-500/20 space-y-2">
                   <div className="flex items-center gap-2 text-xs font-bold text-cyan-300">
                     <Target className="w-4 h-4 text-cyan-400 shrink-0" />
                     <span>ATS Shortlist Recommendations</span>
@@ -437,7 +437,7 @@ export function AICoachPanel() {
                           <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider block mb-1">Frameworks & Libraries</span>
                           <div className="flex flex-wrap gap-1.5">
                             {analysis.missingKeywords.frameworks.map((kw, i) => (
-                              <span key={i} className="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 text-[11px] font-mono">
+                              <span key={i} className="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-300 border border-sky-500/20 text-[11px] font-mono">
                                 + {kw}
                               </span>
                             ))}
@@ -520,7 +520,7 @@ export function AICoachPanel() {
                         <div className="text-[11px] text-amber-300">{sec.currentIssue}</div>
                         <div className="text-[11px] text-muted-foreground">{sec.suggestedImprovement}</div>
                         {sec.exampleText && (
-                          <div className="p-2.5 rounded-lg bg-cyan-500/5 border border-cyan-500/20 text-[11px] text-cyan-300 font-mono">
+                          <div className="p-2.5 rounded-lg bg-cyan-500/5 border border-sky-500/20 text-[11px] text-cyan-300 font-mono">
                             &ldquo;{sec.exampleText}&rdquo;
                           </div>
                         )}
@@ -583,7 +583,7 @@ export function AICoachPanel() {
               type="button"
               disabled={isMatching || jobDescription.trim().length < 30}
               onClick={handleRunJDMatch}
-              className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all"
+              className="w-full h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center justify-center gap-2 transition-all"
             >
               {isMatching ? (
                 <>
@@ -640,7 +640,7 @@ export function AICoachPanel() {
             <Button
               type="button"
               onClick={() => setIsCoverLetterModalOpen(true)}
-              className="w-full h-9 text-xs bg-white/[0.04] border border-cyan-500/30 text-cyan-300 font-semibold rounded-xl hover:bg-cyan-500/10 transition-all"
+              className="w-full h-9 text-xs bg-white/[0.04] border border-sky-500/25 text-cyan-300 font-semibold rounded-xl hover:bg-cyan-500/10 transition-all"
             >
               <FileText className="w-3.5 h-3.5 mr-1.5 text-cyan-400" />
               <span>Cover Letter</span>
@@ -671,14 +671,14 @@ export function AICoachPanel() {
               <Button
                 type="button"
                 onClick={() => setActiveTab("jd-match")}
-                className="w-full h-9 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25"
+                className="w-full h-9 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20"
               >
                 Go to JD Matcher
               </Button>
             </div>
           ) : !skillGapData ? (
             <div className="p-5 rounded-2xl bg-card/70 border border-white/[0.08] text-center space-y-3">
-              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400 flex items-center justify-center mx-auto">
                 <LineChart className="w-6 h-6 animate-pulse" />
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed max-w-[250px] mx-auto">
@@ -691,7 +691,7 @@ export function AICoachPanel() {
                   setActiveTab("jd-match");
                   handleRunJDMatch();
                 }}
-                className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2"
+                className="w-full h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center justify-center gap-2"
               >
                 {isMatching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Target className="w-4 h-4" />}
                 <span>Analyze Job</span>

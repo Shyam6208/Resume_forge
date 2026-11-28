@@ -256,7 +256,7 @@ export function AdminUsersClient() {
             setLoadingState("loading");
             setRefreshTrigger((p) => p + 1);
           }}
-          className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all active:scale-[0.98]"
+          className="px-6 py-2.5 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-sm font-bold rounded-xl shadow-lg shadow-sky-500/20 transition-all active:scale-[0.98]"
         >
           Try Again
         </button>
@@ -316,7 +316,7 @@ export function AdminUsersClient() {
       {debouncedSearch && (
         <div className="flex flex-wrap items-center gap-2 px-1">
           <span className="text-xs font-semibold text-muted-foreground">Active Filters:</span>
-          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-medium text-cyan-300">
+          <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-xs font-medium text-cyan-300">
             <span>Search: <strong className="text-foreground font-semibold">{debouncedSearch}</strong></span>
             <button 
               onClick={handleClearSearch}
@@ -406,7 +406,7 @@ export function AdminUsersClient() {
                           onClick={() => handlePageChange(p as number)}
                           className={`w-9 h-9 p-0 font-bold rounded-xl text-sm ${
                             page === p 
-                              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white border-transparent shadow-sm" 
+                              ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm" 
                               : "bg-card border-white/[0.08] text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
                           }`}
                         >
@@ -458,7 +458,7 @@ function PageHeader({
         <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight flex items-center gap-2">
           <span>Users</span>
           {count > 0 && (
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-sky-500/20 font-bold">
               {count}
             </span>
           )}
@@ -693,7 +693,7 @@ function UserCard({
       <button
         type="button"
         onClick={() => onViewDetails(user)}
-        className="w-full h-10 flex items-center justify-center gap-2 text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 rounded-xl hover:bg-cyan-500/20 transition-colors"
+        className="w-full h-10 flex items-center justify-center gap-2 text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-sky-500/20 rounded-xl hover:bg-cyan-500/20 transition-colors"
       >
         <User className="w-3.5 h-3.5" />
         View Details
@@ -711,7 +711,7 @@ function EmptyState({
 }) {
   return (
     <div className="rounded-3xl bg-card/85 backdrop-blur-xl border border-white/[0.08] shadow-xl p-12 text-center space-y-4">
-      <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto">
+      <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-sky-500/20 flex items-center justify-center mx-auto">
         <Users className="w-6 h-6 text-cyan-400" />
       </div>
       <div className="space-y-1">

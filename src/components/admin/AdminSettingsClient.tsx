@@ -111,7 +111,7 @@ export function AdminSettingsClient() {
         </p>
         <button
           onClick={handleRefresh}
-          className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all active:scale-[0.98]"
+          className="px-6 py-2.5 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-sm font-bold rounded-xl shadow-lg shadow-sky-500/20 transition-all active:scale-[0.98]"
         >
           Try Again
         </button>
@@ -162,7 +162,7 @@ export function AdminSettingsClient() {
         {/* Platform Overview */}
         <div className="p-6 rounded-3xl bg-card/85 backdrop-blur-xl border border-white/[0.08] shadow-xl flex flex-col">
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+            <div className="p-2.5 rounded-2xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400">
               <Server className="w-5 h-5" />
             </div>
             <div>
@@ -269,7 +269,7 @@ export function AdminSettingsClient() {
         {/* AI Service Status */}
         <div className="p-6 rounded-3xl bg-card/85 backdrop-blur-xl border border-white/[0.08] shadow-xl flex flex-col">
           <div className="flex items-center gap-3 mb-6">
-            <div className="p-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+            <div className="p-2.5 rounded-2xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400">
               <Bot className="w-5 h-5" />
             </div>
             <div>

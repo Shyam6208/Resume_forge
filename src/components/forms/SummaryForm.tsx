@@ -55,7 +55,7 @@ export function SummaryForm() {
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-sky-500/15 to-blue-500/10 text-cyan-400 border border-sky-500/25 shadow-md shadow-cyan-500/10">
             <FileText className="w-4 h-4 text-cyan-400" />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function SummaryForm() {
             variant="outline"
             size="sm"
             onClick={() => openLibrary("summary")}
-            className="flex items-center gap-1.5 text-xs text-cyan-300 border-cyan-500/30 bg-cyan-500/10 hover:bg-cyan-500/20 rounded-xl transition-colors"
+            className="flex items-center gap-1.5 text-xs text-cyan-300 border-sky-500/25 bg-cyan-500/10 hover:bg-cyan-500/20 rounded-xl transition-colors"
           >
             <BookOpen className="w-3.5 h-3.5" />
             <span>Use Template</span>

@@ -77,7 +77,7 @@ export function VolunteerForm() {
     <div className="space-y-5">
       <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-sky-500/15 to-blue-500/10 text-cyan-400 border border-sky-500/25 shadow-md shadow-cyan-500/10">
             <HeartHandshake className="w-4 h-4 text-cyan-400" />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function VolunteerForm() {
           type="button"
           size="sm"
           onClick={addEntry}
-          className="bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold text-xs rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1.5 transition-all"
+          className="bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-xs rounded-xl shadow-md shadow-sky-500/20 flex items-center gap-1.5 transition-all"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Role</span>
@@ -124,7 +124,7 @@ export function VolunteerForm() {
             >
               <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center">
+                  <span className="w-6 h-6 rounded-lg bg-cyan-500/10 border border-sky-500/20 text-cyan-300 font-bold text-xs flex items-center justify-center">
                     {index + 1}
                   </span>
                   <span className="text-xs font-semibold text-foreground">

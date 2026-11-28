@@ -51,9 +51,9 @@ export function RoleOptimizerPanel() {
           type="button"
           onClick={optimize}
           disabled={isOptimizing || !selectedRole}
-          className="w-full h-10 text-xs font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white rounded-xl shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2"
+          className="w-full h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl transition-all flex items-center justify-center gap-2"
         >
-          <Rocket className="w-4 h-4 text-white" />
+          <Rocket className="w-4 h-4 text-slate-950" />
           <span>{isOptimizing ? "Analyzing..." : "Optimize My Resume"}</span>
         </Button>
         <p className="text-[10px] text-muted-foreground text-center">
@@ -103,22 +103,22 @@ export function RoleOptimizerPanel() {
           onValueChange={(v) => setActiveReviewTab(v as "changes" | "skills" | "keywords")}
           className="w-full"
         >
-          <TabsList className="grid grid-cols-3 h-8 bg-card/80 border border-white/[0.08] p-0.5 rounded-xl mb-4">
+          <TabsList className="grid grid-cols-3 h-8 bg-[#090D16] border border-white/[0.08] p-0.5 rounded-xl mb-4">
             <TabsTrigger
               value="changes"
-              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-extrabold transition-all"
+              className="text-[10px] font-medium py-1 rounded-lg text-slate-400 hover:text-white data-[state=active]:bg-white/[0.10] data-[state=active]:text-white data-[state=active]:border data-[state=active]:border-white/[0.14] data-[state=active]:shadow-sm transition-all"
             >
               Changes ({pendingCount})
             </TabsTrigger>
             <TabsTrigger
               value="skills"
-              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-extrabold transition-all"
+              className="text-[10px] font-medium py-1 rounded-lg text-slate-400 hover:text-white data-[state=active]:bg-white/[0.10] data-[state=active]:text-white data-[state=active]:border data-[state=active]:border-white/[0.14] data-[state=active]:shadow-sm transition-all"
             >
               Skills Gap
             </TabsTrigger>
             <TabsTrigger
               value="keywords"
-              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-extrabold transition-all"
+              className="text-[10px] font-medium py-1 rounded-lg text-slate-400 hover:text-white data-[state=active]:bg-white/[0.10] data-[state=active]:text-white data-[state=active]:border data-[state=active]:border-white/[0.14] data-[state=active]:shadow-sm transition-all"
             >
               Keywords
             </TabsTrigger>

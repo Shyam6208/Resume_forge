@@ -177,7 +177,7 @@ export function AdminTemplatesClient() {
         <div className="space-y-1">
           <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight flex items-center gap-2">
             <span>Template Management</span>
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-sky-500/20 font-bold">
               {TEMPLATES.length + dbTemplates.length} Total
             </span>
           </h1>
@@ -186,8 +186,8 @@ export function AdminTemplatesClient() {
           </p>
         </div>
         <Link href="/admin/templates/create">
-          <Button type="button" className="h-11 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl flex items-center gap-2 shadow-lg shadow-blue-600/25 border-0">
-            <Plus className="w-4 h-4 text-white" />
+          <Button type="button" className="h-11 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl flex items-center gap-2 shadow-lg shadow-sky-500/20 border-0">
+            <Plus className="w-4 h-4 text-slate-950" />
             <span>Create New Template</span>
           </Button>
         </Link>
@@ -195,10 +195,10 @@ export function AdminTemplatesClient() {
 
       {/* Tab Switcher */}
       <div className="flex gap-1 bg-card/80 p-1 rounded-2xl border border-white/[0.08] w-fit">
-        <button type="button" onClick={() => setActiveTab("custom")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "custom" ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
+        <button type="button" onClick={() => setActiveTab("custom")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "custom" ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
           Custom Templates ({dbTemplates.length})
         </button>
-        <button type="button" onClick={() => setActiveTab("builtin")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "builtin" ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
+        <button type="button" onClick={() => setActiveTab("builtin")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "builtin" ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
           Built-in ({TEMPLATES.length})
         </button>
       </div>
@@ -235,8 +235,8 @@ export function AdminTemplatesClient() {
               <p className="text-sm font-bold text-foreground">No custom templates yet</p>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">Create your first custom template to make it available for users.</p>
               <Link href="/admin/templates/create">
-                <Button className="mt-2 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-600/25 border-0">
-                  <Plus className="w-3.5 h-3.5 mr-1.5 text-white" />Create Template
+                <Button className="mt-2 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-xs rounded-xl border-0">
+                  <Plus className="w-3.5 h-3.5 mr-1.5 text-slate-950" />Create Template
                 </Button>
               </Link>
             </div>
@@ -343,7 +343,7 @@ export function AdminTemplatesClient() {
                       <tr key={template.id} className="hover:bg-white/[0.02] transition-colors">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-sky-500/20 flex items-center justify-center shrink-0">
                               <FileCode2 className="w-5 h-5 text-cyan-400" />
                             </div>
                             <div>
@@ -371,7 +371,7 @@ export function AdminTemplatesClient() {
                               <span className="text-xs text-muted-foreground">resumes ({percentage}%)</span>
                             </div>
                             <div className="w-28 h-1.5 bg-card rounded-full overflow-hidden border border-white/[0.04]">
-                              <div className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full" style={{ width: `${Math.min(100, Number(percentage))}%` }} />
+                              <div className="h-full bg-gradient-to-r from-sky-300 to-cyan-400 rounded-full" style={{ width: `${Math.min(100, Number(percentage))}%` }} />
                             </div>
                           </div>
                         </td>

@@ -219,7 +219,7 @@ export function AdminAnalyticsClient() {
         <p className="text-muted-foreground max-w-md mb-8 whitespace-pre-wrap">{error}</p>
         <button
           onClick={handleRefresh}
-          className="mt-4 px-6 py-2.5 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all active:scale-[0.98]"
+          className="mt-4 px-6 py-2.5 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-sm font-bold rounded-xl shadow-lg shadow-sky-500/20 transition-all active:scale-[0.98]"
         >
           Try Again
         </button>
@@ -363,8 +363,8 @@ export function AdminAnalyticsClient() {
       title: "Total Users",
       value: data.totalUsers,
       icon: Users,
-      gradient: "from-cyan-500/10 via-blue-500/10 to-violet-500/10",
-      borderColor: "border-cyan-500/20",
+      gradient: "from-sky-500/10 to-blue-500/5",
+      borderColor: "border-sky-500/20",
       iconBg: "bg-cyan-500/10",
       iconColor: "text-cyan-400",
       glowColor: "hover:shadow-cyan-500/10",
@@ -384,7 +384,7 @@ export function AdminAnalyticsClient() {
       value: data.totalDownloads,
       icon: Download,
       gradient: "from-cyan-500/10 to-blue-500/10",
-      borderColor: "border-cyan-500/20",
+      borderColor: "border-sky-500/20",
       iconBg: "bg-cyan-500/10",
       iconColor: "text-cyan-400",
       glowColor: "hover:shadow-cyan-500/10",
@@ -437,7 +437,7 @@ export function AdminAnalyticsClient() {
                   onClick={() => setDays(range.value)}
                   className={`px-4 py-2 text-xs font-bold rounded-xl transition-all duration-200 ${
                     days === range.value
-                      ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25"
+                      ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                       : "text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
                   }`}
                 >
@@ -507,7 +507,7 @@ export function AdminAnalyticsClient() {
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">New signups over last {days} days</p>
               </div>
-              <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+              <div className="p-2 rounded-xl bg-cyan-500/10 border border-sky-500/20">
                 <TrendingUp className="w-4 h-4 text-cyan-400" />
               </div>
             </div>
@@ -546,7 +546,7 @@ export function AdminAnalyticsClient() {
         <StaggerCard index={6}>
           <div className="bg-card/85 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 shadow-xl">
             <div className="flex items-center gap-2 mb-5">
-              <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+              <div className="p-2 rounded-xl bg-cyan-500/10 border border-sky-500/20">
                 <Users className="w-4 h-4 text-cyan-400" />
               </div>
               <h2 className="text-base font-bold text-foreground">User Analytics</h2>
@@ -558,7 +558,7 @@ export function AdminAnalyticsClient() {
                 { icon: Users, iconColor: "text-muted-foreground", label: "Guest Users", value: data.guestUsers },
                 { icon: Shield, iconColor: "text-amber-400", label: "Admin Users", value: data.adminUsers },
               ].map((item, i) => (
-                <div key={i} className="group flex items-center justify-between p-4 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-violet-400/35 transition-all duration-200">
+                <div key={i} className="group flex items-center justify-between p-4 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-sky-500/30 transition-all duration-200">
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-3">
                       <item.icon className={`w-5 h-5 ${item.iconColor}`} />
@@ -778,7 +778,7 @@ export function AdminAnalyticsClient() {
           <div className="bg-card/85 backdrop-blur-xl border border-white/[0.08] rounded-3xl p-6 shadow-xl flex flex-col">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2">
-                <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
+                <div className="p-2 rounded-xl bg-cyan-500/10 border border-sky-500/20">
                   <Users className="w-4 h-4 text-cyan-400" />
                 </div>
                 <div>
@@ -797,7 +797,7 @@ export function AdminAnalyticsClient() {
                       initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.8 + i * 0.1, type: "spring", stiffness: 200, damping: 20 }}
-                      className="flex items-center justify-between p-3.5 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-violet-400/35 transition-all duration-200 group"
+                      className="flex items-center justify-between p-3.5 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-sky-500/30 transition-all duration-200 group"
                     >
                       <div className="flex items-center gap-3">
                         <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold ${
@@ -813,7 +813,7 @@ export function AdminAnalyticsClient() {
                           <p className="text-xs text-muted-foreground">{user.email}</p>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-cyan-500/20">
+                      <div className="flex items-center gap-2 bg-cyan-500/10 px-3 py-1.5 rounded-xl border border-sky-500/20">
                         <span className="text-sm font-bold text-cyan-400 font-mono">{user.count}</span>
                         <span className="text-xs text-muted-foreground">resumes</span>
                       </div>

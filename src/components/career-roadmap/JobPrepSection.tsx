@@ -23,7 +23,7 @@ export function JobPrepSection({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.06]">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500/15 to-blue-500/10 border border-sky-500/25 text-cyan-300 flex items-center justify-center shrink-0">
             <Trophy className="w-5 h-5" />
           </div>
           <div>
@@ -55,7 +55,7 @@ export function JobPrepSection({
               key={item.id}
               className={`p-4 rounded-2xl border transition-all ${
                 isDone
-                  ? "bg-cyan-500/[0.03] border-cyan-500/30"
+                  ? "bg-cyan-500/[0.03] border-sky-500/25"
                   : "bg-white/[0.02] border-white/[0.06] hover:border-white/[0.12]"
               }`}
             >
@@ -65,7 +65,7 @@ export function JobPrepSection({
                   onClick={() => onToggleTask(item.id)}
                   className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-all cursor-pointer ${
                     isDone
-                      ? "bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 text-white shadow-xs"
+                      ? "bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] shadow-xs"
                       : "border-2 border-white/20 hover:border-cyan-400 bg-white/[0.04]"
                   }`}
                   aria-label={isDone ? `Mark ${item.title} as incomplete` : `Mark ${item.title} as complete`}

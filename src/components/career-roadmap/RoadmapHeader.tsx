@@ -59,18 +59,18 @@ export function RoadmapHeader({
   return (
     <div className="rounded-3xl bg-card border border-white/[0.08] p-5 sm:p-7 space-y-6 relative overflow-hidden shadow-xl">
       {/* Background Subtle Gradient Glow */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-cyan-500/10 via-violet-500/8 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-sky-500/[0.08] via-blue-600/[0.04] to-transparent rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Bar: Icon, Title, and Action Buttons */}
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 relative z-10">
         <div className="flex items-start gap-4">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/10">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-sky-500/15 to-blue-500/10 border border-sky-500/25 text-cyan-300 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/10">
             <RoadmapIconRenderer name={roadmap.iconName} className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>
 
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-sky-500/25">
                 {roadmap.category}
               </span>
               <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/[0.06] text-muted-foreground border border-white/[0.08]">
@@ -98,7 +98,7 @@ export function RoadmapHeader({
 
           <Link
             href={`/onboarding?role=${encodeURIComponent(roadmap.title)}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold text-xs shadow-md shadow-blue-600/25 transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-xs shadow-md shadow-sky-500/20 transition-all hover:scale-105 active:scale-95"
           >
             <FileText className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Create Tailored Resume</span>
@@ -185,7 +185,7 @@ export function RoadmapHeader({
         {/* Progress Summary Card */}
         <div className="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center shrink-0">
               <Trophy className="w-4 h-4" />
             </div>
             <div>
@@ -227,7 +227,7 @@ export function RoadmapHeader({
 
         <div className="w-full h-3 bg-white/[0.06] rounded-full overflow-hidden p-0.5">
           <div
-            className="h-full bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 rounded-full transition-all duration-500 shadow-sm shadow-violet-500/25"
+            className="h-full bg-gradient-to-r from-sky-400 to-cyan-400 rounded-full transition-all duration-500 shadow-sm shadow-sky-500/20"
             style={{ width: `${stats.completionPercentage}%` }}
           />
         </div>

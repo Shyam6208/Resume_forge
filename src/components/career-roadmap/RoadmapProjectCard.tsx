@@ -19,7 +19,7 @@ export function RoadmapProjectCard({
       className={`rounded-2xl p-5 border transition-all duration-200 relative overflow-hidden ${
         isCompleted
           ? "bg-emerald-500/[0.04] border-emerald-500/30 shadow-md"
-          : "bg-gradient-to-br from-card via-card to-white/[0.02] border-white/[0.08] hover:border-violet-400/35"
+          : "bg-gradient-to-br from-card via-card to-white/[0.02] border-white/[0.08] hover:border-sky-500/30"
       }`}
     >
       {/* Background Accent Pill */}
@@ -96,7 +96,7 @@ export function RoadmapProjectCard({
         {project.techStack.map((tech) => (
           <span
             key={tech}
-            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.05] text-cyan-300 border border-cyan-500/20"
+            className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white/[0.05] text-cyan-300 border border-sky-500/20"
           >
             {tech}
           </span>

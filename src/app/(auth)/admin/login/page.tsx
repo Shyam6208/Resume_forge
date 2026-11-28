@@ -167,10 +167,10 @@ function AdminLoginFormContent() {
   };
 
   return (
-    <div className="w-full max-w-md bg-slate-900/90 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+    <div className="w-full max-w-md bg-[#0B101B]/90 backdrop-blur-2xl border border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
       {/* Header */}
       <div className="text-center space-y-2">
-        <div className="inline-flex items-center justify-center w-14 h-14 bg-indigo-600/20 rounded-2xl border border-indigo-500/30 text-indigo-400 font-bold shadow-lg mx-auto">
+        <div className="inline-flex items-center justify-center w-14 h-14 bg-sky-500/15 rounded-2xl border border-sky-500/25 text-sky-400 font-bold shadow-lg mx-auto">
           <ShieldCheck className="w-7 h-7" />
         </div>
         <h1 className="text-2xl font-extrabold text-white tracking-tight">
@@ -249,7 +249,7 @@ function AdminLoginFormContent() {
               placeholder="admin.resumeforage@gmail.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full h-11 pl-10 pr-4 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full h-11 pl-10 pr-4 bg-[#0F1624]/90 border border-white/[0.08] hover:border-white/[0.15] rounded-xl text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400/60 transition-all"
               required
             />
           </div>
@@ -263,7 +263,7 @@ function AdminLoginFormContent() {
               type="button"
               onClick={handleForgotPassword}
               disabled={isResetLoading}
-              className="text-[11px] text-indigo-400 hover:text-indigo-300 font-medium transition-colors"
+              className="text-[11px] text-sky-400 hover:text-sky-300 font-medium transition-colors"
             >
               {isResetLoading ? "Sending reset email..." : "Forgot Password?"}
             </button>
@@ -275,7 +275,7 @@ function AdminLoginFormContent() {
               placeholder="••••••••••••"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full h-11 pl-10 pr-10 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+              className="w-full h-11 pl-10 pr-10 bg-[#0F1624]/90 border border-white/[0.08] hover:border-white/[0.15] rounded-xl text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400/60 transition-all"
               required
             />
             <button
@@ -292,10 +292,10 @@ function AdminLoginFormContent() {
         <button
           type="submit"
           disabled={isLoading || isGoogleLoading}
-          className="w-full h-11 px-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold text-xs sm:text-sm rounded-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
+          className="w-full h-11 px-4 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-xs sm:text-sm rounded-xl transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
         >
           {isLoading ? (
-            <Loader2 className="w-5 h-5 animate-spin text-white" />
+            <Loader2 className="w-5 h-5 animate-spin text-slate-950" />
           ) : (
             <span>Sign In to Admin Portal</span>
           )}
@@ -359,7 +359,7 @@ function AdminLoginFormContent() {
 
 export default function AdminLoginPage() {
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen bg-slate-950 flex items-center justify-center p-4 selection:bg-sky-500 selection:text-white">
       <Suspense fallback={<div className="min-h-screen bg-slate-950" />}>
         <AdminLoginFormContent />
       </Suspense>

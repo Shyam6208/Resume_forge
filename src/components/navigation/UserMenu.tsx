@@ -88,9 +88,9 @@ export function UserMenu() {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-2 py-1.5 rounded-full bg-card border border-white/[0.08] hover:border-violet-400/35 text-foreground/80 transition-all text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-cyan-500/40 shadow-xs group cursor-pointer"
+        className="flex items-center gap-2 px-2 py-1.5 rounded-full bg-card border border-white/[0.08] hover:border-sky-500/30 text-foreground/80 transition-all text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-cyan-500/40 shadow-xs group cursor-pointer"
       >
-        <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center text-[10px] font-bold overflow-hidden shrink-0">
+        <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-sky-500/15 to-blue-500/10 border border-sky-500/25 text-cyan-300 flex items-center justify-center text-[10px] font-bold overflow-hidden shrink-0">
           {rawAvatarUrl && !imgError ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -113,7 +113,7 @@ export function UserMenu() {
       {isOpen && (
         <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-card/95 backdrop-blur-xl border border-white/[0.08] shadow-2xl p-2 z-50 text-foreground space-y-1 animate-in fade-in slide-in-from-top-2 duration-150">
           <div className="px-3 py-2 border-b border-white/[0.06] mb-1 flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
+            <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-sky-500/15 to-blue-500/10 border border-sky-500/25 text-cyan-300 flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
               {rawAvatarUrl && !imgError ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -160,9 +160,9 @@ export function UserMenu() {
             <Link
               href="/admin"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-indigo-400 hover:text-indigo-300 hover:bg-indigo-500/10 transition-colors"
+              className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-sky-400 hover:text-sky-300 hover:bg-sky-500/10 transition-colors"
             >
-              <ShieldCheck className="w-4 h-4 text-indigo-400" />
+              <ShieldCheck className="w-4 h-4 text-sky-400" />
               <span>Admin Panel</span>
             </Link>
           )}

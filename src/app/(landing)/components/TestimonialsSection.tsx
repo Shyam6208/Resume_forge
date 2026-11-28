@@ -86,7 +86,7 @@ export function TestimonialsSection() {
     <section className="py-20 sm:py-24 px-4 sm:px-6 relative overflow-hidden bg-card/20 border-y border-white/[0.06]">
       {/* Header */}
       <div className="max-w-4xl mx-auto text-center space-y-3 mb-14">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-sky-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
           <ShieldCheck className="w-3.5 h-3.5" />
           <span>Candidate Stories</span>
         </div>
@@ -104,7 +104,7 @@ export function TestimonialsSection() {
           {[...ROW_1, ...ROW_1].map((t, idx) => (
             <div
               key={`row1-${idx}`}
-              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
+              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-sky-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -124,7 +124,7 @@ export function TestimonialsSection() {
               </div>
 
               <div className="flex items-center gap-3 pt-3 border-t border-white/[0.06]">
-                <div className="w-9 h-9 rounded-full bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-full bg-cyan-500/15 border border-sky-500/25 flex items-center justify-center text-cyan-400 font-bold text-xs shrink-0">
                   {t.avatar}
                 </div>
                 <div className="min-w-0">
@@ -145,7 +145,7 @@ export function TestimonialsSection() {
           {[...ROW_2, ...ROW_2].map((t, idx) => (
             <div
               key={`row2-${idx}`}
-              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
+              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-sky-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -165,7 +165,7 @@ export function TestimonialsSection() {
               </div>
 
               <div className="flex items-center gap-3 pt-3 border-t border-white/[0.06]">
-                <div className="w-9 h-9 rounded-full bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xs shrink-0">
+                <div className="w-9 h-9 rounded-full bg-cyan-500/15 border border-sky-500/25 flex items-center justify-center text-cyan-400 font-bold text-xs shrink-0">
                   {t.avatar}
                 </div>
                 <div className="min-w-0">

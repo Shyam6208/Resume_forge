@@ -14,7 +14,7 @@ const inter = Inter({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#04061e",
+  themeColor: "#06090F",
 };
 
 export const metadata: Metadata = {
@@ -63,9 +63,9 @@ export default function RootLayout({
             duration: 3000,
             style: {
               borderRadius: "10px",
-              background: "#0a0d2e",
-              color: "#e6eefa",
-              border: "1px solid rgba(56, 189, 248, 0.22)",
+              background: "#0F1624",
+              color: "#F8FAFC",
+              border: "1px solid rgba(255, 255, 255, 0.08)",
             },
           }}
         />

@@ -125,8 +125,8 @@ export function AdminReliabilityClient() {
             <p className="text-sm font-bold text-foreground">Unable to check system health.</p>
             <p className="text-xs text-muted-foreground">{errorMessage}</p>
           </div>
-          <Button onClick={handleRefresh} className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25">
-            <RefreshCw className="w-3.5 h-3.5 mr-1.5 text-white" />
+          <Button onClick={handleRefresh} className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20">
+            <RefreshCw className="w-3.5 h-3.5 mr-1.5 text-slate-950" />
             Try Again
           </Button>
         </div>
@@ -142,7 +142,7 @@ export function AdminReliabilityClient() {
           <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight flex items-center gap-2">
             <span>Platform Reliability</span>
             {healthData?.application.environment === "production" ? (
-              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold uppercase tracking-widest">
+              <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-sky-500/20 font-bold uppercase tracking-widest">
                 Production
               </span>
             ) : (
@@ -224,7 +224,7 @@ export function AdminReliabilityClient() {
                 <div className="flex items-center gap-3">
                   <div className={`p-2.5 rounded-xl border ${
                     healthData.authentication.status === "configured" 
-                      ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-400" 
+                      ? "bg-cyan-500/10 border-sky-500/20 text-cyan-400" 
                       : "bg-amber-500/10 border-amber-500/20 text-amber-400"
                   }`}>
                     <Lock className="w-5 h-5" />

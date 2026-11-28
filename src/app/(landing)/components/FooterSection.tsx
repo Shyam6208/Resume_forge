@@ -19,15 +19,15 @@ const ACCOUNT_LINKS = [
 
 export function FooterSection() {
   return (
-    <footer className="w-full border-t border-white/[0.06] bg-card/30 text-muted-foreground py-12 px-4 sm:px-6">
+    <footer className="w-full border-t border-white/[0.08] bg-[#090D16]/60 text-muted-foreground py-12 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-3">
             <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
+              <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform" />
               <span className="font-black text-base text-foreground tracking-tight">
-                Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
+                Resume<span className="bg-gradient-to-r from-sky-300 to-cyan-400 bg-clip-text text-transparent">Forge</span>
               </span>
             </Link>
             <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
@@ -49,7 +49,7 @@ export function FooterSection() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-cyan-400 transition-colors"
+                    className="text-muted-foreground hover:text-sky-400 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -68,7 +68,7 @@ export function FooterSection() {
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-muted-foreground hover:text-cyan-400 transition-colors"
+                    className="text-muted-foreground hover:text-sky-400 transition-colors"
                   >
                     {link.label}
                   </Link>
@@ -79,9 +79,15 @@ export function FooterSection() {
         </div>
 
         {/* Bottom Copyright Row */}
-        <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground/70">
+        <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground/70">
           <p>&copy; {new Date().getFullYear()} ResumeForge. Built for career acceleration.</p>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy" className="hover:text-foreground transition-colors">
+              Privacy Policy
+            </Link>
+            <Link href="/terms" className="hover:text-foreground transition-colors">
+              Terms of Service
+            </Link>
             <Link href="#features" className="hover:text-foreground transition-colors">
               Features
             </Link>

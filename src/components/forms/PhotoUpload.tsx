@@ -113,7 +113,7 @@ export function PhotoUpload({
                 type="button"
                 size="sm"
                 onClick={() => open()}
-                className="h-8 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1.5 transition-all"
+                className="h-8 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center gap-1.5 transition-all"
               >
                 <Camera className="w-3.5 h-3.5" />
                 <span>{photoUrl ? "Change Photo" : "Upload Photo"}</span>

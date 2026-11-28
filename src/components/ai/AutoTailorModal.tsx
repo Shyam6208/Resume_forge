@@ -136,10 +136,10 @@ export function AutoTailorModal({ isOpen, onClose }: AutoTailorModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
+      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white">
-            <div className="p-2 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+            <div className="p-2 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400">
               <Zap className="w-5 h-5" />
             </div>
             1-Click ATS Auto-Tailor
@@ -165,11 +165,11 @@ export function AutoTailorModal({ isOpen, onClose }: AutoTailorModalProps) {
               <Button
                 onClick={handleGenerate}
                 disabled={isLoading || jd.trim().length < 30}
-                className="bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold px-6 rounded-xl shadow-md shadow-blue-600/25 transition-all active:scale-95 disabled:opacity-50"
+                className="bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] px-6 rounded-xl shadow-md shadow-sky-500/20 transition-all active:scale-95 disabled:opacity-50"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 mr-2 animate-spin text-white" /> Tailoring...
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin text-slate-950" /> Tailoring...
                   </>
                 ) : (
                   <>
@@ -200,7 +200,7 @@ export function AutoTailorModal({ isOpen, onClose }: AutoTailorModalProps) {
                   style={{ width: `${result.atsScoreBefore}%` }}
                 />
                 <div
-                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full transition-all duration-1000 delay-500"
+                  className="absolute inset-y-0 left-0 bg-gradient-to-r from-sky-300 to-cyan-400 rounded-full transition-all duration-1000 delay-500"
                   style={{ width: `${result.atsScoreAfter}%`, opacity: 0.9 }}
                 />
               </div>
@@ -289,7 +289,7 @@ export function AutoTailorModal({ isOpen, onClose }: AutoTailorModalProps) {
             <div className="flex gap-3 pt-2">
               <Button
                 onClick={applyAll}
-                className="flex-1 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 transition-all"
+                className="flex-1 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 transition-all"
               >
                 <CheckCircle2 className="w-4 h-4 mr-2" /> Apply All Changes
               </Button>
@@ -350,7 +350,7 @@ function DiffSection({
         <span className="text-sm font-semibold text-white">{title}</span>
         <div className="flex items-center gap-2">
           {keywords && keywords.length > 0 && (
-            <span className="text-[10px] text-cyan-300 bg-cyan-500/10 border border-cyan-500/20 px-2 py-0.5 rounded-full font-medium">
+            <span className="text-[10px] text-cyan-300 bg-cyan-500/10 border border-sky-500/20 px-2 py-0.5 rounded-full font-medium">
               +{keywords.length} keywords
             </span>
           )}

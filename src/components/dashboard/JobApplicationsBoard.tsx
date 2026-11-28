@@ -242,7 +242,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
       {/* Metrics Banner */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
         <div className="p-4 rounded-2xl bg-card/70 backdrop-blur-xl border border-white/[0.08] shadow-sm flex items-center gap-3.5">
-          <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+          <div className="p-2.5 rounded-xl bg-cyan-500/10 text-cyan-400 border border-sky-500/20">
             <Layers className="w-5 h-5" />
           </div>
           <div>
@@ -317,7 +317,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
               onClick={() => setViewMode("kanban")}
               className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
                 viewMode === "kanban"
-                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
+                  ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -328,7 +328,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
               onClick={() => setViewMode("list")}
               className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
                 viewMode === "list"
-                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
+                  ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -339,9 +339,9 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
           <Button
             type="button"
             onClick={() => openAddModal("applied")}
-            className="h-11 px-4 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 active:scale-[0.98] flex items-center gap-1.5 border-0"
+            className="h-11 px-4 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20 active:scale-[0.98] flex items-center gap-1.5 border-0"
           >
-            <Plus className="w-4 h-4 text-white" />
+            <Plus className="w-4 h-4 text-slate-950" />
             <span>Track Application</span>
           </Button>
         </div>
@@ -456,7 +456,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
                   {colApps.length === 0 && (
                     <div
                       onClick={() => openAddModal(colKey)}
-                      className="border border-dashed border-white/[0.08] rounded-xl p-4 text-center cursor-pointer hover:border-violet-400/35 hover:bg-cyan-500/[0.02] transition-all flex flex-col items-center justify-center gap-1 text-muted-foreground group"
+                      className="border border-dashed border-white/[0.08] rounded-xl p-4 text-center cursor-pointer hover:border-sky-500/30 hover:bg-cyan-500/[0.02] transition-all flex flex-col items-center justify-center gap-1 text-muted-foreground group"
                     >
                       <Plus className="w-4 h-4 text-muted-foreground group-hover:text-cyan-400 transition-colors" />
                       <span className="text-[11px] group-hover:text-foreground transition-colors">
@@ -562,7 +562,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
           <div className="w-full max-w-lg rounded-2xl bg-card border border-white/[0.1] shadow-2xl p-6 space-y-5 text-foreground max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-3.5">
               <h3 className="text-base font-bold text-foreground flex items-center gap-2">
-                <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
+                <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-sky-500/20 flex items-center justify-center text-cyan-400">
                   <Briefcase className="w-4 h-4" />
                 </div>
                 <span>{editingApp ? "Edit Job Application" : "Track New Application"}</span>
@@ -700,7 +700,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
                 <Button
                   type="submit"
                   size="sm"
-                  className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25"
+                  className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20"
                 >
                   {editingApp ? "Save Changes" : "Add Application"}
                 </Button>

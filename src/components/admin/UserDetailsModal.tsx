@@ -165,7 +165,7 @@ export function UserDetailsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-3xl bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 max-h-[85vh] overflow-y-auto shadow-2xl shadow-cyan-950/20">
+      <DialogContent className="sm:max-w-3xl bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 max-h-[85vh] overflow-y-auto shadow-2xl shadow-cyan-950/20">
         <DialogHeader>
           <DialogTitle className="text-white text-lg font-bold tracking-tight">
             User Overview
@@ -193,7 +193,7 @@ export function UserDetailsModal({
           <div className="space-y-6 pt-2">
             
             {/* ── Profile Header ── */}
-            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-[#0a0d2a]/70 to-violet-500/10 border border-cyan-500/20 shadow-inner">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 p-5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-[#0B101B]/85 to-sky-500/5 border border-sky-500/20 shadow-inner">
               <AdminUserAvatar
                 url={displayUser.avatar_url}
                 name={displayName}
@@ -221,7 +221,7 @@ export function UserDetailsModal({
                       Guest
                     </span>
                   ) : (
-                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-sky-500/25">
                       Active
                     </span>
                   )}
@@ -249,7 +249,7 @@ export function UserDetailsModal({
                     value={stats.totalResumes} 
                     icon={FileText} 
                     color="text-cyan-400"
-                    bg="bg-cyan-500/5 border-cyan-500/20"
+                    bg="bg-cyan-500/5 border-sky-500/20"
                   />
                   <StatCard 
                     label="Public" 
@@ -303,10 +303,10 @@ export function UserDetailsModal({
                     return (
                       <div 
                         key={resume.id}
-                        className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-white/[0.08] bg-slate-900/60 hover:bg-slate-850/80 hover:border-violet-400/35 transition-all relative overflow-hidden"
+                        className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-xl border border-white/[0.08] bg-slate-900/60 hover:bg-slate-850/80 hover:border-sky-500/30 transition-all relative overflow-hidden"
                       >
                         {isMostRecent && (
-                          <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-cyan-400 via-sky-400 to-violet-400" />
+                          <div className="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-sky-300 to-cyan-400" />
                         )}
                         
                         <div className="space-y-1.5 min-w-0 flex-1">
@@ -315,7 +315,7 @@ export function UserDetailsModal({
                               {resume.title}
                             </p>
                             {isMostRecent && (
-                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-sky-500/25">
                                 Latest
                               </span>
                             )}

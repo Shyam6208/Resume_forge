@@ -62,9 +62,11 @@ export function EditorPanel() {
   };
 
   return (
-    <div className="w-full h-full bg-slate-900 overflow-y-auto p-4 sm:p-6 text-slate-100">
-      <div className="max-w-2xl mx-auto space-y-6">
-        {renderActiveForm()}
+    <div className="w-full h-full bg-[#0B101B] overflow-y-auto p-4 sm:p-6 text-slate-100">
+      <div className="max-w-2xl mx-auto">
+        <div className="bg-[#0F1624]/80 border border-white/[0.07] rounded-2xl p-5 space-y-6 shadow-[0_12px_32px_rgba(0,0,0,0.25)]">
+          {renderActiveForm()}
+        </div>
       </div>
     </div>
   );

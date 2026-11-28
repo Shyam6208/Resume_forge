@@ -172,7 +172,7 @@ export function ImproveWithAIButton({
 
       {/* Diff & Review Modal */}
       <Dialog open={showDiffModal} onOpenChange={setShowDiffModal}>
-        <DialogContent className="w-[95vw] max-w-2xl bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 shadow-2xl">
+        <DialogContent className="w-[95vw] max-w-2xl bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 shadow-2xl">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-cyan-400" />
@@ -185,7 +185,7 @@ export function ImproveWithAIButton({
 
           {/* Key Changes Summary */}
           {improveResult?.keyChanges && improveResult.keyChanges.length > 0 && (
-            <div className="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs space-y-1">
+            <div className="p-3 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-xs space-y-1">
               <span className="font-bold text-cyan-300">Key Enhancements:</span>
               <ul className="list-disc list-inside text-slate-300 space-y-0.5">
                 {improveResult.keyChanges.map((change, i) => (
@@ -225,7 +225,7 @@ export function ImproveWithAIButton({
               type="button"
               size="sm"
               onClick={handleApplyChanges}
-              className="h-9 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold px-4 flex items-center gap-1.5 rounded-xl shadow-md shadow-blue-600/25 transition-all"
+              className="h-9 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] px-4 flex items-center gap-1.5 rounded-xl shadow-md shadow-sky-500/20 transition-all"
             >
               <Check className="w-4 h-4" />
               <span>Apply AI Improvements</span>

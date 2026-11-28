@@ -173,7 +173,7 @@ export default function EditTemplatePage({
   if (loading) {
     return (
       <div className="p-16 text-center text-slate-400 space-y-3">
-        <Loader2 className="w-8 h-8 text-indigo-400 animate-spin mx-auto" />
+        <Loader2 className="w-8 h-8 text-sky-400 animate-spin mx-auto" />
         <p className="text-xs">Loading template configuration...</p>
       </div>
     );
@@ -217,7 +217,7 @@ export default function EditTemplatePage({
             onClick={() => setIsPreviewOpen(true)}
             className="h-10 px-4 text-xs bg-slate-900 border-slate-700 hover:bg-slate-800 text-white font-semibold flex items-center gap-1.5 rounded-xl shadow-sm"
           >
-            <Eye className="w-4 h-4 text-indigo-400" />
+            <Eye className="w-4 h-4 text-sky-400" />
             <span>Full A4 Modal</span>
           </Button>
 
@@ -246,7 +246,7 @@ export default function EditTemplatePage({
             type="button"
             disabled={isSaving}
             onClick={() => handleSave()}
-            className="h-10 px-5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg shadow-indigo-600/30 flex items-center gap-1.5"
+            className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20 flex items-center gap-1.5"
           >
             {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             <span>Save Changes</span>
@@ -261,7 +261,7 @@ export default function EditTemplatePage({
           {/* Section 1: JSON Editor */}
           <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 shadow-lg space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-2">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-sky-400 flex items-center gap-2">
                 <FileCode2 className="w-4 h-4" />
                 <span>Resume JSON (Content & Layout Styles)</span>
               </h2>
@@ -288,7 +288,7 @@ export default function EditTemplatePage({
                 rows={22}
                 value={jsonString}
                 onChange={(e) => handleJsonChange(e.target.value)}
-                className="w-full p-4 bg-slate-950 border border-slate-800 rounded-2xl text-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/50 leading-relaxed"
+                className="w-full p-4 bg-slate-950 border border-slate-800 rounded-2xl text-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500/30 leading-relaxed"
                 placeholder="Paste your resume JSON here..."
                 spellCheck={false}
               />
@@ -309,7 +309,7 @@ export default function EditTemplatePage({
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full h-10 px-4 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  className="w-full h-10 px-4 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-sky-500/30"
                   required
                 />
               </div>
@@ -320,7 +320,7 @@ export default function EditTemplatePage({
                   type="text"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
-                  className="w-full h-10 px-4 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                  className="w-full h-10 px-4 bg-slate-950 border border-slate-800 rounded-xl text-white text-xs font-mono focus:outline-none focus:ring-2 focus:ring-sky-500/30"
                   required
                 />
               </div>
@@ -372,7 +372,7 @@ export default function EditTemplatePage({
                   type="checkbox"
                   checked={isAtsFriendly}
                   onChange={(e) => setIsAtsFriendly(e.target.checked)}
-                  className="w-4 h-4 rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-0"
+                  className="w-4 h-4 rounded bg-slate-950 border-slate-800 text-sky-400 focus:ring-0"
                 />
                 <span>ATS Friendly Badge</span>
               </label>
@@ -382,7 +382,7 @@ export default function EditTemplatePage({
                   type="checkbox"
                   checked={isFeatured}
                   onChange={(e) => setIsFeatured(e.target.checked)}
-                  className="w-4 h-4 rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-0"
+                  className="w-4 h-4 rounded bg-slate-950 border-slate-800 text-sky-400 focus:ring-0"
                 />
                 <span>★ Featured</span>
               </label>
@@ -392,7 +392,7 @@ export default function EditTemplatePage({
                   type="checkbox"
                   checked={isPremium}
                   onChange={(e) => setIsPremium(e.target.checked)}
-                  className="w-4 h-4 rounded bg-slate-950 border-slate-800 text-indigo-600 focus:ring-0"
+                  className="w-4 h-4 rounded bg-slate-950 border-slate-800 text-sky-400 focus:ring-0"
                 />
                 <span>Premium Template</span>
               </label>
@@ -405,13 +405,13 @@ export default function EditTemplatePage({
           <div className="p-5 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-3 sticky top-4">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-white flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
                 <span>Live Rendering Preview (A4 Scaled)</span>
               </span>
               <button
                 type="button"
                 onClick={() => setIsPreviewOpen(true)}
-                className="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 bg-indigo-950/60 px-2.5 py-1 rounded-lg border border-indigo-800/40"
+                className="text-xs text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 bg-sky-500/10 px-2.5 py-1 rounded-lg border border-sky-500/25"
               >
                 <span>Fullscreen</span>
                 <Eye className="w-3 h-3" />
@@ -449,7 +449,7 @@ export default function EditTemplatePage({
           {/* Modal Header */}
           <div className="flex items-center justify-between pb-4 border-b border-slate-800 max-w-6xl mx-auto w-full shrink-0">
             <div className="flex items-center gap-2.5">
-              <Sparkles className="w-5 h-5 text-indigo-400" />
+              <Sparkles className="w-5 h-5 text-sky-400" />
               <div>
                 <span className="font-bold text-white text-sm sm:text-base block">
                   Full-Size A4 Preview: {name}

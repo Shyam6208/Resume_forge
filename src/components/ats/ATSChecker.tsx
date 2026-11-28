@@ -26,7 +26,7 @@ ChartJS.register(ArcElement, Tooltip, Legend);
 
 function getATSColor(percentage: number) {
   if (percentage >= 80) return { hex: "#10b981", bg: "bg-emerald-500/10", border: "border-emerald-500/30", text: "text-emerald-400", label: "Excellent Match" };
-  if (percentage >= 60) return { hex: "#06b6d4", bg: "bg-cyan-500/10", border: "border-cyan-500/30", text: "text-cyan-400", label: "Good Match" };
+  if (percentage >= 60) return { hex: "#06b6d4", bg: "bg-cyan-500/10", border: "border-sky-500/25", text: "text-cyan-400", label: "Good Match" };
   if (percentage >= 40) return { hex: "#f59e0b", bg: "bg-amber-500/10", border: "border-amber-500/30", text: "text-amber-400", label: "Average Match" };
   return { hex: "#f43f5e", bg: "bg-rose-500/10", border: "border-rose-500/30", text: "text-rose-400", label: "Low Match" };
 }
@@ -222,9 +222,9 @@ export function ATSChecker() {
             <Button
               type="button"
               onClick={handleAddMissingSkillsToStore}
-              className="w-full h-9.5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2"
+              className="w-full h-9.5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 transition-all flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-3.5 h-3.5 text-white" />
+              <Sparkles className="w-3.5 h-3.5 text-slate-950" />
               <span>Add Missing Skills to Skills Section</span>
             </Button>
           )}

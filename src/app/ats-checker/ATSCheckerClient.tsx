@@ -12,7 +12,7 @@ export function ATSCheckerClient() {
       {/* Header */}
       <header className="sticky top-0 z-40 h-16 bg-background/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 flex items-center justify-between shadow-sm">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
+          <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform" />
           <span className="font-black text-base text-foreground tracking-tight">
             ResumeForge
           </span>
@@ -34,10 +34,10 @@ export function ATSCheckerClient() {
           <Link href="/onboarding">
             <Button
               type="button"
-              className="h-9 px-4 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 flex items-center gap-1.5 border-0 cursor-pointer"
+              className="h-9 px-4 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20 flex items-center gap-1.5 border-0 cursor-pointer"
             >
               <span>Build Free Resume</span>
-              <ArrowRight className="w-3.5 h-3.5 text-white" />
+              <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
             </Button>
           </Link>
         </div>

@@ -9,7 +9,7 @@ export default function EditorLoading() {
         </div>
         <div className="flex items-center gap-2">
           <div className="h-8 w-24 bg-white/[0.06] rounded-xl animate-pulse motion-reduce:animate-none" />
-          <div className="h-8 w-28 bg-gradient-to-r from-cyan-500/25 via-blue-600/25 to-violet-600/25 rounded-xl animate-pulse motion-reduce:animate-none" />
+          <div className="h-8 w-28 bg-gradient-to-r from-sky-500/20 via-blue-500/10 to-sky-500/5 rounded-xl animate-pulse motion-reduce:animate-none" />
         </div>
       </div>
 

@@ -103,11 +103,11 @@ export function AIChatDrawer({ isOpen, onClose }: AIChatDrawerProps) {
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent side="right" className="w-full sm:max-w-md bg-[#05071E] border-l border-white/[0.08] text-slate-100 flex flex-col h-full p-0 shadow-2xl">
+      <SheetContent side="right" className="w-full sm:max-w-md bg-[#090D16] border-l border-white/[0.08] text-slate-100 flex flex-col h-full p-0 shadow-2xl">
         {/* Header */}
         <SheetHeader className="p-4 border-b border-white/[0.08] bg-slate-950/80 backdrop-blur-xl">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-sky-500/20">
               <Bot className="w-5 h-5" />
             </div>
             <div>
@@ -128,7 +128,7 @@ export function AIChatDrawer({ isOpen, onClose }: AIChatDrawerProps) {
                 key={i}
                 type="button"
                 onClick={() => handleSendMessage(qp)}
-                className="text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-cyan-500/10 border border-white/[0.06] hover:border-violet-400/35 text-slate-300 hover:text-cyan-300 transition-colors text-left"
+                className="text-[11px] px-2.5 py-1 rounded-lg bg-white/[0.04] hover:bg-cyan-500/10 border border-white/[0.06] hover:border-sky-500/30 text-slate-300 hover:text-cyan-300 transition-colors text-left"
               >
                 💡 {qp}
               </button>
@@ -148,7 +148,7 @@ export function AIChatDrawer({ isOpen, onClose }: AIChatDrawerProps) {
               <div
                 className={`w-7 h-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold ${
                   msg.role === "user"
-                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white"
+                    ? "bg-sky-500 text-slate-950 font-semibold"
                     : "bg-white/[0.05] border border-white/[0.08] text-cyan-400"
                 }`}
               >
@@ -158,7 +158,7 @@ export function AIChatDrawer({ isOpen, onClose }: AIChatDrawerProps) {
               <div
                 className={`max-w-[80%] p-3 rounded-2xl text-xs leading-relaxed space-y-1 ${
                   msg.role === "user"
-                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-medium rounded-tr-none shadow-sm"
+                    ? "bg-sky-500/15 border border-sky-500/25 text-slate-100 rounded-tr-none shadow-sm"
                     : "bg-slate-900/80 border border-white/[0.08] text-slate-200 rounded-tl-none"
                 }`}
               >
@@ -177,7 +177,7 @@ export function AIChatDrawer({ isOpen, onClose }: AIChatDrawerProps) {
         </div>
 
         {/* Input Bar */}
-        <div className="p-3 border-t border-white/[0.08] bg-[#05071E] flex items-center gap-2">
+        <div className="p-3 border-t border-white/[0.08] bg-[#090D16] flex items-center gap-2">
           <Input
             placeholder="Ask AI anything about your resume..."
             value={input}
@@ -189,7 +189,7 @@ export function AIChatDrawer({ isOpen, onClose }: AIChatDrawerProps) {
             type="button"
             disabled={isSending || !input.trim()}
             onClick={() => handleSendMessage()}
-            className="h-10 px-4 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 transition-all active:scale-95 disabled:opacity-50"
+            className="h-10 px-4 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 transition-all active:scale-95 disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
           </Button>

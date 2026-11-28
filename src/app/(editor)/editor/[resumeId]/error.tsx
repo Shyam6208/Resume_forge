@@ -60,7 +60,7 @@ export default function EditorError({ error, reset }: EditorErrorProps) {
             <Link href="/login">
               <Button
                 type="button"
-                className="h-10 px-5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl flex items-center gap-1.5"
+                className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl flex items-center gap-1.5"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Sign In Again</span>
@@ -82,7 +82,7 @@ export default function EditorError({ error, reset }: EditorErrorProps) {
               <Button
                 type="button"
                 onClick={() => reset()}
-                className="h-10 px-5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl flex items-center gap-1.5"
+                className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl flex items-center gap-1.5"
               >
                 <RefreshCw className="w-4 h-4" />
                 <span>Try Again</span>

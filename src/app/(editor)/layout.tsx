@@ -12,16 +12,17 @@ export default function EditorLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col font-sans antialiased overflow-hidden">
+    <div className="min-h-screen bg-[#06090F] text-[#F8FAFC] flex flex-col font-sans antialiased overflow-hidden">
       {children}
       <Toaster
         position="bottom-right"
         toastOptions={{
           duration: 3000,
           style: {
-            borderRadius: "8px",
-            background: "hsl(222.2 84% 4.9%)",
-            color: "hsl(210 40% 98%)",
+            borderRadius: "10px",
+            background: "#0F1624",
+            color: "#F8FAFC",
+            border: "1px solid rgba(255, 255, 255, 0.08)",
           },
         }}
       />

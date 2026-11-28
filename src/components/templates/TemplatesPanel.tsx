@@ -93,27 +93,58 @@ function MiniTemplatePreview({ template }: { template: TemplateConfig }) {
     );
   }
 
-  return (
-    <div className="w-full h-full bg-white rounded-lg p-3.5 shadow-md flex flex-col justify-between text-slate-900 transform group-hover:scale-[1.03] transition-transform duration-300 select-none">
-      <div className="space-y-1.5 border-b border-slate-200 pb-2">
-        <div className="h-2.5 w-1/3 bg-slate-800 rounded font-bold" />
-        <div className="h-1.5 w-1/2 bg-slate-400 rounded" />
-      </div>
-      <div className="space-y-1.5 py-1">
-        <div className="h-2 w-1/4 bg-slate-700 rounded font-semibold" />
-        <div className="h-1.5 w-full bg-slate-200 rounded" />
-        <div className="h-1.5 w-5/6 bg-slate-200 rounded" />
-      </div>
-      <div className="space-y-1">
-        <div className="h-2 w-1/5 bg-slate-700 rounded font-semibold" />
+  if (cat === "fresher" || template.id === "fresher-basic") {
+    return (
+      <div className="w-full h-full bg-white rounded-lg p-3.5 shadow-md flex flex-col justify-between text-slate-900 border-l-4 border-emerald-600 transform group-hover:scale-[1.03] transition-transform duration-300 select-none">
+        <div className="flex items-start justify-between border-b border-slate-200 pb-2">
+          <div>
+            <div className="text-[10px] font-black tracking-tight text-slate-900">ANANYA ROY</div>
+            <div className="text-[7px] font-semibold text-emerald-700">B.Tech CS &apos;26 • GPA 9.2</div>
+          </div>
+          <span className="px-1.5 py-0.5 bg-emerald-50 text-[7px] font-bold text-emerald-800 rounded">
+            NEW GRAD
+          </span>
+        </div>
+        <div className="space-y-1.5 py-1">
+          <div className="text-[7px] font-extrabold uppercase tracking-wider text-emerald-700">
+            Academic Projects
+          </div>
+          <div className="h-1.5 w-full bg-slate-200 rounded" />
+          <div className="h-1.5 w-5/6 bg-slate-200 rounded" />
+        </div>
         <div className="flex gap-1">
-          <div className="h-2.5 w-8 bg-slate-100 rounded border border-slate-200" />
-          <div className="h-2.5 w-10 bg-slate-100 rounded border border-slate-200" />
-          <div className="h-2.5 w-9 bg-slate-100 rounded border border-slate-200" />
+          <span className="px-1.5 py-0.5 bg-emerald-50 text-[7px] font-bold text-emerald-800 rounded">Java</span>
+          <span className="px-1.5 py-0.5 bg-emerald-50 text-[7px] font-bold text-emerald-800 rounded">Python</span>
+          <span className="px-1.5 py-0.5 bg-emerald-50 text-[7px] font-bold text-emerald-800 rounded">DSA</span>
+        </div>
+        <div className="flex items-center justify-between text-[9px] font-mono text-slate-500 pt-1 border-t border-slate-100">
+          <span>EDUCATION-FIRST A4</span>
+          <span className="text-emerald-700 font-bold flex items-center gap-0.5">
+            <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" />
+            ATS {template.atsRating ?? 96}%
+          </span>
         </div>
       </div>
+    );
+  }
+
+  return (
+    <div className="w-full h-full bg-white rounded-lg p-3.5 shadow-md flex flex-col justify-between text-slate-900 transform group-hover:scale-[1.03] transition-transform duration-300 select-none">
+      <div className="space-y-1 border-b border-neutral-300 pb-2">
+        <div className="text-[10px] font-black tracking-tight text-neutral-900">DAVID KIM</div>
+        <div className="text-[7px] text-neutral-500 font-medium">Staff Product Designer • Seattle</div>
+      </div>
+      <div className="space-y-1.5 py-1">
+        <div className="h-2 w-1/3 bg-neutral-800 rounded" />
+        <div className="h-1.5 w-full bg-neutral-200 rounded" />
+        <div className="h-1.5 w-5/6 bg-neutral-200 rounded" />
+      </div>
+      <div className="space-y-1">
+        <div className="h-2 w-1/4 bg-neutral-700 rounded" />
+        <div className="h-1.5 w-4/5 bg-neutral-200 rounded" />
+      </div>
       <div className="flex items-center justify-between text-[9px] font-mono text-slate-500 pt-1 border-t border-slate-100">
-        <span>A4 • SINGLE COLUMN</span>
+        <span>MINIMAL • SINGLE COLUMN</span>
         <span className="text-emerald-700 font-bold flex items-center gap-0.5">
           <CheckCircle2 className="w-2.5 h-2.5 text-emerald-600" />
           ATS {template.atsRating ?? 95}%
@@ -182,7 +213,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2.5">
               <LayoutTemplate className="w-6 h-6 text-cyan-400" />
               <span>ATS-Verified Templates</span>
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/20 font-semibold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-sky-500/20 font-semibold">
                 {templates.length}
               </span>
             </h1>
@@ -193,7 +224,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
         </div>
       ) : (
         <div className="relative rounded-3xl p-6 sm:p-10 border border-white/[0.08] bg-card/60 backdrop-blur-xl overflow-hidden space-y-4 text-center max-w-4xl mx-auto shadow-2xl shadow-black/40">
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-violet-500/20 blur-3xl rounded-full pointer-events-none" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gradient-to-r from-sky-500/15 to-blue-500/10 blur-3xl rounded-full pointer-events-none" />
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold">
             <ShieldCheck className="w-4 h-4 text-cyan-400" />
@@ -235,10 +266,10 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold capitalize whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                className={`px-3.5 py-2 rounded-xl text-xs font-semibold capitalize whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
-                    : "bg-background/80 border border-white/[0.06] text-muted-foreground hover:text-foreground hover:bg-white/[0.05]"
+                    ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
+                    : "bg-card/80 border border-white/[0.08] text-muted-foreground hover:text-foreground hover:bg-white/[0.05]"
                 }`}
               >
                 {cat === "all" ? "All Templates" : cat}
@@ -295,7 +326,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
                     <Link href={`/onboarding?template=${tmpl.id}`} className="w-full">
                       <Button
                         type="button"
-                        className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20 flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <span>Use This Template</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -330,7 +361,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
                   <Link href={`/onboarding?template=${tmpl.id}`} className="block pt-2">
                     <Button
                       type="button"
-                      className="w-full h-9 text-xs bg-white/[0.06] hover:bg-gradient-to-r hover:from-cyan-500 hover:via-blue-600 hover:to-violet-600 hover:text-white text-foreground font-bold rounded-xl transition-all border border-white/[0.08] hover:border-transparent flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full h-9 text-xs bg-white/[0.06] hover:bg-sky-500 hover:text-slate-950 text-foreground font-bold rounded-xl transition-all border border-white/[0.08] hover:border-transparent flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Select Template</span>
                       <ArrowRight className="w-3.5 h-3.5" />

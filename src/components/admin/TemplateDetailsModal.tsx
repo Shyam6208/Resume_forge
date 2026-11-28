@@ -24,10 +24,10 @@ export function TemplateDetailsModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-2xl bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-white max-h-[90vh] overflow-y-auto shadow-2xl shadow-cyan-950/20">
+      <DialogContent className="max-w-2xl bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-white max-h-[90vh] overflow-y-auto shadow-2xl shadow-cyan-950/20">
         <DialogHeader>
           <div className="flex items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-sky-500/20 flex items-center justify-center shrink-0">
               <FileCode2 className="w-7 h-7 text-cyan-400" />
             </div>
             <div>
@@ -110,7 +110,7 @@ export function TemplateDetailsModal({
                 {/* Progress bar */}
                 <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                   <div 
-                    className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full transition-all duration-500" 
+                    className="h-full bg-gradient-to-r from-sky-300 to-cyan-400 rounded-full transition-all duration-500" 
                     style={{ width: `${Math.min(100, Number(usagePercentage))}%` }}
                   />
                 </div>

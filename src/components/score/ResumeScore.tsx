@@ -28,7 +28,7 @@ const LEVEL_CONFIG: Record<
   "interview-ready": {
     label: "Interview Ready",
     bgClass: "bg-cyan-500/15",
-    borderClass: "border-cyan-500/30",
+    borderClass: "border-sky-500/25",
     textClass: "text-cyan-400",
     colorHex: "#06b6d4",
     icon: "🚀",
@@ -144,7 +144,7 @@ export function ResumeScore() {
         whileHover={{ scale: 1.01, x: 2 }}
         whileTap={{ scale: 0.98 }}
         onClick={() => handleSuggestionClick(item.section)}
-        className="w-full text-left p-3 rounded-xl bg-slate-900/60 border border-white/[0.08] hover:border-violet-400/35 hover:bg-slate-850/80 transition-all flex items-start justify-between gap-3 group"
+        className="w-full text-left p-3 rounded-xl bg-slate-900/60 border border-white/[0.08] hover:border-sky-500/30 hover:bg-slate-850/80 transition-all flex items-start justify-between gap-3 group"
       >
         <div className="flex items-start gap-2.5 min-w-0">
           <span className="text-sm shrink-0 mt-0.5">{iconEmoji}</span>

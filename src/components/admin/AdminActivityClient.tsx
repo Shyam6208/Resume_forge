@@ -278,7 +278,7 @@ export function AdminActivityClient() {
                   onClick={() => handlePageChange(p as number)}
                   className={`w-9 h-9 p-0 font-bold rounded-xl text-sm ${
                     page === p 
-                      ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white border-transparent shadow-sm" 
+                      ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm" 
                       : "bg-card border-white/[0.08] text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
                   }`}
                 >
@@ -312,7 +312,7 @@ export function AdminActivityClient() {
             <p className="text-sm font-bold text-foreground">Unable to load activity logs.</p>
             <p className="text-xs text-muted-foreground">{errorMessage}</p>
           </div>
-          <Button onClick={handleRefresh} className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25">
+          <Button onClick={handleRefresh} className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20">
             <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
             Try Again
           </Button>
@@ -329,7 +329,7 @@ export function AdminActivityClient() {
           <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight flex items-center gap-2">
             <span>Audit & Activity</span>
             {totalCount > 0 && (
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold">
+              <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-sky-500/20 font-bold">
                 {totalCount} events
               </span>
             )}
@@ -392,7 +392,7 @@ export function AdminActivityClient() {
       <div className={loadingState === "loading" && events.length === 0 ? "opacity-50 pointer-events-none" : ""}>
         {events.length === 0 && loadingState === "loaded" ? (
           <div className="rounded-3xl bg-card/85 backdrop-blur-xl border border-white/[0.08] shadow-xl p-12 text-center space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-sky-500/20 flex items-center justify-center mx-auto">
               <Activity className="w-6 h-6 text-cyan-400" />
             </div>
             <div className="space-y-1">
@@ -429,7 +429,7 @@ export function AdminActivityClient() {
                       </td>
                       <td className="p-4">
                         <div className="flex items-center gap-2.5">
-                          <div className="w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+                          <div className="w-6 h-6 rounded-full bg-cyan-500/10 border border-sky-500/20 text-cyan-400 flex items-center justify-center shrink-0">
                             <User className="w-3 h-3" />
                           </div>
                           <div className="min-w-0">

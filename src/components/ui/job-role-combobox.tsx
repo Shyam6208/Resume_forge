@@ -159,7 +159,7 @@ export function JobRoleCombobox({ value, onChange, placeholder = "e.g. Senior Fr
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
-          className="pl-9 h-11 text-sm bg-slate-950 border-slate-800 text-white placeholder:text-slate-500 w-full focus-visible:ring-indigo-500"
+          className="pl-9 h-10 text-sm bg-[#0F1624]/90 border-white/[0.08] text-slate-100 placeholder:text-slate-500 w-full focus-visible:border-sky-400/60 focus-visible:ring-2 focus-visible:ring-sky-500/20"
           role="combobox"
           aria-expanded={isOpen}
           aria-controls="job-roles-listbox"
@@ -168,20 +168,20 @@ export function JobRoleCombobox({ value, onChange, placeholder = "e.g. Senior Fr
       </div>
 
       {isOpen && (
-        <div className="absolute z-50 w-full mt-2 bg-slate-900 border border-slate-800 rounded-xl shadow-xl shadow-slate-950/50 overflow-hidden flex flex-col max-h-[280px]">
+        <div className="absolute z-50 w-full mt-2 bg-[#0F1624] border border-white/[0.08] rounded-xl shadow-2xl shadow-black/50 overflow-hidden flex flex-col max-h-[280px]">
           {/* Custom Role Option (always show if typing something not perfectly matched) */}
           {search.trim() && !results.some(r => r.title.toLowerCase() === search.trim().toLowerCase()) && (
-            <div className="p-2 border-b border-slate-800/50 bg-slate-900/50 shrink-0">
+            <div className="p-2 border-b border-white/[0.06] bg-[#0B101B]/60 shrink-0">
               <button
                 type="button"
                 onClick={() => handleSelect(search.trim())}
                 className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center gap-2 transition-colors ${
                   activeIndex === -1 
-                    ? "bg-indigo-600/20 text-indigo-300" 
-                    : "hover:bg-slate-800 text-slate-300"
+                    ? "bg-sky-500/15 text-sky-300" 
+                    : "hover:bg-white/[0.06] text-slate-300"
                 }`}
               >
-                <div className="p-1 rounded-md bg-indigo-500/20 text-indigo-400">
+                <div className="p-1 rounded-md bg-sky-500/15 text-sky-400">
                   <Check className="w-3.5 h-3.5" />
                 </div>
                 <div className="flex-1 truncate">
@@ -210,23 +210,23 @@ export function JobRoleCombobox({ value, onChange, placeholder = "e.g. Senior Fr
                     onClick={() => handleSelect(role.title)}
                     onMouseEnter={() => setActiveIndex(index)}
                     className={`flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-colors ${
-                      isActive ? "bg-slate-800" : ""
-                    } ${isSelected && !isActive ? "bg-indigo-600/10" : ""}`}
+                      isActive ? "bg-white/[0.06]" : ""
+                    } ${isSelected && !isActive ? "bg-sky-500/10" : ""}`}
                   >
                     <div className={`p-1.5 rounded-md ${
-                      isSelected ? "bg-indigo-500/20 text-indigo-400" : "bg-slate-800/80 text-slate-400"
+                      isSelected ? "bg-sky-500/15 text-sky-400" : "bg-white/[0.06] text-slate-400"
                     }`}>
                       <Briefcase className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col flex-1 min-w-0">
-                      <span className={`text-sm font-medium truncate ${isSelected ? "text-indigo-300" : "text-slate-200"}`}>
+                      <span className={`text-sm font-medium truncate ${isSelected ? "text-sky-300" : "text-slate-200"}`}>
                         {role.title}
                       </span>
                       <span className="text-[11px] text-slate-500 truncate">
                         {role.category}
                       </span>
                     </div>
-                    {isSelected && <Check className="w-4 h-4 text-indigo-400 shrink-0" />}
+                    {isSelected && <Check className="w-4 h-4 text-sky-400 shrink-0" />}
                   </li>
                 );
               })

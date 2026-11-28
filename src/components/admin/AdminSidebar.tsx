@@ -61,7 +61,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
       {/* Mobile Header Bar */}
       <header className="md:hidden sticky top-0 z-40 h-16 bg-background/80 backdrop-blur-xl border-b border-white/[0.08] px-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <div className="relative p-2 rounded-xl bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30">
+          <div className="relative p-2 rounded-xl bg-gradient-to-br from-sky-500/15 to-blue-500/10 border border-sky-500/25">
             <Zap className="w-4 h-4 text-cyan-400" />
             <div className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-400 rounded-full" style={{ animation: "admin-live-blink 2s ease-in-out infinite" }} />
           </div>
@@ -121,7 +121,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
             {/* Logo & Admin Badge */}
             <div className="space-y-3">
               <Link href="/admin" className="flex items-center gap-3 group">
-                <div className="relative p-2.5 rounded-xl bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 group-hover:from-cyan-500/30 group-hover:to-violet-500/30 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-blue-600/25">
+                <div className="relative p-2.5 rounded-xl bg-gradient-to-br from-sky-500/15 to-blue-500/10 border border-sky-500/25 group-hover:from-sky-500/25 group-hover:to-blue-500/25 transition-all duration-300 group-hover:shadow-lg group-hover:shadow-sky-500/20">
                   <Zap className="w-5 h-5 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
                 </div>
                 <div className="flex flex-col">
@@ -167,7 +167,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                     {isActive && (
                       <motion.div
                         layoutId="admin-active-nav"
-                        className="absolute inset-0 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 shadow-lg shadow-blue-600/25"
+                        className="absolute inset-0 rounded-xl bg-gradient-to-r bg-white/[0.10] border border-white/[0.14] shadow-sm"
                         transition={{ type: "spring", stiffness: 350, damping: 30 }}
                       />
                     )}
@@ -206,7 +206,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
 
             {/* Admin User Profile Section */}
             <div className="p-2.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center gap-2.5 mb-2">
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-500/15 to-blue-500/10 border border-sky-500/25 text-cyan-300 flex items-center justify-center shrink-0">
                 <User className="w-4 h-4 text-cyan-400" />
               </div>
               <div className="min-w-0 flex-1">
@@ -261,7 +261,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
           >
             <div className="flex items-center justify-between pb-4 border-b border-white/[0.08]">
               <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-lg bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30">
+                <div className="p-1.5 rounded-lg bg-gradient-to-br from-sky-500/15 to-blue-500/10 border border-sky-500/25">
                   <Sparkles className="w-4 h-4 text-cyan-400" />
                 </div>
                 <span className="font-extrabold text-base text-foreground">Admin Navigation</span>
@@ -295,7 +295,7 @@ export function AdminSidebar({ children }: { children: React.ReactNode }) {
                       onClick={() => setIsMobileOpen(false)}
                       className={`min-h-[48px] flex items-center gap-3 px-4 py-3 rounded-2xl text-sm font-semibold transition-all ${
                         isActive
-                          ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-lg shadow-blue-600/25"
+                          ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                           : "text-muted-foreground hover:bg-white/[0.06]"
                       }`}
                     >

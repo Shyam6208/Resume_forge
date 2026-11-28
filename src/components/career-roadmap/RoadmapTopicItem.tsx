@@ -42,7 +42,7 @@ export function RoadmapTopicItem({
           onClick={() => onToggle(topic.id)}
           className={`w-6 h-6 rounded-lg flex items-center justify-center shrink-0 mt-0.5 transition-all duration-200 cursor-pointer ${
             isCompleted
-              ? "bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm shadow-violet-500/25 scale-105"
+              ? "bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] shadow-sm shadow-sky-500/20 scale-105"
               : "border-2 border-white/20 hover:border-cyan-400 bg-white/[0.04]"
           }`}
           aria-label={isCompleted ? `Mark ${topic.title} as incomplete` : `Mark ${topic.title} as completed`}
@@ -104,7 +104,7 @@ export function RoadmapTopicItem({
                     href={res.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] hover:bg-cyan-500/10 text-foreground/80 hover:text-cyan-300 border border-white/[0.06] hover:border-violet-400/35 transition-all"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/[0.04] hover:bg-cyan-500/10 text-foreground/80 hover:text-cyan-300 border border-white/[0.06] hover:border-sky-500/30 transition-all"
                   >
                     <ResIcon className="w-3 h-3 text-cyan-400" />
                     <span>{res.title}</span>

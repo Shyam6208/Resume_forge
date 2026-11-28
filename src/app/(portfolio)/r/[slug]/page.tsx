@@ -147,7 +147,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
   // If the resume exists in DB but is set to private
   if (result.isPrivate) {
     return (
-      <div className="min-h-screen bg-[#05071E] text-slate-200 flex flex-col items-center justify-center p-6 text-center">
+      <div className="min-h-screen bg-[#090D16] text-slate-200 flex flex-col items-center justify-center p-6 text-center">
         <div className="max-w-md w-full p-8 rounded-3xl bg-card/85 backdrop-blur-xl border border-white/[0.08] shadow-2xl space-y-5">
           <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center mx-auto">
             <Lock className="w-7 h-7" />
@@ -163,7 +163,7 @@ export default async function PortfolioPage({ params }: PortfolioPageProps) {
           <div className="pt-2">
             <Link
               href="/dashboard"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white text-xs font-bold shadow-lg shadow-blue-600/25 hover:opacity-95 transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-xs font-bold shadow-lg shadow-sky-500/20 hover:opacity-95 transition-all"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Go to Dashboard</span>

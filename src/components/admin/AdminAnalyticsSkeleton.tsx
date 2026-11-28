@@ -28,8 +28,8 @@ export function AdminAnalyticsSkeleton() {
       {/* KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {[
-          "from-indigo-500/10 to-violet-500/10 border-indigo-500/15",
-          "from-violet-500/10 to-purple-500/10 border-violet-500/15",
+          "from-sky-500/10 to-blue-500/10 border-sky-500/15",
+          "from-cyan-500/10 to-sky-500/10 border-cyan-500/15",
           "from-emerald-500/10 to-teal-500/10 border-emerald-500/15",
           "from-pink-500/10 to-rose-500/10 border-pink-500/15",
         ].map((gradient, i) => (
@@ -58,7 +58,7 @@ export function AdminAnalyticsSkeleton() {
             <div className="flex items-center justify-between mb-6">
               <div className="space-y-2">
                 <div className="flex items-center gap-2">
-                  <div className={`w-2 h-2 rounded-full ${i === 0 ? "bg-indigo-400/50" : "bg-violet-400/50"}`} />
+                  <div className={`w-2 h-2 rounded-full ${i === 0 ? "bg-sky-400/50" : "bg-cyan-400/50"}`} />
                   <div className="h-5 w-28 bg-slate-700/40 rounded-md" />
                 </div>
                 <div className="h-3 w-40 bg-slate-700/30 rounded-md" />

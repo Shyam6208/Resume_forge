@@ -32,7 +32,7 @@ export default function DashboardError({
         <Button
           type="button"
           onClick={() => reset()}
-          className="h-10 px-6 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl flex items-center justify-center gap-2 mx-auto"
+          className="h-10 px-6 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl flex items-center justify-center gap-2 mx-auto"
         >
           <RefreshCw className="w-4 h-4" />
           <span>Try Again</span>

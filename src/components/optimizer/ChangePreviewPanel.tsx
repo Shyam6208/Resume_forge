@@ -310,7 +310,7 @@ export function ChangePreviewPanel({
         <Button
           type="button"
           onClick={onApplyAll}
-          className="w-full h-9 text-xs font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white rounded-xl flex items-center justify-center gap-2 shadow-md shadow-blue-600/25"
+          className="w-full h-9 text-xs font-extrabold bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl flex items-center justify-center gap-2 shadow-md shadow-sky-500/20"
         >
           <CheckCheck className="w-3.5 h-3.5" />
           <span>Apply All Pending ({pendingCount})</span>

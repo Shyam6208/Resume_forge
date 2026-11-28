@@ -18,7 +18,7 @@ export default function DashboardLoading() {
             <div className="w-8 h-8 rounded-xl bg-white/[0.08] animate-pulse motion-reduce:animate-none" />
             <div className="w-28 h-5 rounded bg-white/[0.08] animate-pulse motion-reduce:animate-none" />
           </div>
-          <div className="w-full h-10 rounded-xl bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-violet-600/20 animate-pulse motion-reduce:animate-none" />
+          <div className="w-full h-10 rounded-xl bg-gradient-to-r from-sky-500/15 via-blue-500/10 to-sky-500/5 animate-pulse motion-reduce:animate-none" />
           <div className="space-y-2 pt-2">
             {[1, 2, 3, 4, 5, 6].map((item) => (
               <div
@@ -50,7 +50,7 @@ export default function DashboardLoading() {
                 <div className="h-8 w-44 bg-white/[0.08] rounded-lg animate-pulse motion-reduce:animate-none" />
                 <div className="h-4 w-72 max-w-full bg-white/[0.05] rounded animate-pulse motion-reduce:animate-none" />
               </div>
-              <div className="h-10 w-full sm:w-44 bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-violet-600/20 rounded-xl animate-pulse motion-reduce:animate-none shrink-0" />
+              <div className="h-10 w-full sm:w-44 bg-gradient-to-r from-sky-500/15 via-blue-500/10 to-sky-500/5 rounded-xl animate-pulse motion-reduce:animate-none shrink-0" />
             </div>
 
             {/* Stats Row Skeleton */}
@@ -109,7 +109,7 @@ export default function DashboardLoading() {
 
                 <div className="p-5 pt-0 grid grid-cols-2 gap-3">
                   <div className="h-10 bg-white/[0.06] rounded-xl animate-pulse motion-reduce:animate-none" />
-                  <div className="h-10 bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-violet-600/20 rounded-xl animate-pulse motion-reduce:animate-none" />
+                  <div className="h-10 bg-gradient-to-r from-sky-500/15 via-blue-500/10 to-sky-500/5 rounded-xl animate-pulse motion-reduce:animate-none" />
                 </div>
               </div>
             ))}

@@ -19,7 +19,7 @@ export function CompletionModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative max-w-lg w-full rounded-3xl bg-[#05071E] border border-cyan-500/40 shadow-2xl p-6 sm:p-8 space-y-6 text-center overflow-hidden">
+      <div className="relative max-w-lg w-full rounded-3xl bg-[#090D16] border border-cyan-500/40 shadow-2xl p-6 sm:p-8 space-y-6 text-center overflow-hidden">
         {/* Decorative Top Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-gradient-to-b from-cyan-500/30 to-transparent blur-3xl pointer-events-none" />
 
@@ -33,7 +33,7 @@ export function CompletionModal({
         </button>
 
         {/* Trophy Icon */}
-        <div className="relative mx-auto w-20 h-20 rounded-3xl bg-gradient-to-tr from-cyan-500/30 via-blue-500/25 to-violet-500/30 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-xl shadow-blue-600/25">
+        <div className="relative mx-auto w-20 h-20 rounded-3xl bg-gradient-to-tr from-sky-500/20 to-blue-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-xl shadow-sky-500/20">
           <Trophy className="w-10 h-10 animate-bounce" />
           <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center text-[10px] font-black">
             ✓
@@ -42,7 +42,7 @@ export function CompletionModal({
 
         {/* Congratulations Text */}
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-sky-500/25 text-cyan-300 text-xs font-bold">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Curriculum Completed!</span>
           </div>
@@ -72,7 +72,7 @@ export function CompletionModal({
           <Link
             href={`/onboarding?role=${encodeURIComponent(roadmap.title)}`}
             onClick={onClose}
-            className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-black text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full py-3 px-5 rounded-xl bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] font-black text-sm shadow-lg shadow-sky-500/20 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <FileText className="w-4 h-4 stroke-[2.5]" />
             <span>Generate ATS Resume for {roadmap.title}</span>

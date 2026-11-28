@@ -264,7 +264,7 @@ export const ResumeCard = memo(function ResumeCard({
                 <button
                   type="button"
                   onClick={handleSaveTitle}
-                  className="p-1.5 rounded bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white hover:opacity-90 shrink-0 cursor-pointer"
+                  className="p-1.5 rounded bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] hover:opacity-90 shrink-0 cursor-pointer"
                 >
                   <Check className="w-3.5 h-3.5" />
                 </button>
@@ -325,7 +325,7 @@ export const ResumeCard = memo(function ResumeCard({
         <Link
           href={`/editor/${resume.id}`}
           onClick={() => setResume(resume)}
-          className="h-10 rounded-xl bg-card border border-white/[0.08] hover:bg-white/[0.06] hover:border-violet-400/35 text-foreground font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-cyan-500"
+          className="h-10 rounded-xl bg-card border border-white/[0.08] hover:bg-white/[0.06] hover:border-sky-500/30 text-foreground font-semibold text-xs transition-colors flex items-center justify-center gap-1.5 focus-visible:ring-2 focus-visible:ring-cyan-500"
         >
           <Edit2 className="w-3.5 h-3.5 text-cyan-400" />
           <span>Edit</span>
@@ -335,10 +335,10 @@ export const ResumeCard = memo(function ResumeCard({
           type="button"
           disabled={isExportingPDF}
           onClick={handleDownloadPDF}
-          className="h-10 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold text-xs transition-all flex items-center justify-center gap-1.5 shadow-md shadow-blue-600/25 focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer"
+          className="h-10 rounded-xl bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-xs transition-all flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/20 focus-visible:ring-2 focus-visible:ring-cyan-500 cursor-pointer"
         >
           {isExportingPDF ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-950" />
           ) : (
             <Download className="w-3.5 h-3.5" />
           )}
@@ -348,7 +348,7 @@ export const ResumeCard = memo(function ResumeCard({
 
       {/* Delete Confirmation Dialog */}
       <Dialog open={showDeleteConfirm} onOpenChange={setShowDeleteConfirm}>
-        <DialogContent className="bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 max-w-sm rounded-2xl shadow-2xl">
+        <DialogContent className="bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 max-w-sm rounded-2xl shadow-2xl">
           <DialogHeader>
             <DialogTitle className="text-sm font-bold text-white flex items-center gap-2">
               <Trash2 className="w-4 h-4 text-rose-400" />

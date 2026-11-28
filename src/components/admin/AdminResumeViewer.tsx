@@ -49,9 +49,9 @@ export function AdminResumeViewer({
   };
 
   return (
-    <div className="min-h-screen bg-[#05071E] flex flex-col items-center pb-16">
+    <div className="min-h-screen bg-[#090D16] flex flex-col items-center pb-16">
       {/* Top Admin Action Bar */}
-      <div className="w-full bg-[#05071E]/90 backdrop-blur-xl border-b border-white/[0.08] px-6 py-4 flex items-center justify-between sticky top-0 z-50 print:hidden shadow-lg">
+      <div className="w-full bg-[#090D16]/90 backdrop-blur-xl border-b border-white/[0.08] px-6 py-4 flex items-center justify-between sticky top-0 z-50 print:hidden shadow-lg">
         <div className="flex items-center gap-4">
           <button
             onClick={() => router.back()}
@@ -86,7 +86,7 @@ export function AdminResumeViewer({
         <div className="flex items-center gap-3">
           <button
             onClick={handlePrint}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white text-xs font-bold transition-all shadow-md shadow-blue-600/25 active:scale-95"
+            className="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-xs font-bold transition-all shadow-md shadow-sky-500/20 active:scale-95"
           >
             <Printer className="w-4 h-4" />
             Print / Save PDF

@@ -54,7 +54,7 @@ export function AdminUserAvatar({
 
   return (
     <div
-      className={`${sizeStyles.container} bg-gradient-to-br from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center font-bold shrink-0 overflow-hidden shadow-xs ${className}`}
+      className={`${sizeStyles.container} bg-gradient-to-br from-sky-500/15 to-blue-500/10 border border-sky-500/25 text-cyan-300 flex items-center justify-center font-bold shrink-0 overflow-hidden shadow-xs ${className}`}
       title={displayName}
     >
       {url && !imgError ? (

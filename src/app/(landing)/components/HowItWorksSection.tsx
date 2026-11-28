@@ -87,7 +87,7 @@ export function HowItWorksSection() {
       {/* HOW IT WORKS PIPELINE */}
       <div>
         <div className="text-center space-y-3 mb-14 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-sky-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Interactive Workflow</span>
           </div>
@@ -117,15 +117,15 @@ export function HowItWorksSection() {
               >
                 <div className="flex items-center justify-between w-full">
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs transition-colors ${
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs transition-colors border ${
                       isCurrent
-                        ? "bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25"
-                        : "bg-white/[0.05] text-muted-foreground"
+                        ? "bg-sky-500/15 border-sky-500/30 text-sky-400 shadow-sm"
+                        : "bg-white/[0.05] border-white/[0.06] text-muted-foreground"
                     }`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
-                  <span className={`font-mono text-xs font-bold ${isCurrent ? "text-cyan-400" : "text-muted-foreground"}`}>
+                  <span className={`font-mono text-xs font-bold ${isCurrent ? "text-sky-400" : "text-muted-foreground"}`}>
                     {s.step}
                   </span>
                 </div>
@@ -201,7 +201,7 @@ export function HowItWorksSection() {
           <Link href="/onboarding">
             <Button
               type="button"
-              className="h-10 px-6 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="h-10 px-6 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <span>Build Watermark-Free Resume</span>
               <ArrowRight className="w-3.5 h-3.5" />

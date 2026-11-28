@@ -193,7 +193,7 @@ export function ResumeDetailsModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 max-h-[85vh] overflow-y-auto shadow-2xl shadow-cyan-950/20">
+      <DialogContent className="sm:max-w-lg bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 max-h-[85vh] overflow-y-auto shadow-2xl shadow-cyan-950/20">
         <DialogHeader>
           <DialogTitle className="text-white text-lg font-bold tracking-tight">
             Resume Details
@@ -220,9 +220,9 @@ export function ResumeDetailsModal({
         {resume && !loading && !error && (
           <div className="space-y-5 pt-2">
             {/* Resume title + owner */}
-            <div className="space-y-2 p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-[#0a0d2a]/60 to-violet-500/10 border border-cyan-500/20">
+            <div className="space-y-2 p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-[#0B101B]/80 to-sky-500/5 border border-sky-500/20">
               <div className="flex items-start gap-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-xl bg-cyan-500/15 border border-sky-500/25 flex items-center justify-center shrink-0">
                   <FileText className="w-5 h-5 text-cyan-400" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -337,7 +337,7 @@ export function ResumeDetailsModal({
         {/* ── Visibility Confirmation Dialog ─────────────── */}
         {showConfirm && pendingVisibility !== null && (
           <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 backdrop-blur-md">
-            <div className="bg-[#05071E]/95 border border-white/[0.1] rounded-2xl p-6 max-w-sm mx-4 space-y-4 shadow-2xl">
+            <div className="bg-[#090D16]/95 border border-white/[0.1] rounded-2xl p-6 max-w-sm mx-4 space-y-4 shadow-2xl">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center shrink-0">
                   <ShieldAlert className="w-5 h-5 text-amber-400" />

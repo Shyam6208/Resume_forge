@@ -272,21 +272,21 @@ export function DashboardClient({
         )}
 
         {/* Sub-Header Instant Tab Bar */}
-        <div className="border-b border-white/[0.06] bg-background/60 px-4 sm:px-8 overflow-x-auto scrollbar-none">
+        <div className="border-b border-white/[0.08] bg-[#090D16]/75 px-4 sm:px-8 overflow-x-auto scrollbar-none">
           <div className="max-w-7xl mx-auto flex items-center gap-1 pt-2 min-w-max">
             <button
               type="button"
               onClick={() => handleTabSwitch("resumes")}
-              className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
                 mainTab === "resumes"
-                  ? "border-cyan-500 text-foreground"
+                  ? "border-sky-400 text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <FileText className="w-4 h-4 text-cyan-400" />
+              <FileText className={`w-4 h-4 ${mainTab === "resumes" ? "text-sky-400" : "text-slate-400"}`} />
               <span>My Resumes</span>
               {resumes.length > 0 && (
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 font-mono font-semibold">
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-mono font-semibold">
                   {resumes.length}
                 </span>
               )}
@@ -295,54 +295,54 @@ export function DashboardClient({
             <button
               type="button"
               onClick={() => handleTabSwitch("templates")}
-              className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
                 mainTab === "templates"
-                  ? "border-cyan-500 text-foreground"
+                  ? "border-sky-400 text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <LayoutTemplate className="w-4 h-4 text-cyan-400" />
+              <LayoutTemplate className={`w-4 h-4 ${mainTab === "templates" ? "text-sky-400" : "text-slate-400"}`} />
               <span>Templates</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleTabSwitch("ats")}
-              className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
                 mainTab === "ats"
-                  ? "border-cyan-500 text-foreground"
+                  ? "border-sky-400 text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Target className="w-4 h-4 text-emerald-400" />
+              <Target className={`w-4 h-4 ${mainTab === "ats" ? "text-sky-400" : "text-slate-400"}`} />
               <span>ATS Checker</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleTabSwitch("applications")}
-              className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
                 mainTab === "applications"
-                  ? "border-amber-500 text-foreground"
+                  ? "border-sky-400 text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Briefcase className="w-4 h-4 text-emerald-400" />
+              <Briefcase className={`w-4 h-4 ${mainTab === "applications" ? "text-sky-400" : "text-slate-400"}`} />
               <span>Job Tracker</span>
             </button>
 
             <button
               type="button"
               onClick={() => handleTabSwitch("roadmap")}
-              className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              className={`px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
                 mainTab === "roadmap"
-                  ? "border-cyan-500 text-foreground"
+                  ? "border-sky-400 text-foreground"
                   : "border-transparent text-muted-foreground hover:text-foreground"
               }`}
             >
-              <Map className="w-4 h-4 text-cyan-400" />
+              <Map className={`w-4 h-4 ${mainTab === "roadmap" ? "text-sky-400" : "text-slate-400"}`} />
               <span>Career Roadmap</span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold uppercase tracking-wider border border-cyan-500/30">
+              <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 font-bold uppercase tracking-wider border border-sky-500/25">
                 New
               </span>
             </button>
@@ -372,7 +372,7 @@ export function DashboardClient({
                     <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight flex items-center gap-2">
                       <span>My Resumes</span>
                       {resumes.length > 0 && (
-                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-500/20 font-semibold">
+                        <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-sky-500/20 font-semibold">
                           {resumes.length}
                         </span>
                       )}
@@ -387,7 +387,7 @@ export function DashboardClient({
                       type="button"
                       variant="outline"
                       onClick={() => setIsUploadModalOpen(true)}
-                      className="h-10 px-5 text-xs bg-card border-white/[0.08] hover:bg-white/[0.06] hover:border-violet-400/35 text-foreground/80 font-semibold rounded-xl shadow-sm flex items-center gap-2 w-full sm:w-auto transition-colors cursor-pointer"
+                      className="h-10 px-5 text-xs bg-card border-white/[0.08] hover:bg-white/[0.06] hover:border-sky-500/30 text-foreground/80 font-semibold rounded-xl shadow-sm flex items-center gap-2 w-full sm:w-auto transition-colors cursor-pointer"
                     >
                       <Upload className="w-4 h-4 text-cyan-400" />
                       <span>Upload Existing Resume</span>
@@ -395,7 +395,7 @@ export function DashboardClient({
                     <Link href="/onboarding" className="w-full sm:w-auto shrink-0">
                       <Button
                         type="button"
-                        className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+                        className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Create New Resume</span>
@@ -518,7 +518,7 @@ export function DashboardClient({
                 <div className="py-20 px-4 rounded-2xl bg-card border border-white/[0.06] text-center max-w-2xl mx-auto space-y-6 my-12 relative overflow-hidden">
                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-cyan-600/10 blur-[80px] rounded-full pointer-events-none" />
 
-                  <div className="w-20 h-20 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto shadow-inner relative z-10">
+                  <div className="w-20 h-20 rounded-2xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400 flex items-center justify-center mx-auto shadow-inner relative z-10">
                     <FileText className="w-10 h-10" />
                   </div>
 
@@ -542,7 +542,7 @@ export function DashboardClient({
                     <Link href="/onboarding" className="w-full sm:w-auto">
                       <Button
                         type="button"
-                        className="h-12 px-8 text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/25 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+                        className="h-12 px-8 text-sm bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Create New Resume</span>

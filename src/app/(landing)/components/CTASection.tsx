@@ -17,15 +17,15 @@ export function CTASection() {
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.55 }}
-        className="relative max-w-5xl mx-auto rounded-3xl overflow-hidden border border-violet-400/30 p-8 sm:p-14 text-center space-y-8 shadow-2xl shadow-black/60"
+        className="relative max-w-5xl mx-auto rounded-3xl overflow-hidden border border-sky-500/25 p-8 sm:p-14 text-center space-y-8 shadow-2xl shadow-black/60"
         style={{
           background:
             "radial-gradient(ellipse at 50% 0%, rgba(8, 148, 249, 0.18) 0%, rgba(136, 43, 245, 0.10) 40%, rgba(7, 10, 36, 0.96) 78%)",
         }}
       >
-        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[550px] h-[320px] bg-gradient-to-r from-cyan-500/20 via-blue-600/20 to-violet-500/25 blur-[130px] rounded-full pointer-events-none" />
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[550px] h-[320px] bg-gradient-to-r from-sky-500/12 via-blue-600/[0.08] to-transparent blur-[130px] rounded-full pointer-events-none" />
 
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/15 border border-sky-500/25 text-cyan-300 text-xs font-bold">
           <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
           <span>Instant Access • No Hidden Trials • No Watermarks</span>
         </div>
@@ -33,7 +33,7 @@ export function CTASection() {
         <div className="space-y-4 max-w-3xl mx-auto">
           <h2 className="text-3xl sm:text-5xl font-black text-foreground tracking-[-0.03em] leading-[1.08]">
             Your next interview starts with{" "}
-            <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-sky-300 to-cyan-400 bg-clip-text text-transparent">
               an unfair advantage.
             </span>
           </h2>
@@ -46,7 +46,7 @@ export function CTASection() {
           <Link href={buildLink} className="w-full sm:w-auto">
             <Button
               type="button"
-              className="w-full sm:w-auto h-12 px-8 text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-xl shadow-blue-600/25 transition-all hover:scale-[1.02] flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto h-12 px-8 text-sm bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-xl shadow-sky-500/20 transition-all hover:scale-[1.02] flex items-center justify-center gap-2 cursor-pointer"
             >
               <span>Build Your Resume Now — It&apos;s Free</span>
               <ArrowRight className="w-4 h-4" />

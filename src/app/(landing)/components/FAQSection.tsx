@@ -55,7 +55,7 @@ export function FAQSection() {
   return (
     <section id="faq" className="py-20 sm:py-24 px-4 sm:px-6 max-w-5xl mx-auto">
       <div className="text-center space-y-3 mb-12">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold uppercase tracking-wider">
           <HelpCircle className="w-3.5 h-3.5" />
           <span>Knowledge Base</span>
         </div>
@@ -80,9 +80,9 @@ export function FAQSection() {
               <AccordionItem
                 key={faq.id}
                 value={faq.id}
-                className="bg-card/60 border border-white/[0.06] rounded-xl px-5 py-1 text-foreground hover:border-cyan-500/25 transition-colors"
+                className="bg-card/60 border border-white/[0.08] rounded-xl px-5 py-1 text-foreground hover:border-sky-500/30 transition-colors"
               >
-                <AccordionTrigger className="text-sm font-semibold text-left hover:text-cyan-400 hover:no-underline py-4 text-foreground/90 cursor-pointer">
+                <AccordionTrigger className="text-sm font-semibold text-left hover:text-sky-400 hover:no-underline py-4 text-foreground/90 cursor-pointer">
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-xs sm:text-sm text-muted-foreground leading-relaxed pb-4">

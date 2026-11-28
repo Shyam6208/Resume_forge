@@ -119,7 +119,7 @@ export default function ResetPasswordPage() {
             <div className="pt-2">
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-400 hover:text-sky-300 transition-colors"
               >
                 <span>Go to Dashboard</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -134,7 +134,7 @@ export default function ResetPasswordPage() {
               <div className="relative">
                 <Lock
                   className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
-                    focusedField === "password" ? "text-cyan-400" : "text-muted-foreground"
+                    focusedField === "password" ? "text-sky-400" : "text-muted-foreground"
                   }`}
                 />
                 <input
@@ -144,7 +144,7 @@ export default function ResetPasswordPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   onFocus={() => setFocusedField("password")}
                   onBlur={() => setFocusedField(null)}
-                  className="w-full h-11 pl-10 pr-10 bg-background/50 border border-white/[0.08] rounded-xl text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500/40 transition-all duration-200"
+                  className="w-full h-11 pl-10 pr-10 bg-[#0F1624]/90 border border-white/[0.08] hover:border-white/[0.15] rounded-xl text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400/60 transition-all duration-200"
                   required
                 />
                 <button
@@ -163,7 +163,7 @@ export default function ResetPasswordPage() {
               <div className="relative">
                 <Lock
                   className={`w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors duration-200 ${
-                    focusedField === "confirm" ? "text-cyan-400" : "text-muted-foreground"
+                    focusedField === "confirm" ? "text-sky-400" : "text-muted-foreground"
                   }`}
                 />
                 <input
@@ -173,7 +173,7 @@ export default function ResetPasswordPage() {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   onFocus={() => setFocusedField("confirm")}
                   onBlur={() => setFocusedField(null)}
-                  className="w-full h-11 pl-10 pr-4 bg-background/50 border border-white/[0.08] rounded-xl text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-cyan-500/40 focus:border-cyan-500/40 transition-all duration-200"
+                  className="w-full h-11 pl-10 pr-4 bg-[#0F1624]/90 border border-white/[0.08] hover:border-white/[0.15] rounded-xl text-foreground text-sm placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-400/60 transition-all duration-200"
                   required
                 />
               </div>
@@ -184,11 +184,11 @@ export default function ResetPasswordPage() {
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-11 flex items-center justify-center gap-2 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold text-sm rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-blue-600/25 hover:shadow-violet-500/25 active:scale-[0.98]"
+                className="w-full h-11 flex items-center justify-center gap-2 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] text-sm rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-sky-500/20 hover:shadow-sky-500/20 active:scale-[0.98]"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
                     <span>Updating password...</span>
                   </>
                 ) : (

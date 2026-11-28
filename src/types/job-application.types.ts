@@ -30,10 +30,10 @@ export const APPLICATION_STATUS_CONFIG: Record<
   },
   applied: {
     label: "Applied",
-    color: "text-indigo-400",
-    badgeClass: "bg-indigo-500/10 text-indigo-300 border-indigo-500/20",
-    borderClass: "border-l-indigo-500",
-    bgClass: "bg-indigo-950/20",
+    color: "text-sky-400",
+    badgeClass: "bg-sky-500/10 text-sky-300 border-sky-500/20",
+    borderClass: "border-l-sky-400",
+    bgClass: "bg-sky-950/20",
   },
   interviewing: {
     label: "Interviewing",

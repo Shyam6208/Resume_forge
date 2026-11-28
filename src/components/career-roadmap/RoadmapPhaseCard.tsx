@@ -39,7 +39,7 @@ export function RoadmapPhaseCard({
     <div
       className={`rounded-3xl border transition-all duration-300 overflow-hidden ${
         isAllCompleted
-          ? "bg-gradient-to-b from-card to-cyan-500/[0.03] border-cyan-500/30 shadow-md"
+          ? "bg-gradient-to-b from-card to-cyan-500/[0.03] border-sky-500/25 shadow-md"
           : "bg-card border-white/[0.08]"
       }`}
     >
@@ -52,7 +52,7 @@ export function RoadmapPhaseCard({
           <div
             className={`w-10 h-10 rounded-2xl flex items-center justify-center font-black text-sm shrink-0 transition-transform ${
               isAllCompleted
-                ? "bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25"
+                ? "bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] shadow-md shadow-sky-500/20"
                 : "bg-white/[0.06] text-white border border-white/[0.08]"
             }`}
           >
@@ -64,9 +64,9 @@ export function RoadmapPhaseCard({
               <span
                 className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
                   phase.level === "Beginner"
-                    ? "bg-cyan-500/15 text-cyan-300 border-cyan-500/30"
+                    ? "bg-cyan-500/15 text-cyan-300 border-sky-500/25"
                     : phase.level === "Intermediate"
-                    ? "bg-indigo-500/15 text-indigo-300 border-indigo-500/30"
+                    ? "bg-sky-500/12 text-sky-300 border-sky-500/25"
                     : "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
                 }`}
               >
@@ -94,7 +94,7 @@ export function RoadmapPhaseCard({
             </div>
             <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 rounded-full transition-all duration-300"
+                className="h-full bg-gradient-to-r from-sky-400 to-blue-500 rounded-full transition-all duration-300"
                 style={{ width: `${percentage}%` }}
               />
             </div>
@@ -109,7 +109,7 @@ export function RoadmapPhaseCard({
             className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${
               isAllCompleted
                 ? "bg-white/[0.04] text-muted-foreground hover:text-white border-white/[0.08]"
-                : "bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-cyan-500/30"
+                : "bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border-sky-500/25"
             }`}
           >
             {isAllCompleted ? "Unmark Phase" : "Mark All Complete"}

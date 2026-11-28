@@ -147,10 +147,10 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[95vw] max-w-3xl bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <DialogContent className="w-[95vw] max-w-3xl bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
         <DialogHeader>
           <DialogTitle className="text-base font-bold text-white flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-sky-500/20">
               <FileText className="w-5 h-5" />
             </div>
             <span>AI Cover Letter Generator</span>
@@ -198,11 +198,11 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
           type="button"
           disabled={isGenerating || !jobTitle.trim() || !companyName.trim() || localJD.trim().length < 30}
           onClick={() => handleGenerate(false)}
-          className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50"
+          className="w-full h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50"
         >
           {isGenerating ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-white" />
+              <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
               <span>Generating Cover Letter...</span>
             </>
           ) : (

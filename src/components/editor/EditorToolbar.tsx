@@ -101,7 +101,7 @@ export function EditorToolbar() {
   // Score color helper
   const getScoreColorClass = () => {
     if (score >= 85) return "bg-emerald-500/10 text-emerald-400 border-emerald-500/30";
-    if (score >= 70) return "bg-cyan-500/10 text-cyan-400 border-cyan-500/30";
+    if (score >= 70) return "bg-sky-500/10 text-sky-400 border-sky-500/25";
     if (score >= 50) return "bg-amber-500/10 text-amber-400 border-amber-500/30";
     return "bg-rose-500/10 text-rose-400 border-rose-500/30";
   };
@@ -120,7 +120,7 @@ export function EditorToolbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full h-14 bg-[#05071E]/95 backdrop-blur-xl border-b border-white/[0.08] px-2 sm:px-4 flex items-center justify-between text-slate-200 min-w-0 shadow-lg">
+    <header className="sticky top-0 z-40 w-full h-14 bg-[#090D16]/95 backdrop-blur-xl border-b border-white/[0.08] px-2 sm:px-4 flex items-center justify-between text-slate-200 min-w-0 shadow-lg">
       {/* Left: Home Logo + Back + Title + Save Indicator */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
         <Link
@@ -151,16 +151,16 @@ export function EditorToolbar() {
               onBlur={handleTitleSubmit}
               onKeyDown={(e) => e.key === "Enter" && handleTitleSubmit()}
               autoFocus
-              className="h-7 text-xs bg-slate-900/90 border-cyan-500/40 text-white w-full focus-visible:ring-cyan-500"
+              className="h-7 text-xs bg-[#151E30] border-sky-400/50 text-white w-full focus-visible:ring-sky-500/20"
             />
           ) : (
             <button
               type="button"
               onClick={() => setIsEditingTitle(true)}
-              className="group flex items-center gap-1 font-semibold text-xs text-white truncate hover:text-cyan-400 transition-colors min-w-0"
+              className="group flex items-center gap-1 font-semibold text-xs text-white truncate hover:text-sky-400 transition-colors min-w-0"
             >
               <span className="truncate">{currentResume?.title || "My Resume"}</span>
-              <Edit2 className="w-3 h-3 text-slate-500 group-hover:text-cyan-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
+              <Edit2 className="w-3 h-3 text-slate-500 group-hover:text-sky-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0" />
             </button>
           )}
         </div>
@@ -180,7 +180,7 @@ export function EditorToolbar() {
                   toast.success("Resume saved successfully!");
                 }
               }}
-              className="h-7 text-[11px] px-3 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold hover:opacity-90 transition-all rounded-lg shadow-sm"
+              className="h-7 text-[11px] px-3 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] transition-all rounded-lg"
             >
               {isManualSaving ? (
                 <>
@@ -196,7 +196,7 @@ export function EditorToolbar() {
           <div className="hidden md:flex items-center gap-1.5 text-[11px] text-slate-400 border-l border-white/[0.08] pl-3 shrink-0">
             {isSaving ? (
               <>
-                <Loader2 className="w-3 h-3 animate-spin text-cyan-400" />
+                <Loader2 className="w-3 h-3 animate-spin text-sky-400" />
                 <span>Saving...</span>
               </>
             ) : lastSaved ? (
@@ -226,7 +226,7 @@ export function EditorToolbar() {
         {atsResult && (
           <Badge
             variant="outline"
-            className="text-xs px-2.5 py-0.5 border bg-cyan-500/10 text-cyan-300 border-cyan-500/30 hidden lg:flex items-center gap-1 rounded-full font-semibold"
+            className="text-xs px-2.5 py-0.5 border bg-sky-500/10 text-sky-300 border-sky-500/25 hidden lg:flex items-center gap-1 rounded-full font-semibold"
           >
             <Target className="w-3 h-3" />
             <span>ATS: {atsResult.matchPercentage}%</span>
@@ -241,10 +241,10 @@ export function EditorToolbar() {
           variant="outline"
           size="sm"
           onClick={() => setIsChatOpen(true)}
-          className="h-8 text-xs bg-cyan-500/10 border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 hover:text-white hidden md:flex items-center gap-1.5 rounded-xl transition-all"
+          className="h-8 text-xs bg-sky-500/10 border-sky-500/25 text-sky-300 hover:bg-sky-500/20 hover:text-white hidden md:flex items-center gap-1.5 rounded-xl transition-all"
           title="Open AI Chat Assistant"
         >
-          <Bot className="w-3.5 h-3.5 text-cyan-400" />
+          <Bot className="w-3.5 h-3.5 text-sky-400" />
           <span className="hidden lg:inline font-semibold">AI Chat</span>
         </Button>
 
@@ -260,10 +260,10 @@ export function EditorToolbar() {
               />
             }
           >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <Sparkles className="w-3.5 h-3.5 text-sky-400" />
             <span className="font-semibold">AI Tools</span>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-52 p-2 bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
+          <PopoverContent align="end" className="w-52 p-2 bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
             <button
               type="button"
               onClick={() => setIsCoverLetterOpen(true)}
@@ -324,7 +324,7 @@ export function EditorToolbar() {
           onClick={() => setIsCustomizerOpen(true)}
           className="h-8 text-xs bg-white/[0.05] border-white/[0.08] text-slate-200 hover:bg-white/[0.1] hover:text-white hidden md:flex items-center gap-1.5 rounded-xl transition-all"
         >
-          <SlidersHorizontal className="w-3.5 h-3.5 text-cyan-400" />
+          <SlidersHorizontal className="w-3.5 h-3.5 text-sky-400" />
           <span className="hidden lg:inline font-semibold">Customize</span>
         </Button>
 
@@ -340,10 +340,10 @@ export function EditorToolbar() {
               />
             }
           >
-            <Palette className="w-3.5 h-3.5 text-cyan-400" />
+            <Palette className="w-3.5 h-3.5 text-sky-400" />
             <span className="hidden lg:inline font-semibold">Templates</span>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-[min(16rem,calc(100vw-2rem))] p-3 bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-2 rounded-2xl shadow-2xl">
+          <PopoverContent align="end" className="w-[min(16rem,calc(100vw-2rem))] p-3 bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-2 rounded-2xl shadow-2xl">
             <h4 className="text-xs font-bold text-white border-b border-white/[0.08] pb-1.5">
               Select Resume Template
             </h4>
@@ -355,8 +355,8 @@ export function EditorToolbar() {
                   onClick={() => updateTemplateId(tmpl.id, tmpl.templateConfig || null)}
                   className={`w-full text-left p-2 rounded-xl text-xs flex items-center justify-between transition-all ${
                     currentResume?.templateId === tmpl.id
-                      ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-sm"
-                      : "hover:bg-white/[0.06] text-slate-300"
+                      ? "bg-white/[0.10] text-white border border-white/[0.14] font-semibold shadow-sm"
+                      : "hover:bg-white/[0.06] text-slate-300 border border-transparent"
                   }`}
                 >
                   <span>{tmpl.name}</span>
@@ -420,7 +420,7 @@ export function EditorToolbar() {
           >
             <MoreVertical className="w-4 h-4" />
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-[min(220px,calc(100vw-2rem))] p-2 bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
+          <PopoverContent align="end" className="w-[min(220px,calc(100vw-2rem))] p-2 bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
             {/* Save status on mobile */}
             {currentResume?.isTemporary ? (
               <button
@@ -575,10 +575,10 @@ export function EditorToolbar() {
           size="sm"
           disabled={isExportingPDF || isManualSaving}
           onClick={handlePDFExport}
-          className="h-8 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1 sm:gap-1.5 transition-all active:scale-95"
+          className="h-8 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center gap-1 sm:gap-1.5 transition-all active:scale-95"
         >
           {isExportingPDF || (isManualSaving && currentResume?.isTemporary) ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-950" />
           ) : (
             <Download className="w-3.5 h-3.5" />
           )}

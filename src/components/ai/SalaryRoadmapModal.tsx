@@ -107,7 +107,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
       case "medium":
         return "bg-amber-500/10 text-amber-300 border-amber-500/20";
       case "low":
-        return "bg-cyan-500/10 text-cyan-300 border-cyan-500/20";
+        return "bg-cyan-500/10 text-cyan-300 border-sky-500/20";
       default:
         return "bg-slate-500/10 text-slate-300 border-slate-500/20";
     }
@@ -115,10 +115,10 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[#090D16]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white">
-            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+            <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-sky-500/20">
               <TrendingUp className="w-5 h-5" />
             </div>
             Salary Estimate & Growth Roadmap
@@ -154,7 +154,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
                     onClick={() => setLocation(loc)}
                     className={`px-3 py-1.5 rounded-xl text-xs transition-all border ${
                       location === loc
-                        ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-sm"
+                        ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                         : "bg-white/[0.05] text-slate-300 border-white/[0.08] hover:bg-white/[0.1] hover:text-white"
                     }`}
                   >
@@ -167,12 +167,12 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
             <Button
               onClick={handleEstimate}
               disabled={isLoading || !targetRole.trim()}
-              className="w-full h-10 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 transition-all active:scale-95 disabled:opacity-50"
+              className="w-full h-10 bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 transition-all active:scale-95 disabled:opacity-50"
             >
               {isLoading ? (
-                <><Loader2 className="w-4 h-4 mr-2 animate-spin text-white" /> Analyzing...</>
+                <><Loader2 className="w-4 h-4 mr-2 animate-spin text-slate-950" /> Analyzing...</>
               ) : (
-                <><DollarSign className="w-4 h-4 mr-2 text-white" /> Estimate Salary & Build Roadmap</>
+                <><DollarSign className="w-4 h-4 mr-2 text-slate-950" /> Estimate Salary & Build Roadmap</>
               )}
             </Button>
           </div>
@@ -190,7 +190,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
                     <span className="text-xs text-slate-400 flex items-center gap-1 font-mono">
                       <MapPin className="w-3.5 h-3.5 text-cyan-400" /> {result.location}
                     </span>
-                    <span className="text-xs text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-cyan-500/20 font-semibold">
+                    <span className="text-xs text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-full border border-sky-500/20 font-semibold">
                       {result.experienceLevel}
                     </span>
                   </div>
@@ -207,7 +207,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
                   <span className="text-base font-bold text-slate-400">{formatINR(result.salaryRangeINR.max)}</span>
                 </div>
                 <div className="relative h-2 bg-slate-800 rounded-full mt-2 overflow-hidden">
-                  <div className="absolute inset-y-0 left-[20%] right-[20%] bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full" />
+                  <div className="absolute inset-y-0 left-[20%] right-[20%] bg-gradient-to-r from-sky-300 to-cyan-400 rounded-full" />
                   <div className="absolute inset-y-0 left-[45%] w-1 bg-white rounded-full z-10" />
                 </div>
                 <div className="flex justify-between mt-1 text-[10px] text-slate-500">
@@ -287,7 +287,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
                       {item.resources && item.resources.length > 0 && (
                         <div className="mt-2 flex flex-wrap gap-1">
                           {item.resources.map((resource, j) => (
-                            <span key={j} className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-300 rounded-full border border-cyan-500/20">
+                            <span key={j} className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-300 rounded-full border border-sky-500/20">
                               📚 {resource}
                             </span>
                           ))}

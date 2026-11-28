@@ -62,9 +62,9 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
+            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-sky-500/20 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
-              Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
+              Resume<span className="bg-gradient-to-r from-sky-300 to-cyan-400 bg-clip-text text-transparent">Forge</span>
             </span>
           </Link>
 
@@ -115,7 +115,7 @@ export function Navbar() {
                 {isAdmin && (
                   <Link
                     href="/admin"
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 rounded-lg hover:bg-indigo-500/20 hover:text-indigo-300 transition-all"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sky-400 bg-sky-500/10 border border-sky-500/20 rounded-lg hover:bg-sky-500/15 hover:text-sky-300 transition-all"
                   >
                     <ShieldCheck className="w-3.5 h-3.5" />
                     Admin Panel
@@ -183,9 +183,9 @@ export function Navbar() {
                   {isAdmin && (
                     <DropdownMenuItem
                       onClick={() => router.push("/admin")}
-                      className="flex items-center gap-2 cursor-pointer text-indigo-400 focus:text-indigo-300 focus:bg-indigo-500/10 font-semibold"
+                      className="flex items-center gap-2 cursor-pointer text-sky-400 focus:text-sky-300 focus:bg-sky-500/10 font-semibold"
                     >
-                      <ShieldCheck className="w-4 h-4 text-indigo-400" />
+                      <ShieldCheck className="w-4 h-4 text-sky-400" />
                       Admin Panel
                     </DropdownMenuItem>
                   )}
@@ -220,7 +220,7 @@ export function Navbar() {
                 </Link>
                 <Link
                   href="/login"
-                  className="px-4 py-2 text-sm font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white rounded-xl transition-all shadow-md shadow-blue-600/25"
+                  className="px-4 py-2 text-sm font-extrabold bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl transition-all shadow-md shadow-sky-500/20"
                 >
                   Get Started Free
                 </Link>
@@ -271,7 +271,7 @@ export function Navbar() {
                 <div className="pt-2 space-y-2">
                   <Link
                     href="/login"
-                    className="block w-full text-center px-4 py-2.5 text-sm font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white rounded-xl transition-all shadow-md shadow-blue-600/25"
+                    className="block w-full text-center px-4 py-2.5 text-sm font-extrabold bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl transition-all shadow-md shadow-sky-500/20"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Get Started Free
@@ -305,7 +305,7 @@ export function Navbar() {
                 {isAdmin && (
                   <Link
                     href="/admin"
-                    className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors rounded-lg"
+                    className="flex items-center gap-2 px-3 py-2 text-sm font-semibold text-sky-400 hover:text-sky-300 transition-colors rounded-lg"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     <ShieldCheck className="w-4 h-4" />

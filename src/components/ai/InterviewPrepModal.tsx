@@ -35,7 +35,7 @@ interface InterviewPrepModalProps {
 const getCategoryBadgeClass = (category: string) => {
   switch (category.toLowerCase()) {
     case "technical":
-      return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+      return "bg-cyan-500/15 text-cyan-300 border-sky-500/25";
     case "behavioral":
       return "bg-purple-500/15 text-purple-300 border-purple-500/30";
     case "resume":
@@ -44,7 +44,7 @@ const getCategoryBadgeClass = (category: string) => {
     case "job description":
       return "bg-amber-500/15 text-amber-300 border-amber-500/30";
     case "project deep dive":
-      return "bg-cyan-500/15 text-cyan-300 border-cyan-500/30";
+      return "bg-cyan-500/15 text-cyan-300 border-sky-500/25";
     default:
       return "bg-white/[0.06] text-muted-foreground border-white/[0.08]";
   }
@@ -52,7 +52,7 @@ const getCategoryBadgeClass = (category: string) => {
 
 const getScoreBadge = (score: number) => {
   if (score >= 85) return { label: "Excellent", color: "text-emerald-400", bg: "bg-emerald-500/10 border-emerald-500/30" };
-  if (score >= 70) return { label: "Strong", color: "text-cyan-400", bg: "bg-cyan-500/10 border-cyan-500/30" };
+  if (score >= 70) return { label: "Strong", color: "text-cyan-400", bg: "bg-cyan-500/10 border-sky-500/25" };
   if (score >= 50) return { label: "Developing", color: "text-amber-400", bg: "bg-amber-500/10 border-amber-500/30" };
   return { label: "Needs Improvement", color: "text-rose-400", bg: "bg-rose-500/10 border-rose-500/30" };
 };
@@ -493,7 +493,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
         <div className="relative p-5 sm:p-6 bg-gradient-to-b from-cyan-950/20 via-card to-transparent border-b border-white/[0.08]">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
-              <div className="relative p-3 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 shadow-lg shadow-blue-600/25 shrink-0">
+              <div className="relative p-3 rounded-2xl bg-gradient-to-tr from-sky-500/15 to-blue-500/10 border border-sky-500/25 shadow-lg shadow-sky-500/20 shrink-0">
                 <Sparkles className="w-6 h-6 text-cyan-400" />
                 <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full animate-ping" />
                 <div className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-emerald-400 rounded-full" />
@@ -501,13 +501,13 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
               <DialogHeader className="gap-1 text-left">
                 <DialogTitle className="text-lg sm:text-xl font-extrabold text-foreground tracking-tight flex items-center gap-2">
                   <span>AI Interview Mastery Suite</span>
-                  <Badge variant="outline" className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-300 border-cyan-500/30 font-bold uppercase tracking-wider">
+                  <Badge variant="outline" className="text-[10px] px-2 py-0.5 bg-cyan-500/10 text-cyan-300 border-sky-500/25 font-bold uppercase tracking-wider">
                     PRO
                   </Badge>
                 </DialogTitle>
                 <DialogDescription className="text-xs text-muted-foreground flex items-center gap-1.5">
                   <span>Target Role:</span>
-                  <span className="font-semibold text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-cyan-500/20">
+                  <span className="font-semibold text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded-md border border-sky-500/20">
                     {targetJob}
                   </span>
                 </DialogDescription>
@@ -521,7 +521,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                 onClick={() => setActiveTab("bank")}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   activeTab === "bank"
-                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
+                    ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
                 }`}
               >
@@ -534,7 +534,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                 onClick={() => setActiveTab("mock")}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   activeTab === "mock"
-                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
+                    ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
                 }`}
               >
@@ -552,7 +552,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                 }}
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all ${
                   activeTab === "scorecard"
-                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
+                    ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                     : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
                 }`}
               >
@@ -570,7 +570,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
           {/* Loading State */}
           {isGenerating && (
             <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
-              <div className="relative p-5 rounded-3xl bg-cyan-500/10 border border-cyan-500/20 shadow-lg shadow-cyan-500/10">
+              <div className="relative p-5 rounded-3xl bg-cyan-500/10 border border-sky-500/20 shadow-lg shadow-cyan-500/10">
                 <Loader2 className="w-10 h-10 animate-spin text-cyan-400" />
                 <Sparkles className="w-5 h-5 text-amber-300 absolute -top-1 -right-1 animate-bounce" />
               </div>
@@ -598,7 +598,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                       onClick={() => setActiveCategory(cat)}
                       className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
                         activeCategory.toLowerCase() === cat.toLowerCase()
-                          ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
+                          ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm"
                           : "bg-white/[0.04] text-muted-foreground hover:text-foreground hover:bg-white/[0.08]"
                       }`}
                     >
@@ -645,7 +645,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: idx * 0.04 }}
-                      className="p-5 rounded-2xl bg-card/70 border border-white/[0.08] space-y-4 hover:border-violet-400/35 transition-all shadow-md group"
+                      className="p-5 rounded-2xl bg-card/70 border border-white/[0.08] space-y-4 hover:border-sky-500/30 transition-all shadow-md group"
                     >
                       {/* Top Meta Bar */}
                       <div className="flex items-center justify-between gap-2">
@@ -683,7 +683,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                       </div>
 
                       {/* Suggested Answer Framework (STAR) */}
-                      <div className="p-3.5 rounded-xl bg-cyan-950/20 border border-cyan-500/20 space-y-2">
+                      <div className="p-3.5 rounded-xl bg-cyan-950/20 border border-sky-500/20 space-y-2">
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-1.5 text-cyan-300 font-bold text-xs">
                             <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
@@ -736,17 +736,17 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                 </div>
                 <div className="h-2 w-full bg-card rounded-full overflow-hidden border border-white/[0.08]">
                   <div
-                    className="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-sky-400 to-blue-500 transition-all duration-500"
                     style={{ width: `${((mockIndex + 1) / (prepResult?.questions?.length || 1)) * 100}%` }}
                   />
                 </div>
               </div>
 
               {/* Interviewer Persona Card */}
-              <div className="p-5 rounded-2xl bg-gradient-to-br from-cyan-950/25 via-card to-violet-950/20 border border-white/[0.08] shadow-xl space-y-4">
+              <div className="p-5 rounded-2xl bg-gradient-to-br from-sky-950/25 via-card to-[#0F1624] border border-white/[0.08] shadow-xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-blue-600/25">
+                    <div className="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-blue-600 flex items-center justify-center text-white font-black text-sm shadow-md shadow-sky-500/20">
                       AI
                       <div className="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-emerald-400 rounded-full border-2 border-background animate-pulse" />
                     </div>
@@ -909,7 +909,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                     type="button"
                     disabled={isEvaluating || !userAnswer.trim()}
                     onClick={handleEvaluateMockAnswer}
-                    className="w-full sm:w-auto h-10 text-xs sm:text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all"
+                    className="w-full sm:w-auto h-10 text-xs sm:text-sm bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 flex items-center justify-center gap-2 transition-all"
                   >
                     {isEvaluating ? (
                       <>
@@ -935,12 +935,12 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                     initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: 15 }}
-                    className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-card via-cyan-950/10 to-card border border-cyan-500/30 shadow-2xl space-y-5"
+                    className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-card via-cyan-950/10 to-card border border-sky-500/25 shadow-2xl space-y-5"
                   >
                     {/* Score Bar */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-card/90 border border-white/[0.08]">
                       <div className="flex items-center gap-3.5">
-                        <div className="relative w-14 h-14 rounded-2xl bg-card border border-cyan-500/30 flex flex-col items-center justify-center shadow-inner">
+                        <div className="relative w-14 h-14 rounded-2xl bg-card border border-sky-500/25 flex flex-col items-center justify-center shadow-inner">
                           <span className={`text-xl font-extrabold ${getScoreBadge(currentMockEval.score).color}`}>
                             {currentMockEval.score}
                           </span>
@@ -1019,7 +1019,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
 
                     {/* Follow-Up Question Probing */}
                     {currentMockEval.followUpQuestion && (
-                      <div className="p-4 rounded-xl bg-cyan-950/20 border border-cyan-500/20 space-y-2">
+                      <div className="p-4 rounded-xl bg-cyan-950/20 border border-sky-500/20 space-y-2">
                         <div className="flex items-center gap-2 text-cyan-300 text-xs font-bold uppercase">
                           <MessageSquare className="w-4 h-4 text-cyan-400" />
                           <span>Interviewer Follow-Up Probe:</span>
@@ -1048,7 +1048,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
               ) : readinessReport ? (
                 <div className="space-y-6">
                   {/* Hero Readiness Banner */}
-                  <div className="p-6 rounded-3xl bg-gradient-to-br from-cyan-950/35 via-card to-violet-950/35 border border-cyan-500/30 shadow-2xl space-y-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
+                  <div className="p-6 rounded-3xl bg-gradient-to-br from-sky-950/30 via-card to-[#0F1624] border border-sky-500/25 shadow-2xl space-y-4 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="space-y-1.5">
                       <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
                         <Trophy className="w-3.5 h-3.5" />
@@ -1062,8 +1062,8 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                       </p>
                     </div>
 
-                    <div className="relative p-6 rounded-3xl bg-card border border-cyan-500/30 shadow-inner flex flex-col items-center justify-center shrink-0">
-                      <span className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400">
+                    <div className="relative p-6 rounded-3xl bg-card border border-sky-500/25 shadow-inner flex flex-col items-center justify-center shrink-0">
+                      <span className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-sky-300 to-cyan-400">
                         {readinessReport.overallScore}%
                       </span>
                       <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider mt-1">
@@ -1089,7 +1089,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                             </div>
                             <div className="h-2 w-full bg-muted rounded-full overflow-hidden border border-white/[0.06]">
                               <div
-                                className="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500"
+                                className="h-full bg-gradient-to-r from-sky-400 to-blue-500"
                                 style={{ width: `${score}%` }}
                               />
                             </div>
@@ -1166,7 +1166,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                         setTimerSeconds(120);
                         setIsTimerRunning(false);
                       }}
-                      className="h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 transition-all"
+                      className="h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20 transition-all"
                     >
                       <RotateCcw className="w-3.5 h-3.5 mr-1.5" />
                       <span>Retake Mock Interview</span>
@@ -1185,7 +1185,7 @@ export function InterviewPrepModal({ isOpen, onClose }: InterviewPrepModalProps)
                   <Button
                     type="button"
                     onClick={() => setActiveTab("mock")}
-                    className="h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25"
+                    className="h-10 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-md shadow-sky-500/20"
                   >
                     <Play className="w-3.5 h-3.5 mr-1.5 fill-slate-950" />
                     <span>Start Live Mock Interview</span>

@@ -325,7 +325,7 @@ export function AdminResumesClient() {
           </div>
           <Button
             onClick={handleRefresh}
-            className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25"
+            className="h-10 px-5 text-xs bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] rounded-xl shadow-lg shadow-sky-500/20"
           >
             <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
             Try Again
@@ -380,7 +380,7 @@ export function AdminResumesClient() {
         <div className="flex flex-wrap items-center gap-2 px-1">
           <span className="text-xs font-semibold text-muted-foreground">Active Filters:</span>
           {debouncedSearch && (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-medium text-cyan-300">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-xs font-medium text-cyan-300">
               <span>Search: <strong className="text-foreground font-semibold">{debouncedSearch}</strong></span>
               <button onClick={() => { setSearch(""); updateUrl(1, "", userId, templateId, sort); }} className="ml-1 p-0.5 hover:bg-cyan-500/20 rounded-md transition-colors text-cyan-400 hover:text-cyan-300">
                 <XCircle className="w-3.5 h-3.5" />
@@ -388,7 +388,7 @@ export function AdminResumesClient() {
             </div>
           )}
           {userId && (
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-xs font-medium text-cyan-300">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-xs font-medium text-cyan-300">
               <span>User: <strong className="text-foreground font-semibold">{userOptions.find((u) => u.id === userId)?.name || "Unknown"}</strong></span>
               <button onClick={() => handleFilterChange('userId', "")} className="ml-1 p-0.5 hover:bg-cyan-500/20 rounded-md transition-colors text-cyan-400 hover:text-cyan-300">
                 <XCircle className="w-3.5 h-3.5" />
@@ -498,7 +498,7 @@ export function AdminResumesClient() {
                           onClick={() => handlePageChange(p as number)}
                           className={`w-9 h-9 p-0 font-bold rounded-xl text-sm ${
                             page === p 
-                              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white border-transparent shadow-sm" 
+                              ? "bg-white/[0.10] text-white border border-white/[0.14] shadow-sm" 
                               : "bg-card border-white/[0.08] text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
                           }`}
                         >
@@ -557,7 +557,7 @@ function PageHeader({
         <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight flex items-center gap-2">
           <span>Resumes</span>
           {count > 0 && (
-            <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold">
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-sky-500/20 font-bold">
               {count}
             </span>
           )}
@@ -608,7 +608,7 @@ function ResumeRow({
       {/* Resume title */}
       <td className="p-4">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400 flex items-center justify-center shrink-0">
             <FileText className="w-4 h-4" />
           </div>
           <div className="min-w-0">
@@ -625,7 +625,7 @@ function ResumeRow({
       {/* Owner */}
       <td className="p-4">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="w-6 h-6 rounded-full bg-cyan-500/10 border border-sky-500/20 text-cyan-400 flex items-center justify-center shrink-0">
             <User className="w-3 h-3" />
           </div>
           <div className="min-w-0">
@@ -716,7 +716,7 @@ function ResumeCard({
     <div className="rounded-2xl bg-card/85 backdrop-blur-xl border border-white/[0.08] p-4 space-y-3 shadow-lg">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400 flex items-center justify-center shrink-0">
             <FileText className="w-5 h-5" />
           </div>
           <div className="min-w-0">
@@ -781,7 +781,7 @@ function ResumeCard({
       <button
         type="button"
         onClick={() => onViewDetails(resume.id)}
-        className="w-full h-10 flex items-center justify-center gap-2 text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 rounded-xl hover:bg-cyan-500/20 transition-colors"
+        className="w-full h-10 flex items-center justify-center gap-2 text-xs font-bold text-cyan-400 bg-cyan-500/10 border border-sky-500/20 rounded-xl hover:bg-cyan-500/20 transition-colors"
       >
         <Eye className="w-3.5 h-3.5" />
         View Details
@@ -799,7 +799,7 @@ function EmptyState({
 }) {
   return (
     <div className="rounded-3xl bg-card/85 backdrop-blur-xl border border-white/[0.08] shadow-xl p-12 text-center space-y-4">
-      <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center mx-auto">
+      <div className="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-sky-500/20 flex items-center justify-center mx-auto">
         <FileText className="w-6 h-6 text-cyan-400" />
       </div>
       <div className="space-y-1">

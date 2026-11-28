@@ -220,7 +220,7 @@ export function UploadResumeModal({ isOpen, onClose }: UploadResumeModalProps) {
                 aria-label="Upload resume file"
               />
               
-              <div className="w-14 h-14 mb-4 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 mb-4 rounded-2xl bg-cyan-500/10 border border-sky-500/20 flex items-center justify-center text-cyan-400 group-hover:scale-110 transition-transform">
                 <Upload className="w-6 h-6" />
               </div>
               
@@ -249,7 +249,7 @@ export function UploadResumeModal({ isOpen, onClose }: UploadResumeModalProps) {
             /* FILE_SELECTED State */
             <div className="bg-background/80 border border-white/[0.08] rounded-2xl p-4 flex items-center justify-between">
               <div className="flex items-center gap-3 overflow-hidden">
-                <div className="w-11 h-11 shrink-0 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center">
+                <div className="w-11 h-11 shrink-0 rounded-xl bg-cyan-500/10 border border-sky-500/20 text-cyan-400 flex items-center justify-center">
                   <FileText className="w-5 h-5" />
                 </div>
                 <div className="overflow-hidden">
@@ -448,7 +448,7 @@ export function UploadResumeModal({ isOpen, onClose }: UploadResumeModalProps) {
                 type="button"
                 onClick={handleContinue}
                 disabled={!selectedFile || uploadState === "uploading" || uploadState === "extracting"}
-                className="w-full sm:w-auto h-11 sm:h-10 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] shadow-lg shadow-blue-600/25"
+                className="w-full sm:w-auto h-11 sm:h-10 rounded-xl bg-gradient-to-b from-sky-400 to-sky-500 hover:from-sky-300 hover:to-sky-400 text-slate-950 font-semibold shadow-[inset_0_1px_0_rgba(255,255,255,0.28),0_4px_14px_rgba(14,165,233,0.25)] disabled:opacity-50 disabled:cursor-not-allowed min-h-[44px] shadow-lg shadow-sky-500/20"
               >
                 Continue
               </Button>
