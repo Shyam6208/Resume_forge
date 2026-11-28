@@ -76,46 +76,46 @@ const ROW_2: Testimonial[] = [
     role: "New Grad Software Engineer",
     company: "Google",
     offer: "L3 SWE New Grad",
-    quote: "As a fresh graduate applying to 100+ openings, the free DOCX export and ATS scanner saved my job hunt. Best tool on the internet.",
+    quote: "Between the curated Frontend Career Roadmap and free DOCX/PDF export, ResumeForge streamlined my entire campus placement prep.",
     avatar: "AR",
   },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section className="py-28 px-4 sm:px-6 relative overflow-hidden bg-card/20 border-y border-white/[0.06]">
+    <section className="py-20 sm:py-24 px-4 sm:px-6 relative overflow-hidden bg-card/20 border-y border-white/[0.06]">
       {/* Header */}
-      <div className="max-w-4xl mx-auto text-center space-y-3 mb-16">
+      <div className="max-w-4xl mx-auto text-center space-y-3 mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Real Outcomes</span>
+          <span>Candidate Stories</span>
         </div>
         <h2 className="text-3xl sm:text-5xl font-black text-foreground tracking-[-0.025em]">
           Engineered for candidates who want offers.
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-          Over 100,000 job seekers use ResumeForge to bypass automated filters and pass technical interviews.
+          Built to help engineers, analysts, and fresh graduates bypass automated ATS filters and pass technical interviews.
         </p>
       </div>
 
       {/* Marquee Row 1 */}
-      <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)] mb-5">
-        <div className="animate-marquee flex gap-5">
+      <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_80px,_black_calc(100%-80px),transparent_100%)] sm:[mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)] mb-5">
+        <div className="animate-marquee flex gap-4 sm:gap-5">
           {[...ROW_1, ...ROW_1].map((t, idx) => (
             <div
               key={`row1-${idx}`}
-              className="w-[380px] sm:w-[420px] p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
+              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1 text-amber-400">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 fill-current" />
                     ))}
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    {t.offer}
+                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 truncate">
+                    <CheckCircle2 className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{t.offer}</span>
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-normal">
@@ -140,23 +140,23 @@ export function TestimonialsSection() {
       </div>
 
       {/* Marquee Row 2 (Reverse) */}
-      <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
-        <div className="animate-marquee-reverse flex gap-5">
+      <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_80px,_black_calc(100%-80px),transparent_100%)] sm:[mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
+        <div className="animate-marquee-reverse flex gap-4 sm:gap-5">
           {[...ROW_2, ...ROW_2].map((t, idx) => (
             <div
               key={`row2-${idx}`}
-              className="w-[380px] sm:w-[420px] p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
+              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
             >
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-1 text-amber-400">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 fill-current" />
                     ))}
                   </div>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    {t.offer}
+                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 truncate">
+                    <CheckCircle2 className="w-3 h-3 shrink-0" />
+                    <span className="truncate">{t.offer}</span>
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-normal">

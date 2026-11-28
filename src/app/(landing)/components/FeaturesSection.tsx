@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Zap,
@@ -9,15 +10,16 @@ import {
   Send,
   Target,
   FileSpreadsheet,
-  CheckCircle2,
   Sparkles,
   Volume2,
   Download,
   Copy,
   Check,
   QrCode,
-  Flame,
   Layers,
+  Compass,
+  ArrowRight,
+  CheckCircle2,
 } from "lucide-react";
 
 export function FeaturesSection() {
@@ -26,18 +28,20 @@ export function FeaturesSection() {
   const [copiedOutreach, setCopiedOutreach] = useState(false);
 
   const handleCopyOutreach = () => {
-    navigator.clipboard.writeText("Hi Sarah, I saw the Staff Frontend role at Stripe and tailored my experience in high-concurrency micro-frontends (reduced p99 latency by 44%). Would love to share my portfolio: resumeforge.me/@alex-chen");
+    navigator.clipboard.writeText(
+      "Hi Sarah, I saw the Staff Frontend role at Stripe and tailored my experience in high-concurrency micro-frontends (reduced p99 latency by 44%). Would love to share my portfolio: resumeforge.app/r/alex-morgan"
+    );
     setCopiedOutreach(true);
     setTimeout(() => setCopiedOutreach(false), 2000);
   };
 
   return (
-    <section id="features" className="py-28 px-4 sm:px-6 max-w-6xl mx-auto relative">
+    <section id="features" className="py-20 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto relative">
       {/* Background glow behind Bento */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-gradient-to-r from-blue-600/10 via-cyan-500/8 to-emerald-500/10 blur-[160px] pointer-events-none -z-10" />
 
       {/* Section Header */}
-      <div className="space-y-4 max-w-2xl mb-16">
+      <div className="space-y-4 max-w-2xl mb-14">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
           <Layers className="w-3.5 h-3.5" />
           <span>Interactive Bento Suite</span>
@@ -49,24 +53,22 @@ export function FeaturesSection() {
           </span>
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-          From deterministic ATS keyword auto-injection to live AI voice mock interview simulators — explore the interactive modules below.
+          From deterministic ATS keyword auto-injection and interactive career roadmaps to live AI voice mock interviews.
         </p>
       </div>
 
       {/* ══════════════════════════════════════════════════════════════
-          HIGH-TECH BENTO GRID
+          BENTO GRID
           ══════════════════════════════════════════════════════════════ */}
       <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-        
-        {/* BENTO CARD 1: 1-Click AI Auto-Tailor (Spans 8 columns on desktop) */}
+        {/* BENTO CARD 1: 1-Click AI Auto-Tailor (8 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
           className="md:col-span-8 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-6 group relative overflow-hidden"
         >
-          {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
@@ -74,16 +76,15 @@ export function FeaturesSection() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-foreground">1-Click ATS Auto-Tailor</h3>
-                <p className="text-xs text-muted-foreground">Scans job description and re-engineers bullets with missing keywords</p>
+                <p className="text-xs text-muted-foreground">Scans job descriptions and re-engineers bullets with missing keywords</p>
               </div>
             </div>
 
-            {/* Toggle state */}
             <div className="flex items-center p-1 rounded-lg bg-background border border-white/[0.06] self-start sm:self-auto">
               <button
                 type="button"
                 onClick={() => setTailorState("before")}
-                className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all ${
+                className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                   tailorState === "before"
                     ? "bg-rose-500/20 text-rose-300 border border-rose-500/30"
                     : "text-muted-foreground hover:text-foreground"
@@ -94,7 +95,7 @@ export function FeaturesSection() {
               <button
                 type="button"
                 onClick={() => setTailorState("after")}
-                className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all ${
+                className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                   tailorState === "after"
                     ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
@@ -105,7 +106,6 @@ export function FeaturesSection() {
             </div>
           </div>
 
-          {/* Interactive Card Body */}
           <div className="p-4 rounded-xl bg-background/80 border border-white/[0.06] space-y-3">
             <div className="flex items-center justify-between text-[11px]">
               <span className="text-muted-foreground font-mono">Role: Lead Frontend Engineer</span>
@@ -123,7 +123,7 @@ export function FeaturesSection() {
 
             {tailorState === "after" ? (
               <div className="p-3.5 rounded-lg bg-emerald-500/5 border border-emerald-500/20 text-xs sm:text-sm text-foreground leading-relaxed">
-                &quot;Architected and shipped Next.js 15 micro-frontends with <span className="text-cyan-300 font-semibold underline decoration-cyan-400/40">Zustand & WebSockets</span>, slashing initial bundle by 48% and handling <span className="text-emerald-400 font-semibold underline decoration-emerald-400/40">45,000 req/sec</span> during flash sales.&quot;
+                &quot;Architected and shipped Next.js micro-frontends with <span className="text-cyan-300 font-semibold underline decoration-cyan-400/40">Zustand &amp; WebSockets</span>, slashing initial bundle by 48% and handling <span className="text-emerald-400 font-semibold underline decoration-emerald-400/40">45,000 req/sec</span> during flash sales.&quot;
               </div>
             ) : (
               <div className="p-3.5 rounded-lg bg-rose-500/5 border border-rose-500/20 text-xs sm:text-sm text-muted-foreground line-through decoration-rose-500/50 leading-relaxed">
@@ -133,7 +133,7 @@ export function FeaturesSection() {
 
             <div className="flex flex-wrap gap-1.5 pt-1">
               <span className="text-[10px] text-muted-foreground self-center mr-1">Injected:</span>
-              {["Next.js 15", "WebSockets", "45k req/sec", "Bundle Optimization"].map((tag) => (
+              {["Next.js", "WebSockets", "45k req/sec", "Bundle Optimization"].map((tag) => (
                 <span key={tag} className="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-medium">
                   +{tag}
                 </span>
@@ -142,20 +142,20 @@ export function FeaturesSection() {
           </div>
 
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>Powered by fine-tuned resume scoring models</span>
-            <span className="text-cyan-400 font-semibold flex items-center gap-1">
-              <span>Try with your own JD in editor</span>
-              <Sparkles className="w-3 h-3" />
-            </span>
+            <span>Powered by Gemini AI + deterministic rules</span>
+            <Link href="/editor/test" className="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1 transition-colors">
+              <span>Try in Demo Editor</span>
+              <ArrowRight className="w-3 h-3" />
+            </Link>
           </div>
         </motion.div>
 
-        {/* BENTO CARD 2: Real-time ATS Scorecard (Spans 4 columns) */}
+        {/* BENTO CARD 2: Real-time ATS Scorecard (4 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.1 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
           className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
@@ -164,11 +164,10 @@ export function FeaturesSection() {
             </div>
             <div>
               <h3 className="text-base font-bold text-foreground">ATS Scorecard</h3>
-              <p className="text-xs text-muted-foreground">Deterministic scoring engine</p>
+              <p className="text-xs text-muted-foreground">PDF, Image &amp; DOCX scanner</p>
             </div>
           </div>
 
-          {/* Mini scorecard UI */}
           <div className="p-4 rounded-xl bg-background/80 border border-white/[0.06] space-y-3.5">
             <div className="flex items-center justify-between">
               <div>
@@ -199,17 +198,18 @@ export function FeaturesSection() {
             </div>
           </div>
 
-          <p className="text-xs text-muted-foreground">
-            Zero guess work. Know exactly how automated recruiters parse your headings, dates, and bullets.
-          </p>
+          <Link href="/ats-checker" className="text-xs text-cyan-400 hover:text-cyan-300 font-semibold flex items-center justify-between transition-colors">
+            <span>Scan your existing resume free</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </motion.div>
 
-        {/* BENTO CARD 3: Voice Mock Interview (Spans 4 columns) */}
+        {/* BENTO CARD 3: Voice Mock Interview (4 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.15 }}
+          transition={{ duration: 0.45, delay: 0.12 }}
           className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
@@ -222,7 +222,6 @@ export function FeaturesSection() {
             </div>
           </div>
 
-          {/* Equalizer Wave Card */}
           <div className="p-4 rounded-xl bg-background/80 border border-white/[0.06] space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-bold text-emerald-400 flex items-center gap-1.5">
@@ -254,12 +253,12 @@ export function FeaturesSection() {
           </div>
         </motion.div>
 
-        {/* BENTO CARD 4: Export Studio (Spans 4 columns) */}
+        {/* BENTO CARD 4: Export Studio (4 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
+          transition={{ duration: 0.45, delay: 0.16 }}
           className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
@@ -268,11 +267,10 @@ export function FeaturesSection() {
             </div>
             <div>
               <h3 className="text-base font-bold text-foreground">Clean Export Studio</h3>
-              <p className="text-xs text-muted-foreground">PDF, Word DOCX & Plain Text</p>
+              <p className="text-xs text-muted-foreground">PDF, Word DOCX &amp; Plain Text</p>
             </div>
           </div>
 
-          {/* Format selector */}
           <div className="p-4 rounded-xl bg-background/80 border border-white/[0.06] space-y-3">
             <div className="flex p-1 rounded-lg bg-card border border-white/[0.06] gap-1">
               {(["pdf", "docx", "txt"] as const).map((fmt) => (
@@ -280,7 +278,7 @@ export function FeaturesSection() {
                   key={fmt}
                   type="button"
                   onClick={() => setExportFormat(fmt)}
-                  className={`flex-1 py-1 rounded text-[11px] font-bold uppercase transition-all ${
+                  className={`flex-1 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer ${
                     exportFormat === fmt
                       ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
@@ -301,16 +299,16 @@ export function FeaturesSection() {
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Print-ready A4 dimensions guaranteed to bypass formatting errors in older ATS databases.
+            Print-ready A4 dimensions engineered to parse reliably across enterprise ATS databases.
           </p>
         </motion.div>
 
-        {/* BENTO CARD 5: Hosted Portfolio + QR (Spans 4 columns) */}
+        {/* BENTO CARD 5: Hosted Portfolio + QR (4 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.25 }}
+          transition={{ duration: 0.45, delay: 0.2 }}
           className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
@@ -318,8 +316,8 @@ export function FeaturesSection() {
               <Globe className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="text-base font-bold text-foreground">Web Portfolio & QR</h3>
-              <p className="text-xs text-muted-foreground">Instant public profile link</p>
+              <h3 className="text-base font-bold text-foreground">Web Portfolio &amp; QR</h3>
+              <p className="text-xs text-muted-foreground">Instant live public profile link</p>
             </div>
           </div>
 
@@ -327,47 +325,99 @@ export function FeaturesSection() {
             <div className="p-2 bg-white rounded-lg shrink-0">
               <QrCode className="w-12 h-12 text-black" />
             </div>
-            <div className="space-y-1 text-xs">
-              <p className="font-mono font-bold text-foreground">resumeforge.me/@you</p>
-              <p className="text-[11px] text-muted-foreground">Download SVG QR code to embed directly into printed resumes.</p>
+            <div className="space-y-1 text-xs min-w-0">
+              <p className="font-mono font-bold text-foreground truncate">/r/alex-morgan</p>
+              <p className="text-[11px] text-muted-foreground">Download SVG/PNG QR codes to attach directly onto printed resumes.</p>
             </div>
           </div>
 
           <div className="flex items-center justify-between text-xs text-muted-foreground">
-            <span>Real-time visitor counts</span>
+            <span>Supabase real-time sync</span>
             <span className="text-cyan-400 font-semibold">1-Click Share</span>
           </div>
         </motion.div>
 
-        {/* BENTO CARD 6: Recruiter Outreach Generator (Spans 12 columns - Full width) */}
+        {/* BENTO CARD 6: Interactive Career Roadmaps (7 cols) */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="md:col-span-12 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 group"
+          transition={{ duration: 0.45, delay: 0.24 }}
+          className="md:col-span-7 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
-          <div className="space-y-2 max-w-xl">
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+                <Compass className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-foreground">Interactive Career Roadmaps</h3>
+                <p className="text-xs text-muted-foreground">7 curated developer tracks with progress tracking &amp; milestone projects</p>
+              </div>
+            </div>
+            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold uppercase shrink-0">
+              New
+            </span>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {[
+              { title: "Frontend Developer", meta: "React 19 • Next.js • TypeScript", done: true },
+              { title: "Full Stack Developer", meta: "Next.js • PostgreSQL • Stripe", done: true },
+              { title: "Java & Spring Boot", meta: "Java 21 • Kafka • Microservices", done: false },
+              { title: "DevOps & Cloud", meta: "Docker • Kubernetes • Terraform", done: false },
+            ].map((path) => (
+              <div key={path.title} className="p-3 rounded-xl bg-background/80 border border-white/[0.06] flex items-start gap-2.5">
+                <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${path.done ? "text-emerald-400" : "text-cyan-400/70"}`} />
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-foreground truncate">{path.title}</p>
+                  <p className="text-[10px] text-muted-foreground truncate">{path.meta}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-center justify-between text-xs pt-1">
+            <span className="text-muted-foreground">Includes official docs &amp; interview prep checklists</span>
+            <Link
+              href="/career-roadmap"
+              className="text-cyan-400 hover:text-cyan-300 font-bold flex items-center gap-1 transition-colors"
+            >
+              <span>Explore All 7 Paths</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </motion.div>
+
+        {/* BENTO CARD 7: Recruiter Outreach Generator (5 cols) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.45, delay: 0.28 }}
+          className="md:col-span-5 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
+        >
+          <div className="space-y-2">
             <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider">
               <Send className="w-4 h-4" />
               <span>Direct Recruiter Outreach</span>
             </div>
-            <h3 className="text-lg sm:text-xl font-bold text-foreground">
-              Auto-generate high-conversion LinkedIn InMail & cold emails
+            <h3 className="text-lg font-bold text-foreground">
+              High-conversion LinkedIn InMail &amp; cold emails
             </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground">
-              Don&apos;t just apply and pray. Generate tailored introductory notes citing your exact resume achievements matched directly to the hiring manager&apos;s team goals.
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              Generate tailored recruiter notes citing your exact resume metrics matched directly to the hiring team&apos;s goals.
             </p>
           </div>
 
-          <div className="w-full lg:w-auto p-4 rounded-xl bg-background/80 border border-white/[0.06] flex flex-col sm:flex-row items-center gap-3">
-            <div className="text-xs text-muted-foreground font-mono truncate max-w-xs">
-              &quot;Hi Sarah, tailored my experience in high-concurrency micro-frontends...&quot;
-            </div>
+          <div className="p-3.5 rounded-xl bg-background/80 border border-white/[0.06] space-y-3">
+            <p className="text-[11px] text-muted-foreground font-mono line-clamp-2">
+              &quot;Hi Sarah, tailored my experience in high-concurrency micro-frontends (reduced p99 latency by 44%)...&quot;
+            </p>
             <button
               type="button"
               onClick={handleCopyOutreach}
-              className="w-full sm:w-auto px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors shrink-0 shadow-md shadow-cyan-500/20"
+              className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-cyan-500/20 cursor-pointer"
             >
               {copiedOutreach ? (
                 <>
@@ -377,13 +427,12 @@ export function FeaturesSection() {
               ) : (
                 <>
                   <Copy className="w-3.5 h-3.5" />
-                  <span>Copy Cold Note</span>
+                  <span>Copy Sample Cold Note</span>
                 </>
               )}
             </button>
           </div>
         </motion.div>
-
       </div>
     </section>
   );

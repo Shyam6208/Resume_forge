@@ -1,46 +1,97 @@
 "use client";
 
 import Link from "next/link";
-import { Heart } from "lucide-react";
+
+const PRODUCT_LINKS = [
+  { label: "Resume Templates", href: "/templates" },
+  { label: "Free ATS Checker", href: "/ats-checker" },
+  { label: "Career Roadmaps", href: "/career-roadmap" },
+  { label: "Interactive Demo", href: "/editor/test" },
+];
+
+const ACCOUNT_LINKS = [
+  { label: "Dashboard", href: "/dashboard" },
+  { label: "Job Tracker", href: "/dashboard?tab=applications" },
+  { label: "Sign In", href: "/login" },
+  { label: "Admin Portal", href: "/admin/login" },
+];
 
 export function FooterSection() {
   return (
-    <footer className="w-full border-t border-white/[0.05] text-muted-foreground py-10 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-          {/* Logo */}
-          <div className="flex items-center gap-2">
-            <span className="font-black text-sm text-foreground tracking-tight">
-              Resume<span className="text-amber-400">Forge</span>
-            </span>
+    <footer className="w-full border-t border-white/[0.06] bg-card/30 text-muted-foreground py-12 px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto space-y-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          {/* Brand Column */}
+          <div className="md:col-span-5 space-y-3">
+            <Link href="/" className="inline-flex items-center gap-2.5 group">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20">
+                RF
+              </div>
+              <span className="font-black text-base text-foreground tracking-tight">
+                Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+              </span>
+            </Link>
+            <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
+              Architected for modern developers and job seekers—watermark-free PDF/DOCX exports, AI job-description tailoring, live QR portfolios, and structured career roadmaps.
+            </p>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-semibold text-emerald-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>100% Free &amp; Open Access</span>
+            </div>
           </div>
 
-          {/* Links */}
-          <nav className="flex flex-wrap items-center gap-6 text-xs font-medium">
-            {[
-              { label: "Templates", href: "/templates" },
-              { label: "Free ATS Checker", href: "/ats-checker" },
-              { label: "Career Roadmaps", href: "/career-roadmap" },
-              { label: "Dashboard", href: "/dashboard" },
-              { label: "Admin Portal", href: "/admin/login" },
-              { label: "Privacy", href: "/dashboard" },
-              { label: "Terms", href: "/dashboard" },
-            ].map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-muted-foreground hover:text-foreground transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+          {/* Product Column */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              Platform
+            </h4>
+            <ul className="space-y-2 text-xs">
+              {PRODUCT_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-muted-foreground hover:text-cyan-400 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-          {/* Copyright */}
-          <div className="flex items-center gap-1 text-xs text-muted-foreground/60">
-            <span>Made with</span>
-            <Heart className="w-3 h-3 text-amber-500/60 fill-current" />
-            <span>· © {new Date().getFullYear()}</span>
+          {/* Workspace Column */}
+          <div className="md:col-span-4 space-y-3">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              Workspace
+            </h4>
+            <ul className="space-y-2 text-xs">
+              {ACCOUNT_LINKS.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-muted-foreground hover:text-cyan-400 transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Copyright Row */}
+        <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground/70">
+          <p>&copy; {new Date().getFullYear()} ResumeForge. Built for career acceleration.</p>
+          <div className="flex items-center gap-4">
+            <Link href="#features" className="hover:text-foreground transition-colors">
+              Features
+            </Link>
+            <Link href="#how-it-works" className="hover:text-foreground transition-colors">
+              Workflow
+            </Link>
+            <Link href="#faq" className="hover:text-foreground transition-colors">
+              FAQ
+            </Link>
           </div>
         </div>
       </div>
