@@ -1,180 +1,115 @@
 "use client";
 
-import { Star, ShieldCheck, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-interface Testimonial {
-  name: string;
-  role: string;
-  company: string;
-  offer: string;
-  quote: string;
-  avatar: string;
-}
-
-const ROW_1: Testimonial[] = [
+const PLAYBOOKS = [
   {
-    name: "Rahul Sharma",
-    role: "Senior Backend Engineer",
-    company: "Stripe",
-    offer: "Joined as L5 SWE",
-    quote: "The 1-Click AI Auto-Tailor is absurdly good. I pasted Stripe's JD and it caught 8 missing distributed systems keywords. Got a recruiter callback within 48 hours.",
-    avatar: "RS",
+    index: "01",
+    audience: "Students & Fresh Graduates",
+    headline: "Lead with projects & academic fundamentals",
+    summary:
+      "Start with the Fresher & Student layout so GitHub repositories, hackathons, and coursework come first—without awkward empty employment gaps.",
+    highlights: [
+      "Follow Beginner → Intermediate skill roadmaps",
+      "Attach live QR links directly onto campus fair PDFs",
+      "Verify clean extraction before university portal uploads",
+    ],
+    ctaLabel: "Open Fresher Layout",
+    href: "/onboarding?template=fresher-basic",
   },
   {
-    name: "Priya Menon",
-    role: "Full Stack Developer",
-    company: "Microsoft",
-    offer: "+48% Compensation Jump",
-    quote: "Every other resume site hit me with a $24.99 paywall on the download page. ResumeForge gave me a clean, vector A4 PDF with 0 watermarks and an instant ATS score of 98%.",
-    avatar: "PM",
+    index: "02",
+    audience: "Working Software Engineers",
+    headline: "Tailor quantified system bullets per role",
+    summary:
+      "Keep one master technical CV and spin off role-specific variations aligned to Backend, Frontend, or Full Stack job descriptions in seconds.",
+    highlights: [
+      "Highlight concrete latency, throughput, and scale outcomes",
+      "Check keyword coverage against Greenhouse & Workday parses",
+      "Export identical A4 PDF & editable DOCX snapshots",
+    ],
+    ctaLabel: "Open Developer Layout",
+    href: "/onboarding?template=dev-template",
   },
   {
-    name: "Arjun Verma",
-    role: "DevOps & Cloud Engineer",
-    company: "Amazon AWS",
-    offer: "SDE-II Offer Confirmed",
-    quote: "The live voice mock interview feature prepared me for the exact leadership principles and system outage questions Amazon asked in round 2.",
-    avatar: "AV",
-  },
-  {
-    name: "Sarah Jenkins",
-    role: "Product Manager",
-    company: "Uber",
-    offer: "Senior PM Offer",
-    quote: "The ATS keyword heatmap showed me exactly why my old resume was getting discarded by Greenhouse. Tailored it in 5 minutes and landed 3 interviews.",
-    avatar: "SJ",
-  },
-];
-
-const ROW_2: Testimonial[] = [
-  {
-    name: "David Kim",
-    role: "Frontend Architect",
-    company: "Shopify",
-    offer: "Staff Engineer ($215k)",
-    quote: "Having a live hosted portfolio link with an SVG QR code printed on my resume blew the hiring manager away during my on-site interview.",
-    avatar: "DK",
-  },
-  {
-    name: "Neha Patel",
-    role: "Data Scientist",
-    company: "Razorpay",
-    offer: "Data Scientist II",
-    quote: "The quantifiable impact suggestions turned my generic 'analyzed data' bullets into 'optimized fraud ML models saving $3.2M'. Pure gold.",
-    avatar: "NP",
-  },
-  {
-    name: "Marcus Vance",
-    role: "Site Reliability Engineer",
-    company: "Netflix",
-    offer: "Senior SRE",
-    quote: "Finally a resume tool built by developers who understand real hiring pipelines instead of generic marketing fluff. Truly 10/10.",
-    avatar: "MV",
-  },
-  {
-    name: "Ananya Roy",
-    role: "New Grad Software Engineer",
-    company: "Google",
-    offer: "L3 SWE New Grad",
-    quote: "Between the curated Frontend Career Roadmap and free DOCX/PDF export, ResumeForge streamlined my entire campus placement prep.",
-    avatar: "AR",
+    index: "03",
+    audience: "Stack Switchers & Tech Leads",
+    headline: "Bridge domain gaps before technical screens",
+    summary:
+      "Transitioning into Cloud, DevOps, Java Microservices, or Data roles? Combine structured phase checklists with live voice screening drills.",
+    highlights: [
+      "Track milestone projects across 7 curated career paths",
+      "Practice spoken architectural & behavioral STAR answers",
+      "Share interactive case studies via your public /r/slug URL",
+    ],
+    ctaLabel: "Explore Career Roadmaps",
+    href: "/career-roadmap",
   },
 ];
 
 export function TestimonialsSection() {
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 relative overflow-hidden bg-card/20 border-y border-white/[0.06]">
-      {/* Header */}
-      <div className="max-w-4xl mx-auto text-center space-y-3 mb-14">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-xs font-semibold uppercase tracking-wider">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Candidate Stories</span>
-        </div>
-        <h2 className="text-3xl sm:text-5xl font-black text-foreground tracking-[-0.025em]">
-          Engineered for candidates who want offers.
-        </h2>
-        <p className="text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-          Built to help engineers, analysts, and fresh graduates bypass automated ATS filters and pass technical interviews.
-        </p>
-      </div>
-
-      {/* Marquee Row 1 */}
-      <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_80px,_black_calc(100%-80px),transparent_100%)] sm:[mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)] mb-5">
-        <div className="animate-marquee flex gap-4 sm:gap-5">
-          {[...ROW_1, ...ROW_1].map((t, idx) => (
-            <div
-              key={`row1-${idx}`}
-              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 text-amber-400">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 truncate">
-                    <CheckCircle2 className="w-3 h-3 shrink-0" />
-                    <span className="truncate">{t.offer}</span>
-                  </span>
-                </div>
-                <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-normal">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3 pt-3 border-t border-white/[0.06]">
-                <div className="w-9 h-9 rounded-full bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xs shrink-0">
-                  {t.avatar}
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-foreground truncate">{t.name}</h4>
-                  <p className="text-[11px] text-muted-foreground truncate">
-                    {t.role} • <span className="text-cyan-400 font-semibold">{t.company}</span>
-                  </p>
-                </div>
-              </div>
+    <section className="py-20 sm:py-24 px-4 sm:px-6 border-y border-white/[0.06] bg-[#0B0C0F]">
+      <div className="max-w-6xl mx-auto space-y-12">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <div className="text-[11px] font-[family-name:var(--font-code-mono)] uppercase tracking-[0.16em] text-zinc-500">
+              04 / Role Playbooks
             </div>
-          ))}
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.03em] leading-[1.08] text-zinc-50">
+              Structured workflows for{" "}
+              <span className="font-[family-name:var(--font-display-serif)] italic font-normal text-zinc-300">
+                every career stage.
+              </span>
+            </h2>
+          </div>
+          <p className="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            Whether preparing for your first internship or targeting senior staff loops, pick the workflow tuned to your goal.
+          </p>
         </div>
-      </div>
 
-      {/* Marquee Row 2 (Reverse) */}
-      <div className="relative w-full overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_80px,_black_calc(100%-80px),transparent_100%)] sm:[mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
-        <div className="animate-marquee-reverse flex gap-4 sm:gap-5">
-          {[...ROW_2, ...ROW_2].map((t, idx) => (
-            <div
-              key={`row2-${idx}`}
-              className="w-[300px] sm:w-[400px] p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-200 flex flex-col justify-between space-y-4 shrink-0 shadow-lg shadow-black/30"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 text-amber-400">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full flex items-center gap-1 truncate">
-                    <CheckCircle2 className="w-3 h-3 shrink-0" />
-                    <span className="truncate">{t.offer}</span>
-                  </span>
+        {/* 3-Column Hairline Playbook Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 border border-white/[0.08] rounded-xl overflow-hidden divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08] bg-[#0C0D10]">
+          {PLAYBOOKS.map((track) => (
+            <div key={track.index} className="p-6 sm:p-8 flex flex-col justify-between gap-8">
+              <div className="space-y-5">
+                <div className="flex items-center justify-between text-[11px] font-[family-name:var(--font-code-mono)] text-zinc-500">
+                  <span>TRACK {track.index}</span>
+                  <span>{track.audience}</span>
                 </div>
-                <p className="text-xs sm:text-sm text-foreground/90 leading-relaxed font-normal">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-              </div>
 
-              <div className="flex items-center gap-3 pt-3 border-t border-white/[0.06]">
-                <div className="w-9 h-9 rounded-full bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xs shrink-0">
-                  {t.avatar}
-                </div>
-                <div className="min-w-0">
-                  <h4 className="text-xs font-bold text-foreground truncate">{t.name}</h4>
-                  <p className="text-[11px] text-muted-foreground truncate">
-                    {t.role} • <span className="text-cyan-400 font-semibold">{t.company}</span>
+                <div className="space-y-2.5">
+                  <h3 className="text-lg font-semibold text-zinc-100 leading-snug">
+                    {track.headline}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-zinc-400 leading-relaxed">
+                    {track.summary}
                   </p>
                 </div>
+
+                <ul className="space-y-2 pt-2 border-t border-white/[0.06] text-xs text-zinc-300">
+                  {track.highlights.map((point) => (
+                    <li key={point} className="flex items-start gap-2.5">
+                      <span className="font-[family-name:var(--font-code-mono)] text-zinc-500 text-[10px] mt-0.5">
+                        —
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
+
+              <Link
+                href={track.href}
+                className="text-xs font-medium text-zinc-100 hover:text-white inline-flex items-center gap-1.5 pt-2 transition-colors group"
+              >
+                <span className="underline underline-offset-4 decoration-white/25 group-hover:decoration-white">
+                  {track.ctaLabel}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 text-zinc-400 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
             </div>
           ))}
         </div>

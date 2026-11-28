@@ -2,29 +2,27 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
-  CheckCircle2,
-  Sparkles,
-  ShieldCheck,
-  Mic,
-  Globe,
-  FileText,
-  Zap,
   Check,
-  QrCode,
-  Flame,
-  Volume2,
   Copy,
+  FileSearch,
   ExternalLink,
-  Compass,
-  Play,
+  QrCode,
+  Volume2,
 } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 
-type ShowcaseTab = "tailor" | "ats" | "voice" | "portfolio" | "roadmap";
+type ShowcaseTab = "tailor" | "ats" | "voice" | "roadmap" | "portfolio";
+
+const TABS: { id: ShowcaseTab; index: string; label: string }[] = [
+  { id: "tailor", index: "01", label: "JD Tailor" },
+  { id: "ats", index: "02", label: "ATS Check" },
+  { id: "voice", index: "03", label: "Voice Prep" },
+  { id: "roadmap", index: "04", label: "Roadmaps" },
+  { id: "portfolio", index: "05", label: "Portfolio" },
+];
 
 export function HeroSection() {
   const { isAuthenticated } = useAuth();
@@ -35,589 +33,422 @@ export function HeroSection() {
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 1800);
   };
 
   return (
-    <section className="relative flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20">
-      {/* Ambient Background Glows */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[780px] h-[520px] bg-gradient-to-b from-blue-600/14 via-cyan-500/10 to-transparent rounded-full blur-[140px] -z-10" />
-        <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] bg-emerald-500/8 rounded-full blur-[130px] -z-10" />
-        <div className="absolute top-1/2 right-1/4 w-[420px] h-[420px] bg-indigo-500/10 rounded-full blur-[140px] -z-10" />
-      </div>
-
-      {/* Subtle Technical Grid */}
+    <section className="relative overflow-hidden border-b border-white/[0.06] bg-[#09090B]">
+      {/* Subtle architectural hairline backdrop */}
       <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
         style={{
-          backgroundImage: `linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)`,
-          backgroundSize: "40px 40px",
+          backgroundImage:
+            "linear-gradient(to right, rgba(255,255,255,0.6) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.6) 1px, transparent 1px)",
+          backgroundSize: "72px 72px",
+          maskImage: "radial-gradient(ellipse 80% 70% at 50% 35%, black 30%, transparent 100%)",
         }}
       />
 
-      <div className="max-w-6xl mx-auto w-full z-10 flex flex-col items-center text-center space-y-6">
-        {/* Announcement Pill */}
-        <motion.div
-          initial={{ opacity: 0, y: -12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-medium shadow-sm hover:bg-cyan-500/15 transition-colors"
-        >
-          <span className="flex h-2 w-2 relative">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500" />
-          </span>
-          <span className="font-bold text-foreground">ResumeForge 2.0</span>
-          <span className="text-muted-foreground/60">•</span>
-          <Link
-            href="/career-roadmap"
-            className="flex items-center gap-1 text-cyan-200/90 hover:text-cyan-100 transition-colors"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            <span>AI Auto-Tailor + 7 Developer Roadmaps</span>
-          </Link>
-        </motion.div>
-
-        {/* Hero Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="space-y-4 max-w-4xl"
-        >
-          <h1 className="text-[clamp(2.15rem,4.1vw+0.5rem,4.15rem)] font-black text-foreground tracking-[-0.035em] leading-[1.06]">
-            Architected to beat ATS parsers.{" "}
-            <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
-              Engineered to land the offer.
-            </span>
-          </h1>
-
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed font-normal">
-            Paste any job description to auto-inject missing ATS keywords, rehearse with live AI voice interviews, publish a QR portfolio, and export watermark-free A4 PDFs—100% free.
-          </p>
-        </motion.div>
-
-        {/* Primary & Secondary CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.18 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto pt-1"
-        >
-          <Link href={buildLink} className="w-full sm:w-auto">
-            <Button
-              type="button"
-              className="w-full sm:w-auto h-12 px-8 text-sm bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-cyan-500/20 transition-all hover:shadow-cyan-500/35 hover:scale-[1.02] flex items-center justify-center gap-2 group cursor-pointer"
-            >
-              <span>Build Free Resume</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Button>
-          </Link>
-
-          <Link href="/editor/test" className="w-full sm:w-auto">
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full sm:w-auto h-12 px-6 text-sm bg-card/65 backdrop-blur-md border-white/[0.1] text-foreground hover:bg-white/[0.08] hover:border-cyan-500/35 font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <Play className="w-3.5 h-3.5 text-cyan-400 fill-cyan-400" />
-              <span>Try Interactive Demo</span>
-            </Button>
-          </Link>
-
-          <Link href="/ats-checker" className="w-full sm:w-auto">
-            <Button
-              type="button"
-              variant="outline"
-              className="w-full sm:w-auto h-12 px-6 text-sm bg-card/65 backdrop-blur-md border-white/[0.1] text-foreground hover:bg-white/[0.08] hover:border-emerald-500/35 font-semibold rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
-            >
-              <FileText className="w-4 h-4 text-emerald-400" />
-              <span>Free ATS Scanner</span>
-            </Button>
-          </Link>
-        </motion.div>
-
-        {/* Live Metrics Trust Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.6, delay: 0.28 }}
-          className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground pt-1"
-        >
-          <span className="flex items-center gap-1.5 font-medium text-foreground/85">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-            Workday, Greenhouse &amp; Taleo Tested
-          </span>
-          <span className="hidden sm:inline text-white/15">•</span>
-          <span className="flex items-center gap-1.5 font-medium text-foreground/85">
-            <ShieldCheck className="w-3.5 h-3.5 text-cyan-400" />
-            Zero Paywalls, Zero Watermarks
-          </span>
-          <span className="hidden sm:inline text-white/15">•</span>
-          <span className="flex items-center gap-1.5 font-medium text-foreground/85">
-            <Mic className="w-3.5 h-3.5 text-teal-400" />
-            Voice Mock Interview + 7 Career Roadmaps
-          </span>
-        </motion.div>
-
-        {/* ══════════════════════════════════════════════════════════════
-            INTERACTIVE HERO STUDIO SHOWCASE
-            ══════════════════════════════════════════════════════════════ */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-5xl mt-6 text-left"
-        >
-          {/* Ambient Glow behind Studio Window */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-emerald-500/20 rounded-3xl blur-xl opacity-75 -z-10" />
-
-          {/* Floating Proof Pill Badges (xl+ only to prevent overlap on 1024px) */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="hidden xl:flex absolute -left-10 top-16 z-30 items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-card/95 backdrop-blur-xl border border-white/[0.12] shadow-2xl shadow-black/60"
-          >
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-black text-xs">
-              98%
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 sm:pt-16 sm:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* LEFT COLUMN: Editorial Headline & Direct CTAs */}
+          <div className="lg:col-span-6 space-y-7">
+            <div className="flex items-center gap-3 text-[11px] font-[family-name:var(--font-code-mono)] uppercase tracking-[0.16em] text-zinc-400">
+              <span>00 / Career Engineering Suite</span>
+              <span className="h-px w-8 bg-white/[0.15]" />
+              <span className="text-zinc-300">Free &amp; Watermark-Free</span>
             </div>
-            <div>
-              <p className="text-[11px] font-bold text-foreground">ATS Screen Passed</p>
-              <p className="text-[10px] text-muted-foreground">Workday &amp; Greenhouse Verified</p>
-            </div>
-          </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.7 }}
-            className="hidden xl:flex absolute -right-10 bottom-14 z-30 items-center gap-3 px-3.5 py-2.5 rounded-2xl bg-card/95 backdrop-blur-xl border border-white/[0.12] shadow-2xl shadow-black/60"
-          >
-            <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
-              <Flame className="w-4 h-4 fill-amber-400" />
-            </div>
-            <div>
-              <p className="text-[11px] font-bold text-foreground">Interview Offer Received</p>
-              <p className="text-[10px] text-muted-foreground">Stripe • Staff Engineer ($210k)</p>
-            </div>
-          </motion.div>
+            <h1 className="text-[clamp(2.35rem,4vw+0.5rem,3.85rem)] font-semibold tracking-[-0.035em] leading-[1.03] text-zinc-50">
+              Write resumes that clear parsers{" "}
+              <span className="font-[family-name:var(--font-display-serif)] italic font-normal text-zinc-200">
+                and earn the callback.
+              </span>
+            </h1>
 
-          {/* Main Studio Frame */}
-          <div className="rounded-2xl border border-white/[0.1] bg-card/95 backdrop-blur-2xl shadow-2xl shadow-black/60 overflow-hidden">
-            {/* Top Browser Chrome Bar */}
-            <div className="flex flex-col lg:flex-row items-center justify-between px-4 sm:px-6 py-3 border-b border-white/[0.08] bg-background/80 gap-3">
-              {/* Traffic light window controls */}
-              <div className="flex items-center gap-2 self-start lg:self-auto">
-                <div className="flex gap-1.5">
-                  <div className="w-3 h-3 rounded-full bg-rose-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <div className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                </div>
-                <span className="text-xs font-mono font-medium text-muted-foreground ml-2 hidden sm:inline">
-                  resumeforge.app/studio
-                </span>
-              </div>
+            <p className="text-[15px] sm:text-base text-zinc-400 leading-relaxed max-w-xl">
+              Diff your bullets against real job descriptions, audit PDF and DOCX files for Workday and Greenhouse readability, rehearse spoken technical interviews, and track 7 structured developer roadmaps.
+            </p>
 
-              {/* Interactive Showcase Tabs */}
-              <div className="flex items-center gap-1 p-1 rounded-xl bg-background/90 border border-white/[0.06] overflow-x-auto max-w-full">
-                {[
-                  { id: "tailor", label: "AI Tailor", icon: Zap },
-                  { id: "ats", label: "ATS (98%)", icon: CheckCircle2 },
-                  { id: "voice", label: "Voice Prep", icon: Mic },
-                  { id: "portfolio", label: "Portfolio + QR", icon: Globe },
-                  { id: "roadmap", label: "Roadmaps", icon: Compass },
-                ].map((tab) => {
-                  const Icon = tab.icon;
-                  const isActive = activeTab === tab.id;
-                  return (
-                    <button
-                      key={tab.id}
-                      type="button"
-                      onClick={() => setActiveTab(tab.id as ShowcaseTab)}
-                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
-                        isActive
-                          ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold shadow-md shadow-cyan-500/20"
-                          : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
-                      }`}
-                    >
-                      <Icon className={`w-3.5 h-3.5 ${isActive ? "text-slate-950" : "text-cyan-400"}`} />
-                      <span>{tab.label}</span>
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Primary Actions */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <Link href={buildLink}>
+                <Button
+                  type="button"
+                  className="w-full sm:w-auto h-11 px-6 text-sm bg-zinc-100 hover:bg-white text-zinc-950 font-semibold rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Build Resume — Free</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
 
-              {/* Live Demo Quick Link */}
+              <Link href="/ats-checker">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full sm:w-auto h-11 px-5 text-sm bg-[#111216] border-white/[0.12] text-zinc-200 hover:bg-white/[0.06] hover:text-white font-medium rounded-md transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <FileSearch className="w-4 h-4 text-zinc-400" />
+                  <span>Scan Existing Resume</span>
+                </Button>
+              </Link>
+
               <Link
                 href="/editor/test"
-                className="hidden sm:flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 hover:text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/15 px-3 py-1 rounded-full border border-emerald-500/20 transition-colors shrink-0"
+                className="text-[13px] font-medium text-zinc-400 hover:text-zinc-100 px-2 py-2 text-center transition-colors underline underline-offset-4 decoration-white/20 hover:decoration-white/60"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Open Live Studio</span>
-                <ExternalLink className="w-3 h-3" />
+                Try interactive demo
               </Link>
             </div>
 
-            {/* Showcase Interactive Canvas */}
-            <div className="p-4 sm:p-7 min-h-[370px] flex flex-col justify-center">
-              <AnimatePresence mode="wait">
-                {/* 1. AI AUTO-TAILOR TAB */}
+            {/* Technical Guarantees Footer */}
+            <div className="pt-5 border-t border-white/[0.08] grid grid-cols-3 gap-4 text-xs">
+              <div>
+                <div className="font-[family-name:var(--font-code-mono)] text-zinc-200 font-medium">A4 · 300 DPI</div>
+                <div className="text-zinc-500 mt-0.5">Vector PDF &amp; DOCX</div>
+              </div>
+              <div>
+                <div className="font-[family-name:var(--font-code-mono)] text-zinc-200 font-medium">Zero Locks</div>
+                <div className="text-zinc-500 mt-0.5">No export paywalls</div>
+              </div>
+              <div>
+                <div className="font-[family-name:var(--font-code-mono)] text-zinc-200 font-medium">/r/slug + QR</div>
+                <div className="text-zinc-500 mt-0.5">Synced web profile</div>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT COLUMN: Tactile Product Workbench */}
+          <div className="lg:col-span-6">
+            <div className="rounded-xl border border-white/[0.1] bg-[#0F1014] shadow-2xl shadow-black/70 overflow-hidden">
+              {/* Tool Switcher Bar */}
+              <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 border-b border-white/[0.08] bg-[#13141A]">
+                <div className="flex items-center gap-1 overflow-x-auto">
+                  {TABS.map((tab) => {
+                    const isActive = activeTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => setActiveTab(tab.id)}
+                        className={`px-2.5 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition-colors cursor-pointer flex items-center gap-1.5 ${
+                          isActive
+                            ? "bg-zinc-100 text-zinc-950 font-semibold"
+                            : "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.05]"
+                        }`}
+                      >
+                        <span
+                          className={`font-[family-name:var(--font-code-mono)] text-[10px] ${
+                            isActive ? "text-zinc-600" : "text-zinc-500"
+                          }`}
+                        >
+                          {tab.index}
+                        </span>
+                        <span>{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <Link
+                  href="/editor/test"
+                  className="hidden sm:inline-flex items-center gap-1 text-[11px] font-[family-name:var(--font-code-mono)] text-zinc-400 hover:text-zinc-100 shrink-0 transition-colors"
+                >
+                  <span>Live Studio</span>
+                  <ExternalLink className="w-3 h-3" />
+                </Link>
+              </div>
+
+              {/* Active Tool Surface */}
+              <div className="p-4 sm:p-5 min-h-[410px] flex flex-col justify-between bg-[#0D0E12]">
                 {activeTab === "tailor" && (
-                  <motion.div
-                    key="tailor"
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.22 }}
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-5"
-                  >
-                    <div className="lg:col-span-4 p-4 rounded-xl bg-background/60 border border-white/[0.06] space-y-3.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Target Role</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 font-mono">Stripe • Staff SWE</span>
-                      </div>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        Job Description scanned. 4 missing high-frequency ATS keywords detected for this position:
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {["Distributed Systems", "gRPC Microservices", "99.99% Availability", "Kafka Streaming"].map((kw) => (
-                          <span
-                            key={kw}
-                            className="px-2 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-medium flex items-center gap-1"
-                          >
-                            <span className="w-1 h-1 rounded-full bg-cyan-400" />
-                            {kw}
-                          </span>
-                        ))}
+                  <div className="space-y-4">
+                    {/* JD Diff Inspector */}
+                    <div className="rounded-lg border border-white/[0.08] bg-[#131419] p-3.5 space-y-3">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-[family-name:var(--font-code-mono)] uppercase tracking-wider text-zinc-400">
+                          JD Diff · Backend Systems Engineer
+                        </span>
+                        <span className="font-[family-name:var(--font-code-mono)] text-emerald-400">
+                          Match 58% → 96%
+                        </span>
                       </div>
 
-                      <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs">
-                        <span className="text-muted-foreground">Original Score</span>
-                        <span className="font-bold text-rose-400">58% Match</span>
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-8 p-5 rounded-xl bg-background/80 border border-white/[0.08] space-y-4">
-                      <div className="space-y-1.5">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-rose-400 flex items-center gap-1.5">
-                            <span className="w-2 h-2 rounded-full bg-rose-500/80" />
-                            Before AI Optimization (Generic Bullet)
-                          </span>
-                          <span className="text-[10px] text-muted-foreground">Lacks metrics &amp; ATS keywords</span>
+                      <div className="space-y-2 text-xs">
+                        <div className="p-2.5 rounded border border-rose-500/20 bg-rose-950/20 text-zinc-400 font-[family-name:var(--font-code-mono)] text-[11px] leading-relaxed">
+                          <span className="text-rose-400 mr-2">-</span>
+                          Worked on checkout APIs and optimized database queries for our platform.
                         </div>
-                        <div className="p-3 rounded-lg bg-rose-500/5 border border-rose-500/15 text-xs text-foreground/70 line-through decoration-rose-500/50">
-                          &quot;Worked on checkout services and helped the team optimize backend database queries for our e-commerce platform.&quot;
+                        <div className="p-2.5 rounded border border-emerald-500/25 bg-emerald-950/20 text-zinc-200 font-[family-name:var(--font-code-mono)] text-[11px] leading-relaxed">
+                          <span className="text-emerald-400 mr-2">+</span>
+                          Architected checkout microservices with{" "}
+                          <span className="text-blue-300 underline decoration-blue-400/50 underline-offset-2">
+                            gRPC &amp; Kafka
+                          </span>
+                          , cutting p99 latency by 44% across{" "}
+                          <span className="text-emerald-300 font-medium">99.99% uptime</span>.
                         </div>
                       </div>
 
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <span className="text-[11px] font-bold text-emerald-400 flex items-center gap-1.5">
-                            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-                            Tailored Bullet with Quantified Impact (98% Match)
-                          </span>
-                          <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                            +40% ATS Boost
-                          </span>
-                        </div>
-                        <div className="p-3.5 rounded-lg bg-emerald-500/5 border border-emerald-500/25 text-xs text-foreground leading-relaxed">
-                          &quot;Architected high-throughput checkout microservices using <span className="text-cyan-300 font-semibold underline decoration-cyan-400/40">gRPC &amp; Kafka Streaming</span>, reducing p99 latency by 44% and maintaining <span className="text-emerald-400 font-semibold underline decoration-emerald-400/40">99.99% availability</span> across $18M+ daily transactions.&quot;
-                        </div>
-                      </div>
-
-                      <div className="flex items-center justify-between pt-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-[11px] text-muted-foreground">All 4 missing ATS keywords injected</span>
-                          <Check className="w-3.5 h-3.5 text-emerald-400" />
-                        </div>
+                      <div className="flex items-center justify-between pt-1 text-[11px] text-zinc-400">
+                        <span>Injected: Distributed Systems · gRPC · Kafka · p99 SLA</span>
                         <button
                           type="button"
-                          onClick={() => handleCopy("Architected high-throughput checkout microservices using gRPC & Kafka Streaming, reducing p99 latency by 44% and maintaining 99.99% availability across $18M+ daily transactions.")}
-                          className="px-3 py-1.5 rounded-lg bg-white/[0.05] hover:bg-white/[0.1] text-xs font-semibold text-foreground flex items-center gap-1.5 transition-colors border border-white/[0.08] cursor-pointer"
+                          onClick={() =>
+                            handleCopy(
+                              "Architected checkout microservices with gRPC & Kafka, cutting p99 latency by 44% across 99.99% uptime."
+                            )
+                          }
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded border border-white/[0.1] bg-white/[0.04] hover:bg-white/[0.08] text-zinc-200 cursor-pointer transition-colors"
                         >
-                          {copied ? (
-                            <>
-                              <Check className="w-3 h-3 text-emerald-400" />
-                              <span className="text-emerald-400">Copied!</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="w-3 h-3 text-muted-foreground" />
-                              <span>Copy Sample</span>
-                            </>
-                          )}
+                          {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                          <span>{copied ? "Copied" : "Copy"}</span>
                         </button>
                       </div>
                     </div>
-                  </motion.div>
+
+                    {/* Real Tactile Warm-White A4 Paper Preview */}
+                    <div className="rounded-lg bg-[#FAF9F6] text-zinc-900 p-4 shadow-md border border-zinc-200/80 space-y-2.5">
+                      <div className="flex items-baseline justify-between border-b border-zinc-300 pb-2">
+                        <div>
+                          <div className="text-[13px] font-bold tracking-tight text-zinc-950">Alex Morgan</div>
+                          <div className="text-[10px] text-zinc-600">
+                            San Francisco, CA · alex@morgan.dev · github.com/alexmorgan
+                          </div>
+                        </div>
+                        <span className="font-[family-name:var(--font-code-mono)] text-[9px] text-zinc-500">
+                          A4 · Minimal White
+                        </span>
+                      </div>
+
+                      <div className="space-y-1">
+                        <div className="text-[9px] font-bold uppercase tracking-[0.12em] text-zinc-500">
+                          Experience
+                        </div>
+                        <div className="flex items-baseline justify-between text-[10px] font-semibold text-zinc-900">
+                          <span>Senior Backend Engineer · Northstar Commerce</span>
+                          <span className="text-[9px] font-normal text-zinc-500">2023 — Present</span>
+                        </div>
+                        <ul className="text-[10px] text-zinc-700 leading-snug list-disc pl-3.5 space-y-0.5">
+                          <li>
+                            Architected checkout microservices with gRPC &amp; Kafka, cutting p99 latency by 44% across 99.99% uptime.
+                          </li>
+                          <li>
+                            Led PostgreSQL read-replica partitioning across 14M monthly orders with zero downtime migrations.
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
                 )}
 
-                {/* 2. ATS SCANNER TAB */}
                 {activeTab === "ats" && (
-                  <motion.div
-                    key="ats"
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.22 }}
-                    className="grid grid-cols-1 md:grid-cols-3 gap-4"
-                  >
-                    <div className="p-6 rounded-xl bg-background/80 border border-white/[0.08] flex flex-col items-center justify-center text-center space-y-3">
-                      <div className="relative w-28 h-28 flex items-center justify-center">
-                        <svg className="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
-                          <circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,0.06)" strokeWidth="8" fill="none" />
-                          <circle
-                            cx="50"
-                            cy="50"
-                            r="42"
-                            stroke="#06b6d4"
-                            strokeWidth="8"
-                            strokeDasharray="264"
-                            strokeDashoffset="6"
-                            strokeLinecap="round"
-                            fill="none"
-                          />
-                        </svg>
-                        <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <span className="text-2xl font-black text-foreground">98%</span>
-                          <span className="text-[10px] text-emerald-400 font-semibold uppercase">Excellent</span>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between p-4 rounded-lg border border-white/[0.08] bg-[#131419]">
+                      <div>
+                        <span className="text-[11px] font-[family-name:var(--font-code-mono)] uppercase tracking-wider text-zinc-400">
+                          Deterministic Audit Score
+                        </span>
+                        <div className="flex items-baseline gap-2 mt-1">
+                          <span className="text-3xl font-semibold tabular-nums text-zinc-50">96</span>
+                          <span className="text-xs text-zinc-500 font-[family-name:var(--font-code-mono)]">/ 100</span>
                         </div>
                       </div>
-                      <div>
-                        <h4 className="text-sm font-bold text-foreground">ATS Compatibility</h4>
-                        <p className="text-xs text-muted-foreground">Upload PDF, Image, or DOCX</p>
-                      </div>
+                      <span className="px-2.5 py-1 rounded border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-[11px] font-[family-name:var(--font-code-mono)]">
+                        PARSER SAFE
+                      </span>
                     </div>
 
-                    <div className="p-5 rounded-xl bg-background/80 border border-white/[0.08] space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400">Enterprise Parsers</h4>
-                      <div className="space-y-2">
-                        {[
-                          { name: "Workday Recruit", status: "100% Parsed" },
-                          { name: "Greenhouse Software", status: "100% Parsed" },
-                          { name: "Lever Hire", status: "100% Parsed" },
-                          { name: "Oracle Taleo", status: "97% Parsed" },
-                        ].map((p) => (
-                          <div key={p.name} className="flex items-center justify-between p-2 rounded-lg bg-card border border-white/[0.04]">
-                            <span className="text-xs font-medium text-foreground">{p.name}</span>
-                            <span className="text-[10px] font-bold text-emerald-400 flex items-center gap-1">
-                              <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                              {p.status}
-                            </span>
+                    <div className="rounded-lg border border-white/[0.08] bg-[#131419] divide-y divide-white/[0.06]">
+                      {[
+                        { check: "Text stream extractable (PDF / DOCX / OCR)", parser: "Workday · Greenhouse", ok: "Passed" },
+                        { check: "Standard semantic headings & date tokens", parser: "Lever · Ashby", ok: "Passed" },
+                        { check: "Zero multi-column table text scrambling", parser: "Oracle Taleo", ok: "Passed" },
+                        { check: "Action verbs & quantified impact density", parser: "9 / 11 bullets", ok: "Strong" },
+                      ].map((row) => (
+                        <div key={row.check} className="px-4 py-3 flex items-center justify-between gap-3 text-xs">
+                          <div>
+                            <div className="text-zinc-200 font-medium">{row.check}</div>
+                            <div className="text-[11px] text-zinc-500 font-[family-name:var(--font-code-mono)]">
+                              {row.parser}
+                            </div>
                           </div>
-                        ))}
-                      </div>
+                          <span className="text-[11px] font-[family-name:var(--font-code-mono)] text-emerald-400 shrink-0">
+                            {row.ok}
+                          </span>
+                        </div>
+                      ))}
                     </div>
 
-                    <div className="p-5 rounded-xl bg-background/80 border border-white/[0.08] space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-400">Deterministic Checks</h4>
-                      <div className="space-y-2.5">
-                        {[
-                          { label: "High-Value Action Verbs", score: "96%" },
-                          { label: "Quantified Revenue & Impact", score: "94%" },
-                          { label: "Technical Skills Alignment", score: "100%" },
-                          { label: "A4 Single-Column Layout", score: "100%" },
-                        ].map((m) => (
-                          <div key={m.label} className="space-y-1">
-                            <div className="flex justify-between text-xs">
-                              <span className="text-muted-foreground">{m.label}</span>
-                              <span className="font-semibold text-foreground">{m.score}</span>
-                            </div>
-                            <div className="h-1.5 w-full bg-white/[0.06] rounded-full overflow-hidden">
-                              <div className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full" style={{ width: m.score }} />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+                    <div className="flex items-center justify-between text-xs pt-1">
+                      <span className="text-zinc-500">Supports PDF, PNG/JPG OCR &amp; DOCX uploads</span>
+                      <Link
+                        href="/ats-checker"
+                        className="text-zinc-100 hover:underline underline-offset-4 font-medium inline-flex items-center gap-1"
+                      >
+                        <span>Run scan free</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
                     </div>
-                  </motion.div>
+                  </div>
                 )}
 
-                {/* 3. VOICE MOCK INTERVIEW TAB */}
                 {activeTab === "voice" && (
-                  <motion.div
-                    key="voice"
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.22 }}
-                    className="p-6 rounded-xl bg-background/80 border border-white/[0.08] space-y-5"
-                  >
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.06]">
+                  <div className="space-y-4">
+                    <div className="p-4 rounded-lg border border-white/[0.08] bg-[#131419] flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-                          <Volume2 className="w-5 h-5" />
+                        <div className="h-9 w-9 rounded-md border border-white/[0.1] bg-white/[0.04] flex items-center justify-center text-zinc-200">
+                          <Volume2 className="w-4 h-4" />
                         </div>
                         <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-foreground">AI Technical Interviewer (Voice Mode)</span>
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[10px] font-bold">Speaking</span>
-                          </div>
-                          <p className="text-[11px] text-muted-foreground">Evaluating STAR method, clarity, and quantitative depth</p>
+                          <div className="text-xs font-semibold text-zinc-100">Technical Screening Session</div>
+                          <div className="text-[11px] text-zinc-400">Timed microphone prompt + STAR rubric</div>
                         </div>
                       </div>
-
-                      <div className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-card border border-white/[0.06]">
-                        <span className="text-[10px] font-mono text-muted-foreground mr-2">01:42 / 02:00</span>
-                        <div className="flex items-center gap-0.5 h-6">
-                          <span className="w-1 bg-cyan-400 rounded-full eq-bar-1" />
-                          <span className="w-1 bg-teal-400 rounded-full eq-bar-2" />
-                          <span className="w-1 bg-emerald-400 rounded-full eq-bar-3" />
-                          <span className="w-1 bg-cyan-400 rounded-full eq-bar-4" />
-                          <span className="w-1 bg-teal-400 rounded-full eq-bar-5" />
-                          <span className="w-1 bg-emerald-400 rounded-full eq-bar-2" />
-                        </div>
-                      </div>
+                      <span className="font-[family-name:var(--font-code-mono)] text-xs text-zinc-300 tabular-nums">
+                        01:38 / 02:00
+                      </span>
                     </div>
 
-                    <div className="p-4 rounded-xl bg-card border border-white/[0.06] space-y-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Current Question</span>
-                      <p className="text-sm font-semibold text-foreground leading-snug">
-                        &quot;Can you describe a challenging scenario where a distributed database hit a bottleneck in production, and how you traced and rectified the root cause?&quot;
+                    <div className="p-4 rounded-lg border border-white/[0.08] bg-[#131419] space-y-2.5">
+                      <div className="text-[10px] font-[family-name:var(--font-code-mono)] uppercase tracking-wider text-zinc-500">
+                        Interviewer Prompt #02
+                      </div>
+                      <p className="text-sm text-zinc-100 leading-relaxed">
+                        &ldquo;Walk me through a time a production database query regressed p99 latency. How did you isolate the bottleneck and validate the fix?&rdquo;
                       </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      <div className="p-3 rounded-lg bg-background/60 border border-white/[0.06]">
-                        <span className="text-[10px] text-muted-foreground">STAR Methodology</span>
-                        <p className="text-xs font-bold text-emerald-400 mt-0.5">Situation &amp; Action Clear (9.4/10)</p>
-                      </div>
-                      <div className="p-3 rounded-lg bg-background/60 border border-white/[0.06]">
-                        <span className="text-[10px] text-muted-foreground">Keywords Detected</span>
-                        <p className="text-xs font-bold text-cyan-300 mt-0.5">Indexing, Connection Pool, p99</p>
-                      </div>
-                      <div className="p-3 rounded-lg bg-background/60 border border-white/[0.06]">
-                        <span className="text-[10px] text-muted-foreground">Interview Readiness</span>
-                        <p className="text-xs font-bold text-emerald-400 mt-0.5">Top 5% Candidate</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* 4. WEB PORTFOLIO & QR TAB */}
-                {activeTab === "portfolio" && (
-                  <motion.div
-                    key="portfolio"
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.22 }}
-                    className="grid grid-cols-1 md:grid-cols-12 gap-5"
-                  >
-                    <div className="md:col-span-8 p-5 rounded-xl bg-background/80 border border-white/[0.08] space-y-3.5">
-                      <div className="flex items-center justify-between p-2 rounded-lg bg-card border border-white/[0.06]">
-                        <div className="flex items-center gap-2">
-                          <Globe className="w-4 h-4 text-cyan-400" />
-                          <span className="text-xs font-mono text-foreground font-semibold">resumeforge.app/r/alex-morgan</span>
-                        </div>
-                        <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded">Live Sync Active</span>
-                      </div>
-
-                      <div className="p-4 rounded-xl bg-card border border-white/[0.06] space-y-2">
-                        <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center font-bold text-slate-950 text-sm">
-                            AM
-                          </div>
-                          <div>
-                            <h4 className="text-sm font-bold text-foreground">Alex Morgan</h4>
-                            <p className="text-xs text-muted-foreground">Full Stack Software Engineer • Distributed Systems</p>
-                          </div>
-                        </div>
-                        <p className="text-xs text-muted-foreground leading-relaxed pt-1">
-                          Real-time hosted portfolio synchronized with your editor changes—complete with interactive projects, downloadable PDF/print support, and 1-click social sharing.
-                        </p>
-                      </div>
-
-                      <div className="flex items-center justify-between text-xs pt-1">
-                        <span className="text-muted-foreground">Public / Private toggle anytime</span>
-                        <Link href={buildLink} className="text-cyan-400 hover:text-cyan-300 hover:underline flex items-center gap-1 font-semibold">
-                          <span>Publish Yours</span>
-                          <ExternalLink className="w-3 h-3" />
-                        </Link>
-                      </div>
-                    </div>
-
-                    <div className="md:col-span-4 p-5 rounded-xl bg-background/80 border border-white/[0.08] flex flex-col items-center justify-center text-center space-y-3">
-                      <div className="p-3 bg-white rounded-xl shadow-lg shadow-black/30">
-                        <QrCode className="w-24 h-24 text-neutral-900" />
-                      </div>
-                      <div>
-                        <h4 className="text-xs font-bold text-foreground">Recruiter QR Badge</h4>
-                        <p className="text-[10px] text-muted-foreground">Download SVG or PNG to embed on resumes</p>
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-
-                {/* 5. CAREER ROADMAPS TAB */}
-                {activeTab === "roadmap" && (
-                  <motion.div
-                    key="roadmap"
-                    initial={{ opacity: 0, scale: 0.98 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.98 }}
-                    transition={{ duration: 0.22 }}
-                    className="grid grid-cols-1 md:grid-cols-12 gap-5"
-                  >
-                    <div className="md:col-span-5 p-5 rounded-xl bg-background/80 border border-white/[0.08] space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-400">7 Curated Tracks</span>
-                        <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-bold">Progress Saved</span>
-                      </div>
-                      <div className="space-y-2">
-                        {[
-                          { name: "Frontend Developer", pct: 82 },
-                          { name: "Full Stack Developer", pct: 55 },
-                          { name: "Backend Developer", pct: 40 },
-                          { name: "DevOps Engineer", pct: 25 },
-                        ].map((track) => (
-                          <div key={track.name} className="p-2.5 rounded-lg bg-card border border-white/[0.06] space-y-1.5">
-                            <div className="flex justify-between text-xs font-semibold text-foreground">
-                              <span>{track.name}</span>
-                              <span className="text-cyan-400">{track.pct}%</span>
-                            </div>
-                            <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
-                              <div className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full" style={{ width: `${track.pct}%` }} />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="md:col-span-7 p-5 rounded-xl bg-background/80 border border-white/[0.08] flex flex-col justify-between space-y-4">
-                      <div className="space-y-2.5">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                          Beginner → Intermediate → Production
+                      <div className="pt-2 flex items-center gap-1 h-7">
+                        <span className="w-1 bg-zinc-400 rounded-full eq-bar-1" />
+                        <span className="w-1 bg-zinc-200 rounded-full eq-bar-2" />
+                        <span className="w-1 bg-zinc-400 rounded-full eq-bar-3" />
+                        <span className="w-1 bg-zinc-100 rounded-full eq-bar-4" />
+                        <span className="w-1 bg-zinc-300 rounded-full eq-bar-5" />
+                        <span className="w-1 bg-zinc-400 rounded-full eq-bar-3" />
+                        <span className="w-1 bg-zinc-200 rounded-full eq-bar-2" />
+                        <span className="text-[11px] text-zinc-500 font-[family-name:var(--font-code-mono)] ml-3">
+                          Capturing key metrics: indexing, EXPLAIN ANALYZE, connection pool
                         </span>
-                        <h4 className="text-base font-bold text-foreground">
-                          Master in-demand roles with milestone projects &amp; job prep checklists
-                        </h4>
-                        <p className="text-xs text-muted-foreground leading-relaxed">
-                          Each career roadmap includes official documentation links, hands-on portfolio projects with ATS resume tips, and automatic progress tracking across all 7 tracks.
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-3 gap-2.5 text-xs">
+                      {[
+                        { label: "Clarity", value: "9.2 / 10" },
+                        { label: "STAR Structure", value: "Complete" },
+                        { label: "Metric Recall", value: "3 cited" },
+                      ].map((m) => (
+                        <div key={m.label} className="p-3 rounded-lg border border-white/[0.08] bg-[#131419]">
+                          <div className="text-[10px] text-zinc-500 uppercase font-[family-name:var(--font-code-mono)]">
+                            {m.label}
+                          </div>
+                          <div className="text-xs font-semibold text-zinc-100 mt-1">{m.value}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === "roadmap" && (
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-[family-name:var(--font-code-mono)] uppercase tracking-wider text-zinc-400">
+                        7 Curated Engineering Tracks · Non-AI Verified Curriculum
+                      </span>
+                      <span className="text-emerald-400 font-[family-name:var(--font-code-mono)] text-[11px]">
+                        Progress Synced
+                      </span>
+                    </div>
+
+                    <div className="rounded-lg border border-white/[0.08] bg-[#131419] divide-y divide-white/[0.06]">
+                      {[
+                        { role: "Full Stack Developer", stack: "Next.js · Postgres · Auth", pct: 74 },
+                        { role: "Frontend Developer", stack: "TypeScript · React · Web Perf", pct: 88 },
+                        { role: "Backend Developer", stack: "APIs · Caching · Queues", pct: 52 },
+                        { role: "DevOps Engineer", stack: "Docker · Kubernetes · Terraform", pct: 35 },
+                      ].map((t) => (
+                        <div key={t.role} className="p-3.5 space-y-2">
+                          <div className="flex items-center justify-between text-xs">
+                            <div>
+                              <span className="font-medium text-zinc-100">{t.role}</span>
+                              <span className="text-zinc-500 ml-2 text-[11px]">{t.stack}</span>
+                            </div>
+                            <span className="font-[family-name:var(--font-code-mono)] text-zinc-300 tabular-nums">
+                              {t.pct}%
+                            </span>
+                          </div>
+                          <div className="h-1 bg-white/[0.07] rounded-full overflow-hidden">
+                            <div className="h-full bg-zinc-200 rounded-full" style={{ width: `${t.pct}%` }} />
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs pt-1">
+                      <span className="text-zinc-500">Also includes Java, Python &amp; Data Analyst</span>
+                      <Link
+                        href="/career-roadmap"
+                        className="text-zinc-100 hover:underline underline-offset-4 font-medium inline-flex items-center gap-1"
+                      >
+                        <span>Explore all 7 roadmaps</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === "portfolio" && (
+                  <div className="space-y-4">
+                    <div className="p-3.5 rounded-lg border border-white/[0.08] bg-[#131419] flex items-center justify-between text-xs">
+                      <span className="font-[family-name:var(--font-code-mono)] text-zinc-200">
+                        resumeforge.app/r/alex-morgan
+                      </span>
+                      <span className="font-[family-name:var(--font-code-mono)] text-[11px] text-emerald-400">
+                        Public Link Ready
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
+                      <div className="sm:col-span-8 p-4 rounded-lg border border-white/[0.08] bg-[#131419] space-y-2.5">
+                        <div className="text-sm font-semibold text-zinc-100">Alex Morgan</div>
+                        <div className="text-xs text-zinc-400">
+                          Full Stack &amp; Distributed Systems Engineer
+                        </div>
+                        <p className="text-xs text-zinc-500 leading-relaxed pt-1">
+                          Updates automatically whenever you save your resume. Includes clean print stylesheet and direct project case studies.
                         </p>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/[0.06]">
-                        <span className="text-xs text-muted-foreground">Java, Python &amp; Data Analyst included</span>
-                        <Link
-                          href="/career-roadmap"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20"
-                        >
-                          <span>Explore Roadmaps</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                      <div className="sm:col-span-4 p-4 rounded-lg border border-white/[0.08] bg-[#131419] flex flex-col items-center justify-center text-center gap-2">
+                        <div className="p-2 rounded bg-white">
+                          <QrCode className="w-16 h-16 text-zinc-950" />
+                        </div>
+                        <span className="text-[10px] font-[family-name:var(--font-code-mono)] text-zinc-400">
+                          SVG / PNG QR
+                        </span>
                       </div>
                     </div>
-                  </motion.div>
+
+                    <div className="flex items-center justify-between text-xs pt-1">
+                      <span className="text-zinc-500">Toggle public / private visibility anytime</span>
+                      <Link
+                        href={buildLink}
+                        className="text-zinc-100 hover:underline underline-offset-4 font-medium inline-flex items-center gap-1"
+                      >
+                        <span>Publish your profile</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
                 )}
-              </AnimatePresence>
+
+                <div className="pt-3 mt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] font-[family-name:var(--font-code-mono)] text-zinc-500">
+                  <span>SYNCHRONIZED STUDIO PREVIEW</span>
+                  <span>NO WATERMARK GUARANTEE</span>
+                </div>
+              </div>
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

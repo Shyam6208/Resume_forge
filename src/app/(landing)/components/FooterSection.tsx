@@ -2,56 +2,69 @@
 
 import Link from "next/link";
 
-const PRODUCT_LINKS = [
+const PLATFORM_LINKS = [
   { label: "Resume Templates", href: "/templates" },
-  { label: "Free ATS Checker", href: "/ats-checker" },
+  { label: "ATS Scanner", href: "/ats-checker" },
   { label: "Career Roadmaps", href: "/career-roadmap" },
-  { label: "Interactive Demo", href: "/editor/test" },
+  { label: "Demo Editor", href: "/editor/test" },
 ];
 
-const ACCOUNT_LINKS = [
+const WORKSPACE_LINKS = [
   { label: "Dashboard", href: "/dashboard" },
   { label: "Job Tracker", href: "/dashboard?tab=applications" },
-  { label: "Sign In", href: "/login" },
-  { label: "Admin Portal", href: "/admin/login" },
+  { label: "Profile Settings", href: "/dashboard?tab=profile" },
+  { label: "Admin Console", href: "/admin/login" },
 ];
 
 export function FooterSection() {
   return (
-    <footer className="w-full border-t border-white/[0.06] bg-card/30 text-muted-foreground py-12 px-4 sm:px-6">
+    <footer className="w-full border-t border-white/[0.08] bg-[#09090B] text-zinc-400 py-14 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto space-y-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-          {/* Brand Column */}
-          <div className="md:col-span-5 space-y-3">
-            <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20">
-                RF
-              </div>
-              <span className="font-black text-base text-foreground tracking-tight">
-                Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+          {/* Brand Summary */}
+          <div className="md:col-span-6 space-y-3">
+            <Link href="/" className="inline-flex items-center gap-2.5">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded bg-zinc-100 text-zinc-950">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 2.25H10L12.75 5V13.75H3.5V2.25Z"
+                    stroke="currentColor"
+                    strokeWidth="1.4"
+                    strokeLinejoin="round"
+                  />
+                  <path
+                    d="M5.5 6.75H10.5M5.5 9.25H10.5M5.5 11.75H8.25"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>
+              <span className="text-sm font-semibold tracking-tight text-zinc-100">
+                ResumeForge
               </span>
             </Link>
-            <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
-              Architected for modern developers and job seekers—watermark-free PDF/DOCX exports, AI job-description tailoring, live QR portfolios, and structured career roadmaps.
+            <p className="text-xs text-zinc-500 leading-relaxed max-w-sm">
+              Editorial resume authoring, deterministic ATS auditing, live QR web portfolios, and 7 structured engineering career roadmaps.
             </p>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-semibold text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>100% Free &amp; Open Access</span>
-            </div>
           </div>
 
-          {/* Product Column */}
+          {/* Platform Links */}
           <div className="md:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            <h4 className="text-[11px] font-[family-name:var(--font-code-mono)] uppercase tracking-wider text-zinc-300">
               Platform
             </h4>
             <ul className="space-y-2 text-xs">
-              {PRODUCT_LINKS.map((link) => (
+              {PLATFORM_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-muted-foreground hover:text-cyan-400 transition-colors"
-                  >
+                  <Link href={link.href} className="text-zinc-400 hover:text-zinc-100 transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -59,18 +72,15 @@ export function FooterSection() {
             </ul>
           </div>
 
-          {/* Workspace Column */}
-          <div className="md:col-span-4 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
+          {/* Workspace Links */}
+          <div className="md:col-span-3 space-y-3">
+            <h4 className="text-[11px] font-[family-name:var(--font-code-mono)] uppercase tracking-wider text-zinc-300">
               Workspace
             </h4>
             <ul className="space-y-2 text-xs">
-              {ACCOUNT_LINKS.map((link) => (
+              {WORKSPACE_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="text-muted-foreground hover:text-cyan-400 transition-colors"
-                  >
+                  <Link href={link.href} className="text-zinc-400 hover:text-zinc-100 transition-colors">
                     {link.label}
                   </Link>
                 </li>
@@ -79,17 +89,17 @@ export function FooterSection() {
           </div>
         </div>
 
-        {/* Bottom Copyright Row */}
-        <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground/70">
-          <p>&copy; {new Date().getFullYear()} ResumeForge. Built for career acceleration.</p>
-          <div className="flex items-center gap-4">
-            <Link href="#features" className="hover:text-foreground transition-colors">
-              Features
+        {/* Bottom Copyright Strip */}
+        <div className="pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-[family-name:var(--font-code-mono)] text-zinc-500">
+          <p>&copy; {new Date().getFullYear()} ResumeForge. Watermark-free career tooling.</p>
+          <div className="flex items-center gap-5">
+            <Link href="#features" className="hover:text-zinc-300 transition-colors">
+              Capabilities
             </Link>
-            <Link href="#how-it-works" className="hover:text-foreground transition-colors">
+            <Link href="#how-it-works" className="hover:text-zinc-300 transition-colors">
               Workflow
             </Link>
-            <Link href="#faq" className="hover:text-foreground transition-colors">
+            <Link href="#faq" className="hover:text-zinc-300 transition-colors">
               FAQ
             </Link>
           </div>
