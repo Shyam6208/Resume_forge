@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { RoadmapPhase } from "@/types/career-roadmap.types";
 import { RoadmapTopicItem } from "./RoadmapTopicItem";
 import { RoadmapProjectCard } from "./RoadmapProjectCard";
-import { ChevronDown, CheckCircle, CheckCircle2, Sparkles, FolderGit2 } from "lucide-react";
+import { ChevronDown, CheckCircle, FolderGit2 } from "lucide-react";
 
 interface RoadmapPhaseCardProps {
   phase: RoadmapPhase;

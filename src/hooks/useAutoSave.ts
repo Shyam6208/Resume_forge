@@ -22,7 +22,16 @@ export function useAutoSave() {
 
   // --- Core save function ---
   const saveNow = useCallback(async () => {
-    if (!currentResume || !isDirty || currentResume.isTemporary) return;
+    if (
+      !currentResume ||
+      !isDirty ||
+      currentResume.isTemporary ||
+      currentResume.id === "test" ||
+      currentResume.id === "demo" ||
+      currentResume.userId === "demo-user"
+    ) {
+      return;
+    }
 
     setIsSaving(true);
 

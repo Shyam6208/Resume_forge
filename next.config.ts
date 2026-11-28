@@ -1,6 +1,11 @@
+import { dirname } from "path";
+import { fileURLToPath } from "url";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    root: dirname(fileURLToPath(import.meta.url)),
+  },
   serverExternalPackages: ["pdf-parse", "puppeteer-core", "@sparticuz/chromium"],
   experimental: {
     optimizePackageImports: [

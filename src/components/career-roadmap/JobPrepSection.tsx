@@ -1,7 +1,7 @@
 "use client";
 
 import type { JobPrepItem } from "@/types/career-roadmap.types";
-import { Check, CheckSquare, Sparkles, Compass, Lightbulb, Trophy } from "lucide-react";
+import { Check, CheckSquare, Sparkles, Lightbulb, Trophy } from "lucide-react";
 
 interface JobPrepSectionProps {
   checklist: JobPrepItem[];

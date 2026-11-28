@@ -50,8 +50,6 @@ export function DynamicTemplate({ data, theme, config, sectionOrder }: DynamicTe
   // 2. Extract theme overrides
   const themeOverrides = config?.themeOverrides || {};
   const primaryColor = themeOverrides.primaryColor || theme.primaryColor || "#3b82f6";
-  const secondaryColor = themeOverrides.secondaryColor || theme.secondaryColor || "#1e293b";
-  const accentColor = themeOverrides.accentColor || primaryColor;
   const textColor = themeOverrides.textColor || "#1e293b";
   const mutedColor = themeOverrides.mutedColor || themeOverrides.mutedTextColor || "#64748b";
   const borderColor = themeOverrides.borderColor || "#e2e8f0";

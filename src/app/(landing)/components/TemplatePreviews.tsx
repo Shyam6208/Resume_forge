@@ -156,7 +156,7 @@ export function TemplatePreviews() {
       : templates.filter((t) => t.category?.toLowerCase() === selectedCat).slice(0, 8);
 
   return (
-    <section className="py-20 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
+    <section id="templates" className="py-20 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto space-y-10">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="space-y-3 max-w-xl">

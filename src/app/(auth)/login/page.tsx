@@ -2,7 +2,7 @@
 
 import { useState, Suspense } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { supabase } from "@/lib/supabase/client";
 import { formatAuthError } from "@/hooks/useAuth";
@@ -25,7 +25,6 @@ const itemVariants = {
 } as const;
 
 function LoginFormContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const rawRedirectTo = searchParams.get("redirectTo") || searchParams.get("redirect") || "/dashboard";
 

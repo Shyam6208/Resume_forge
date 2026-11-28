@@ -7,7 +7,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { BrandLogoIcon } from "@/components/navigation/BrandLogo";
 import { supabase } from "@/lib/supabase/client";
 import {
-  FileText,
   LayoutDashboard,
   LogOut,
   User,
@@ -74,16 +73,22 @@ export function Navbar() {
             {!isLoggedIn && !isLoading && (
               <>
                 <Link
-                  href="#features"
+                  href="/#features"
                   className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
                 >
                   Features
                 </Link>
                 <Link
-                  href="#templates"
+                  href="/templates"
                   className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
                 >
                   Templates
+                </Link>
+                <Link
+                  href="/ats-checker"
+                  className="px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
+                >
+                  ATS Checker
                 </Link>
               </>
             )}
@@ -243,18 +248,25 @@ export function Navbar() {
             {!isLoggedIn && !isLoading && (
               <>
                 <Link
-                  href="#features"
+                  href="/#features"
                   className="block px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Features
                 </Link>
                 <Link
-                  href="#templates"
+                  href="/templates"
                   className="block px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   Templates
+                </Link>
+                <Link
+                  href="/ats-checker"
+                  className="block px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors rounded-lg"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  ATS Checker
                 </Link>
                 <div className="pt-2 space-y-2">
                   <Link

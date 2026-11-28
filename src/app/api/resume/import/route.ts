@@ -85,6 +85,7 @@ export async function POST(request: Request) {
         extractedText = result.value || "";
         console.log("[resume/import] STEP 6: DOCX parsing completed, chars:", extractedText.length);
       } catch (error) {
+        console.error("[resume/import] DOCX parse error:", error);
         return NextResponse.json(
           { error: "Failed to read DOCX. The file might be corrupted." },
           { status: 400 }

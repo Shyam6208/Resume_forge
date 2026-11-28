@@ -22,8 +22,12 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Allow unauthenticated access to the dedicated admin login page
-  if (pathname === "/admin/login") {
+  // Allow unauthenticated access to the dedicated admin login page and public demo editor
+  if (
+    pathname === "/admin/login" ||
+    pathname === "/editor/test" ||
+    pathname === "/editor/demo"
+  ) {
     return supabaseResponse;
   }
 

@@ -16,14 +16,11 @@ import {
   Code2,
   Download,
   ExternalLink,
-  Share2,
   QrCode,
-  Sparkles,
   Radio,
   Copy,
   Check,
   Printer,
-  ChevronRight,
 } from "lucide-react";
 import toast from "react-hot-toast";
 

@@ -2,7 +2,6 @@ import type { ResumeData, ResumeTheme, SectionKey } from "@/types/resume.types";
 import { isSectionEmpty } from "@/utils/section-checker";
 import { SectionWrapper } from "@/components/sections/SectionWrapper";
 import {
-  PersonalInfoSection,
   SummarySection,
   ExperienceSection,
   EducationSection,

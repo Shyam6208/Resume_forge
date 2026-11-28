@@ -89,6 +89,7 @@ const DEMO_RESUME: Resume = {
   theme: DEFAULT_THEME,
   sectionOrder: DEFAULT_SECTION_ORDER,
   isPublic: false,
+  isTemporary: true,
   downloadCount: 0,
   createdAt: new Date().toISOString(),
   updatedAt: new Date().toISOString(),

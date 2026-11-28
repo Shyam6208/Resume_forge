@@ -47,7 +47,6 @@ interface EditorClientProps {
 export function EditorClient({ initialResume }: EditorClientProps) {
   const setResume = useResumeStore((s) => s.setResume);
   const temporaryImport = useResumeStore((s) => s.temporaryImport);
-  const setTemporaryImport = useResumeStore((s) => s.setTemporaryImport);
   const mobileTab = useUIStore((s) => s.mobileTab);
   const setMobileTab = useUIStore((s) => s.setMobileTab);
 
