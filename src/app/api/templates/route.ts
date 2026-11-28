@@ -51,7 +51,14 @@ export async function GET() {
       ...publishedList,
     ];
 
-    return NextResponse.json({ templates: combinedTemplates });
+    return NextResponse.json(
+      { templates: combinedTemplates },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
+        },
+      }
+    );
   } catch (err: unknown) {
     console.error("Public templates API error:", err);
     // Graceful fallback to built-in templates

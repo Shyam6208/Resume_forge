@@ -6,15 +6,18 @@ import { useAuth } from "@/hooks/useAuth";
 import { supabase } from "@/lib/supabase/client";
 import { User, LayoutDashboard, UserCheck, LogOut, ChevronDown, ShieldCheck, Map } from "lucide-react";
 
+// Cache fetched profile metadata in module memory to avoid duplicate Supabase calls across mounts
+const profileCache = new globalThis.Map<string, { avatarUrl: string | null; isAdmin: boolean }>();
+
 export function UserMenu() {
   const { user, signOut } = useAuth();
   const [isOpen, setIsOpen] = useState(false);
-  const [dbAvatarUrl, setDbAvatarUrl] = useState<string | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const cached = user?.id ? profileCache.get(user.id) : undefined;
+  const [dbAvatarUrl, setDbAvatarUrl] = useState<string | null>(cached?.avatarUrl ?? null);
+  const [isAdmin, setIsAdmin] = useState(cached?.isAdmin ?? false);
   const [imgError, setImgError] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
@@ -25,34 +28,40 @@ export function UserMenu() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Fetch avatar and admin status from Supabase profiles table
   useEffect(() => {
-    if (user?.id) {
-      supabase
-        .from("profiles")
-        .select("avatar_url, name, is_admin, role")
-        .eq("id", user.id)
-        .maybeSingle()
-        .then(({ data }) => {
-          const profile = data as {
-            avatar_url?: string | null;
-            name?: string | null;
-            is_admin?: boolean | string | null;
-            role?: string | null;
-          } | null;
-          if (profile?.avatar_url) {
-            setDbAvatarUrl(profile.avatar_url);
-          }
-          if (
-            profile &&
+    if (!user?.id || profileCache.has(user.id)) return;
+    let isCancelled = false;
+
+    supabase
+      .from("profiles")
+      .select("avatar_url, name, is_admin, role")
+      .eq("id", user.id)
+      .maybeSingle()
+      .then(({ data }) => {
+        if (isCancelled) return;
+        const profile = data as {
+          avatar_url?: string | null;
+          name?: string | null;
+          is_admin?: boolean | string | null;
+          role?: string | null;
+        } | null;
+
+        const avatarUrl = profile?.avatar_url || null;
+        const adminFlag = Boolean(
+          profile &&
             (profile.is_admin === true ||
               profile.is_admin === "true" ||
               profile.role === "admin")
-          ) {
-            setIsAdmin(true);
-          }
-        });
-    }
+        );
+
+        profileCache.set(user.id, { avatarUrl, isAdmin: adminFlag });
+        if (avatarUrl) setDbAvatarUrl(avatarUrl);
+        if (adminFlag) setIsAdmin(true);
+      });
+
+    return () => {
+      isCancelled = true;
+    };
   }, [user?.id]);
 
   if (!user) return null;
@@ -74,23 +83,16 @@ export function UserMenu() {
     user.user_metadata?.image ||
     null;
 
-  const initials = fullName
-    .split(" ")
-    .filter(Boolean)
-    .map((n: string) => n[0])
-    .join("")
-    .substring(0, 2)
-    .toUpperCase() || "U";
-
   return (
     <div className="relative" ref={menuRef}>
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-2 py-1.5 rounded-full bg-card border border-white/[0.08] hover:border-cyan-500/30 text-foreground/80 transition-all text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-cyan-500/40 shadow-xs group"
+        className="flex items-center gap-2 px-2 py-1.5 rounded-full bg-card border border-white/[0.08] hover:border-cyan-500/30 text-foreground/80 transition-all text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-cyan-500/40 shadow-xs group cursor-pointer"
       >
         <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center text-[10px] font-bold overflow-hidden shrink-0">
           {rawAvatarUrl && !imgError ? (
+            // eslint-disable-next-line @next/next/no-img-element
             <img
               src={rawAvatarUrl}
               alt={fullName}
@@ -110,10 +112,10 @@ export function UserMenu() {
 
       {isOpen && (
         <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-card/95 backdrop-blur-xl border border-white/[0.08] shadow-2xl p-2 z-50 text-foreground space-y-1 animate-in fade-in slide-in-from-top-2 duration-150">
-          {/* User Info Header */}
           <div className="px-3 py-2 border-b border-white/[0.06] mb-1 flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center text-xs font-bold overflow-hidden shrink-0">
               {rawAvatarUrl && !imgError ? (
+                // eslint-disable-next-line @next/next/no-img-element
                 <img
                   src={rawAvatarUrl}
                   alt={fullName}
@@ -141,7 +143,7 @@ export function UserMenu() {
           </Link>
 
           <Link
-            href="/career-roadmap"
+            href="/dashboard?tab=roadmap"
             onClick={() => setIsOpen(false)}
             className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-foreground/70 hover:text-foreground hover:bg-white/[0.04] transition-colors"
           >
@@ -166,12 +168,12 @@ export function UserMenu() {
           )}
 
           <Link
-            href="/profile"
+            href="/dashboard?tab=profile"
             onClick={() => setIsOpen(false)}
             className="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-foreground/70 hover:text-foreground hover:bg-white/[0.04] transition-colors"
           >
             <UserCheck className="w-4 h-4 text-emerald-400" />
-            <span>Profile & Avatar Settings</span>
+            <span>Profile &amp; Avatar Settings</span>
           </Link>
 
           <div className="border-t border-white/[0.06] my-1 pt-1">
@@ -181,7 +183,7 @@ export function UserMenu() {
                 setIsOpen(false);
                 signOut();
               }}
-              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors text-left"
+              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 transition-colors text-left cursor-pointer"
             >
               <LogOut className="w-4 h-4 text-rose-400" />
               <span>Sign Out</span>

@@ -19,86 +19,124 @@ import {
 import { useAuth } from "@/hooks/useAuth";
 import { UserMenu } from "@/components/navigation/UserMenu";
 
+export type DashboardTabId =
+  | "resumes"
+  | "roadmap"
+  | "applications"
+  | "templates"
+  | "ats"
+  | "profile";
+
 interface DashboardSidebarProps {
   children?: React.ReactNode;
+  activeTab?: DashboardTabId;
+  onTabSelect?: (tab: DashboardTabId) => void;
 }
 
-export const DASHBOARD_NAV_ITEMS = [
+export const DASHBOARD_NAV_ITEMS: {
+  tabId: DashboardTabId;
+  label: string;
+  href: string;
+  icon: React.ElementType;
+  badge: string | null;
+  badgeColor?: string;
+}[] = [
   {
+    tabId: "resumes",
     label: "My Resumes",
     href: "/dashboard",
     icon: FileText,
     badge: null,
   },
   {
+    tabId: "roadmap",
     label: "Career Roadmap",
-    href: "/career-roadmap",
+    href: "/dashboard?tab=roadmap",
     icon: Map,
     badge: "New",
     badgeColor: "bg-cyan-500/20 text-cyan-300 border-cyan-500/30",
   },
   {
+    tabId: "applications",
     label: "Job Tracker",
     href: "/dashboard?tab=applications",
     icon: Briefcase,
     badge: null,
   },
   {
+    tabId: "templates",
     label: "Templates",
-    href: "/templates",
+    href: "/dashboard?tab=templates",
     icon: LayoutTemplate,
     badge: null,
   },
   {
+    tabId: "ats",
     label: "ATS Checker",
-    href: "/ats-checker",
+    href: "/dashboard?tab=ats",
     icon: Target,
     badge: null,
   },
   {
+    tabId: "profile",
     label: "Profile Settings",
-    href: "/profile",
+    href: "/dashboard?tab=profile",
     icon: UserCheck,
     badge: null,
   },
 ];
 
 function SidebarNavList({
+  activeTabOverride,
+  onTabSelect,
   onItemClick,
   variant = "desktop",
 }: {
+  activeTabOverride?: DashboardTabId;
+  onTabSelect?: (tab: DashboardTabId) => void;
   onItemClick?: () => void;
   variant?: "desktop" | "mobile";
 }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const currentTab = searchParams.get("tab");
+  const urlTab = searchParams.get("tab");
 
-  const isActive = (href: string) => {
-    if (href === "/dashboard") {
-      return pathname === "/dashboard" && currentTab !== "applications";
+  const isItemActive = (item: (typeof DASHBOARD_NAV_ITEMS)[number]) => {
+    if (activeTabOverride) {
+      return activeTabOverride === item.tabId;
     }
-    if (href === "/dashboard?tab=applications") {
-      return pathname === "/dashboard" && currentTab === "applications";
+    if (pathname === "/career-roadmap") return item.tabId === "roadmap";
+    if (pathname === "/profile") return item.tabId === "profile";
+    if (pathname === "/templates") return item.tabId === "templates";
+    if (pathname === "/ats-checker") return item.tabId === "ats";
+    if (pathname === "/dashboard") {
+      if (!urlTab) return item.tabId === "resumes";
+      return urlTab === item.tabId;
     }
-    return pathname.startsWith(href.split("?")[0]);
+    return false;
   };
 
   return (
     <div className={variant === "mobile" ? "space-y-1.5 pt-2" : "space-y-1"}>
       {variant === "desktop" && (
         <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60 mb-2">
-          Navigation
+          Workspace
         </p>
       )}
       {DASHBOARD_NAV_ITEMS.map((item) => {
-        const active = isActive(item.href);
+        const active = isItemActive(item);
         const Icon = item.icon;
         return (
           <Link
-            key={item.href}
+            key={item.tabId}
             href={item.href}
-            onClick={onItemClick}
+            onClick={(e) => {
+              if (onTabSelect) {
+                e.preventDefault();
+                onTabSelect(item.tabId);
+              }
+              if (onItemClick) onItemClick();
+            }}
             className={`flex items-center justify-between ${
               variant === "mobile" ? "px-3.5" : "px-3"
             } py-2.5 rounded-xl text-xs font-semibold transition-all group ${
@@ -133,7 +171,11 @@ function SidebarNavList({
   );
 }
 
-export function DashboardSidebar({ children }: DashboardSidebarProps) {
+export function DashboardSidebar({
+  children,
+  activeTab,
+  onTabSelect,
+}: DashboardSidebarProps) {
   const { user, signOut } = useAuth();
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
@@ -150,7 +192,7 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
           >
             {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-          <Link href="/dashboard" className="flex items-center gap-2 group">
+          <Link href="/" className="flex items-center gap-2 group">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20">
               RF
             </div>
@@ -181,7 +223,7 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
       >
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-white/[0.06]">
-            <Link href="/dashboard" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2">
+            <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2">
               <div className="w-8 h-8 rounded-lg bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20">
                 RF
               </div>
@@ -198,7 +240,6 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
             </button>
           </div>
 
-          {/* New Resume Action */}
           <Link href="/onboarding" onClick={() => setIsMobileOpen(false)}>
             <button className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 hover:opacity-95 transition-all">
               <Plus className="w-4 h-4" />
@@ -206,13 +247,16 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
             </button>
           </Link>
 
-          {/* Navigation Links */}
           <Suspense fallback={null}>
-            <SidebarNavList variant="mobile" onItemClick={() => setIsMobileOpen(false)} />
+            <SidebarNavList
+              variant="mobile"
+              activeTabOverride={activeTab}
+              onTabSelect={onTabSelect}
+              onItemClick={() => setIsMobileOpen(false)}
+            />
           </Suspense>
         </div>
 
-        {/* User Footer */}
         {user && (
           <div className="pt-4 border-t border-white/[0.06] space-y-2">
             <div className="flex items-center gap-3 px-2">
@@ -244,9 +288,8 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
       {/* Desktop Left Sidebar (Sticky) */}
       <aside className="hidden md:flex flex-col w-64 shrink-0 min-h-screen sticky top-0 h-screen bg-card/70 backdrop-blur-xl border-r border-white/[0.08] p-5 justify-between z-30">
         <div className="space-y-6">
-          {/* Logo Header */}
           <div className="flex items-center justify-between pb-2">
-            <Link href="/dashboard" className="flex items-center gap-2.5 group">
+            <Link href="/" className="flex items-center gap-2.5 group">
               <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 font-black text-xs shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform">
                 RF
               </div>
@@ -256,32 +299,32 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
             </Link>
           </div>
 
-          {/* Create Resume CTA Button */}
           <Link href="/onboarding" className="block">
-            <button className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98]">
+            <button className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
               <Plus className="w-4 h-4 stroke-[3]" />
               <span>Create New Resume</span>
             </button>
           </Link>
 
-          {/* Navigation Links */}
           <Suspense fallback={null}>
-            <SidebarNavList variant="desktop" />
+            <SidebarNavList
+              variant="desktop"
+              activeTabOverride={activeTab}
+              onTabSelect={onTabSelect}
+            />
           </Suspense>
 
-          {/* Pro Tip Box */}
           <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-emerald-500/5 to-transparent border border-cyan-500/20 space-y-1.5">
             <div className="flex items-center gap-2 text-cyan-300 text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Career Roadmap</span>
+              <span>All-in-One Workspace</span>
             </div>
             <p className="text-[11px] text-muted-foreground leading-relaxed">
-              Follow curated curriculums, check off topics, build real projects, and download tailored ATS resumes!
+              Switch instantaneously between Resumes, Templates, ATS Scanner, Roadmaps &amp; Job Tracker.
             </p>
           </div>
         </div>
 
-        {/* User Card at Bottom */}
         <div className="pt-4 border-t border-white/[0.06] space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5 overflow-hidden">

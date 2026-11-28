@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DashboardClient } from "@/components/dashboard/DashboardClient";
-import { DashboardSidebar } from "@/components/navigation/DashboardSidebar";
+import type { DashboardTabId } from "@/components/navigation/DashboardSidebar";
 import type { Resume } from "@/types/resume.types";
 
 export const dynamic = "force-dynamic";
@@ -11,12 +11,24 @@ export const metadata: Metadata = {
   description: "Manage, edit, score, and export your ATS-optimized resume documents.",
 };
 
+const VALID_TABS: DashboardTabId[] = [
+  "resumes",
+  "applications",
+  "roadmap",
+  "templates",
+  "ats",
+  "profile",
+];
+
 export default async function DashboardPage(props: {
   searchParams?: Promise<{ error?: string; tab?: string }>;
 }) {
   const searchParams = await props.searchParams;
   const hasAdminError = searchParams?.error === "admin_required";
-  const initialTab = searchParams?.tab === "applications" ? "applications" : "resumes";
+  const requestedTab = searchParams?.tab as DashboardTabId | undefined;
+  const initialTab: DashboardTabId =
+    requestedTab && VALID_TABS.includes(requestedTab) ? requestedTab : "resumes";
+
   let resumes: Resume[] = [];
   let userEmail = "";
 
@@ -58,13 +70,11 @@ export default async function DashboardPage(props: {
   }
 
   return (
-    <DashboardSidebar>
-      <DashboardClient
-        initialResumes={resumes}
-        userEmail={userEmail}
-        hasAdminError={hasAdminError}
-        initialTab={initialTab}
-      />
-    </DashboardSidebar>
+    <DashboardClient
+      initialResumes={resumes}
+      userEmail={userEmail}
+      hasAdminError={hasAdminError}
+      initialTab={initialTab}
+    />
   );
 }
