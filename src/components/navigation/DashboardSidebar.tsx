@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, Suspense } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   FileText,
   Map,
@@ -63,17 +63,79 @@ export const DASHBOARD_NAV_ITEMS = [
   },
 ];
 
-export function DashboardSidebar({ children }: DashboardSidebarProps) {
+function SidebarNavList({
+  onItemClick,
+  variant = "desktop",
+}: {
+  onItemClick?: () => void;
+  variant?: "desktop" | "mobile";
+}) {
   const pathname = usePathname();
-  const { user, signOut } = useAuth();
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
+  const searchParams = useSearchParams();
+  const currentTab = searchParams.get("tab");
 
   const isActive = (href: string) => {
     if (href === "/dashboard") {
-      return pathname === "/dashboard";
+      return pathname === "/dashboard" && currentTab !== "applications";
+    }
+    if (href === "/dashboard?tab=applications") {
+      return pathname === "/dashboard" && currentTab === "applications";
     }
     return pathname.startsWith(href.split("?")[0]);
   };
+
+  return (
+    <div className={variant === "mobile" ? "space-y-1.5 pt-2" : "space-y-1"}>
+      {variant === "desktop" && (
+        <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60 mb-2">
+          Navigation
+        </p>
+      )}
+      {DASHBOARD_NAV_ITEMS.map((item) => {
+        const active = isActive(item.href);
+        const Icon = item.icon;
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onItemClick}
+            className={`flex items-center justify-between ${
+              variant === "mobile" ? "px-3.5" : "px-3"
+            } py-2.5 rounded-xl text-xs font-semibold transition-all group ${
+              active
+                ? "bg-gradient-to-r from-cyan-500/15 to-emerald-500/15 border border-cyan-500/30 text-white shadow-xs"
+                : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
+            }`}
+          >
+            <div className="flex items-center gap-3">
+              <Icon
+                className={`w-4 h-4 transition-colors ${
+                  active
+                    ? "text-cyan-400"
+                    : "text-muted-foreground group-hover:text-cyan-400"
+                }`}
+              />
+              <span>{item.label}</span>
+            </div>
+            {item.badge && (
+              <span
+                className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
+                  item.badgeColor || "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
+                }`}
+              >
+                {item.badge}
+              </span>
+            )}
+          </Link>
+        );
+      })}
+    </div>
+  );
+}
+
+export function DashboardSidebar({ children }: DashboardSidebarProps) {
+  const { user, signOut } = useAuth();
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row selection:bg-cyan-500/30 selection:text-cyan-100">
@@ -145,38 +207,9 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
           </Link>
 
           {/* Navigation Links */}
-          <nav className="space-y-1.5 pt-2">
-            {DASHBOARD_NAV_ITEMS.map((item) => {
-              const active = isActive(item.href);
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setIsMobileOpen(false)}
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-                    active
-                      ? "bg-gradient-to-r from-cyan-500/15 to-emerald-500/15 border border-cyan-500/30 text-white shadow-xs"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon className={`w-4 h-4 ${active ? "text-cyan-400" : "text-muted-foreground"}`} />
-                    <span>{item.label}</span>
-                  </div>
-                  {item.badge && (
-                    <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
-                        item.badgeColor || "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+          <Suspense fallback={null}>
+            <SidebarNavList variant="mobile" onItemClick={() => setIsMobileOpen(false)} />
+          </Suspense>
         </div>
 
         {/* User Footer */}
@@ -208,9 +241,7 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
         )}
       </div>
 
-      {/* ═══════════════════════════════════════════════════════════════
-          Desktop Left Sidebar (Sticky)
-          ═══════════════════════════════════════════════════════════════ */}
+      {/* Desktop Left Sidebar (Sticky) */}
       <aside className="hidden md:flex flex-col w-64 shrink-0 min-h-screen sticky top-0 h-screen bg-card/70 backdrop-blur-xl border-r border-white/[0.08] p-5 justify-between z-30">
         <div className="space-y-6">
           {/* Logo Header */}
@@ -234,46 +265,9 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
           </Link>
 
           {/* Navigation Links */}
-          <div className="space-y-1">
-            <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60 mb-2">
-              Navigation
-            </p>
-            {DASHBOARD_NAV_ITEMS.map((item) => {
-              const active = isActive(item.href);
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all group ${
-                    active
-                      ? "bg-gradient-to-r from-cyan-500/15 to-emerald-500/15 border border-cyan-500/30 text-white shadow-xs"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
-                  }`}
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon
-                      className={`w-4 h-4 transition-colors ${
-                        active
-                          ? "text-cyan-400"
-                          : "text-muted-foreground group-hover:text-cyan-400"
-                      }`}
-                    />
-                    <span>{item.label}</span>
-                  </div>
-                  {item.badge && (
-                    <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold uppercase tracking-wider border ${
-                        item.badgeColor || "bg-cyan-500/20 text-cyan-300 border-cyan-500/30"
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
+          <Suspense fallback={null}>
+            <SidebarNavList variant="desktop" />
+          </Suspense>
 
           {/* Pro Tip Box */}
           <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-emerald-500/5 to-transparent border border-cyan-500/20 space-y-1.5">
@@ -313,4 +307,3 @@ export function DashboardSidebar({ children }: DashboardSidebarProps) {
     </div>
   );
 }
-

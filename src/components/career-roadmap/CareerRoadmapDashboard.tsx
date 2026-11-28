@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import type { CareerRoadmap } from "@/types/career-roadmap.types";
 import { CAREER_ROADMAPS, getRoadmapById } from "@/data/career-roadmaps";
 import { useCareerProgress } from "@/hooks/useCareerProgress";
+import { useAuth } from "@/hooks/useAuth";
 import { RoadmapHeader } from "./RoadmapHeader";
 import { RoadmapPhaseCard } from "./RoadmapPhaseCard";
 import { JobPrepSection } from "./JobPrepSection";
@@ -17,11 +18,23 @@ import {
   Sparkles,
   Cloud,
   CheckCircle2,
+  Trophy,
 } from "lucide-react";
+
+const LOCAL_STORAGE_PREFIX = "resumeforge_roadmap_progress_";
+
+function countRoadmapTotalTasks(rm: CareerRoadmap): number {
+  let count = rm.jobPrepChecklist.length;
+  rm.phases.forEach((p) => {
+    count += p.topics.length + p.projects.length;
+  });
+  return count;
+}
 
 export function CareerRoadmapDashboard() {
   const searchParams = useSearchParams();
   const initialPath = searchParams.get("path") || "frontend-developer";
+  const { user } = useAuth();
 
   const [activeRoadmap, setActiveRoadmap] = useState<CareerRoadmap>(() => {
     return getRoadmapById(initialPath) || CAREER_ROADMAPS[0];
@@ -29,6 +42,7 @@ export function CareerRoadmapDashboard() {
 
   const [viewMode, setViewMode] = useState<"detail" | "browse">("detail");
   const [showCompletionModal, setShowCompletionModal] = useState(false);
+  const [serverProgressByPath, setServerProgressByPath] = useState<Record<string, string[]>>({});
 
   const {
     completedTasks,
@@ -40,6 +54,72 @@ export function CareerRoadmapDashboard() {
     hasCelebrated,
     setHasCelebrated,
   } = useCareerProgress(activeRoadmap);
+
+  // Fetch all paths progress from server once if authenticated
+  useEffect(() => {
+    if (!user) return;
+    let isCancelled = false;
+
+    fetch("/api/career-roadmap")
+      .then((res) => res.json())
+      .then((data) => {
+        if (isCancelled) return;
+        if (data.success && Array.isArray(data.progress)) {
+          const map: Record<string, string[]> = {};
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          data.progress.forEach((row: any) => {
+            if (row?.career_path && Array.isArray(row.completed_tasks)) {
+              map[row.career_path] = row.completed_tasks;
+            }
+          });
+          setServerProgressByPath(map);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [user]);
+
+  // Compute live progress map across all 7 roadmaps
+  const userProgressMap = useMemo(() => {
+    const map: Record<string, { total: number; completed: number; percentage: number }> = {};
+    const uid = user?.id || "guest";
+
+    CAREER_ROADMAPS.forEach((rm) => {
+      const total = countRoadmapTotalTasks(rm);
+      if (rm.id === activeRoadmap.id) {
+        map[rm.id] = {
+          total,
+          completed: stats.completedTasksCount,
+          percentage: stats.completionPercentage,
+        };
+        return;
+      }
+
+      let localTasks: string[] = [];
+      if (typeof window !== "undefined") {
+        try {
+          const raw = localStorage.getItem(`${LOCAL_STORAGE_PREFIX}${uid}_${rm.id}`);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) localTasks = parsed;
+          }
+        } catch {
+          // ignore
+        }
+      }
+
+      const serverTasks = serverProgressByPath[rm.id] || [];
+      const mergedSet = new Set([...localTasks, ...serverTasks]);
+      const completed = Math.min(total, mergedSet.size);
+      const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+      map[rm.id] = { total, completed, percentage };
+    });
+
+    return map;
+  }, [user?.id, activeRoadmap.id, stats.completedTasksCount, stats.completionPercentage, serverProgressByPath]);
 
   // Trigger celebration modal when 100% completed first time
   useEffect(() => {
@@ -83,7 +163,19 @@ export function CareerRoadmapDashboard() {
         </div>
 
         {/* View Mode Toggle & Cloud Sync Status */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          {/* Completion Badge if 100% finished */}
+          {stats.isCompleted && (
+            <button
+              type="button"
+              onClick={() => setShowCompletionModal(true)}
+              className="flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 transition-all"
+            >
+              <Trophy className="w-3.5 h-3.5" />
+              <span>100% Complete</span>
+            </button>
+          )}
+
           {/* Sync indicator */}
           <div className="hidden sm:flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.06] text-muted-foreground">
             {isSaving ? (
@@ -94,7 +186,7 @@ export function CareerRoadmapDashboard() {
             ) : (
               <>
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Auto-saved</span>
+                <span>{user ? "Auto-saved" : "Saved locally"}</span>
               </>
             )}
           </div>
@@ -145,6 +237,7 @@ export function CareerRoadmapDashboard() {
             roadmaps={CAREER_ROADMAPS}
             selectedRoadmapId={activeRoadmap.id}
             onSelectRoadmap={handleSelectRoadmap}
+            userProgressMap={userProgressMap}
           />
         </div>
       ) : (

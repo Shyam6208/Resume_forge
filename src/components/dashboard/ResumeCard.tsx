@@ -146,7 +146,7 @@ export const ResumeCard = memo(function ResumeCard({
 
   const handleDownloadPDF = () => {
     setResume(resume);
-    exportPDF(resume.id);
+    exportPDF(resume);
   };
 
   const formattedDate = (() => {

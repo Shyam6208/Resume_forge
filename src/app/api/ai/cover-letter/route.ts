@@ -5,9 +5,10 @@ import { buildCacheKey, getCached, setCached } from "@/lib/ai/ai-cache";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { resumeData, jobTitle, companyName, jobDescription } = body || {};
+    const { resumeData, jobTitle, targetRole, companyName, jobDescription } = body || {};
+    const effectiveJobTitle = (jobTitle || targetRole || "").trim();
 
-    if (!resumeData || !jobTitle || !companyName) {
+    if (!resumeData || !effectiveJobTitle || !companyName) {
       return NextResponse.json(
         { error: "Missing required parameters: resumeData, jobTitle, and companyName" },
         { status: 400 }
@@ -32,7 +33,7 @@ export async function POST(request: Request) {
     const cacheKey = buildCacheKey(
       "cover-letter",
       JSON.stringify(resumeData),
-      jobTitle,
+      effectiveJobTitle,
       companyName,
       jobDescription || ""
     );
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
 
     const coverLetter = await aiService.generateCoverLetter(
       resumeData,
-      jobTitle,
+      effectiveJobTitle,
       companyName,
       jobDescription
     );

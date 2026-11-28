@@ -13,7 +13,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { FileText, Sparkles, Loader2, Copy, Download, Check } from "lucide-react";
+import { FileText, Sparkles, Loader2, Copy } from "lucide-react";
 import toast from "react-hot-toast";
 
 interface CoverLetterModalProps {
@@ -23,10 +23,20 @@ interface CoverLetterModalProps {
 
 export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
   const currentResume = useResumeStore((s) => s.currentResume);
-  const jobDescription = useUIStore((s) => s.jobDescription);
+  const storedJobDescription = useUIStore((s) => s.jobDescription);
+  const setStoredJobDescription = useUIStore((s) => s.setJobDescription);
 
   const [jobTitle, setJobTitle] = useState(currentResume?.targetJob || currentResume?.title || "Software Engineer");
   const [companyName, setCompanyName] = useState("");
+  const [localJD, setLocalJD] = useState(storedJobDescription || "");
+  const [prevStoredJD, setPrevStoredJD] = useState(storedJobDescription);
+
+  if (storedJobDescription !== prevStoredJD) {
+    setPrevStoredJD(storedJobDescription);
+    if (storedJobDescription && !localJD) {
+      setLocalJD(storedJobDescription);
+    }
+  }
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [coverLetter, setCoverLetter] = useState<CoverLetterResult | null>(null);
@@ -40,7 +50,7 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
       toast.error("No resume available");
       return;
     }
-    
+
     // Check if effectively empty
     const data = currentResume.data;
     const hasContent =
@@ -53,15 +63,21 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
       toast.error("Add some resume content before generating a cover letter.");
       return;
     }
-    
-    if (!jobDescription || jobDescription.trim().length < 30) {
-      toast.error("Please add a valid job description before generating a cover letter.");
+
+    const effectiveJD = localJD.trim();
+    if (!effectiveJD || effectiveJD.length < 30) {
+      toast.error("Please enter a job description (at least 30 characters).");
       return;
     }
 
     if (!jobTitle.trim() || !companyName.trim()) {
       toast.error("Please provide both Job Title and Company Name");
       return;
+    }
+
+    // Sync JD to global UI store for convenience across modals
+    if (effectiveJD !== storedJobDescription) {
+      setStoredJobDescription(effectiveJD);
     }
 
     // Prevent duplicate concurrent requests
@@ -73,9 +89,9 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
       operation: "cover-letter",
       content: currentResume.data,
       targetRole: jobTitle,
-      jobDescription: companyName + "|" + jobDescription,
+      jobDescription: companyName + "|" + effectiveJD,
     });
-    
+
     if (!forceRegenerate) {
       const cached = getClientCached<CoverLetterResult>(cacheKey);
       if (cached) {
@@ -96,7 +112,8 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           resumeData: currentResume.data,
-          jobDescription,
+          jobDescription: effectiveJD,
+          jobTitle: jobTitle.trim(),
           targetRole: jobTitle.trim(),
           companyName: companyName.trim(),
         }),
@@ -107,10 +124,10 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
         throw new Error(err.error || "Failed to generate cover letter");
       }
 
-      const data = await res.json();
-      setCoverLetter(data);
-      setEditableText(data.coverLetterText);
-      setClientCached(cacheKey, data);
+      const resultData = await res.json();
+      setCoverLetter(resultData);
+      setEditableText(resultData.coverLetterText);
+      setClientCached(cacheKey, resultData);
       toast.dismiss(toastId);
       toast.success("Cover letter ready!");
     } catch (err: unknown) {
@@ -121,7 +138,7 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
       setIsGenerating(false);
       inFlightRef.current = false;
     }
-  }, [currentResume, jobTitle, companyName, jobDescription]);
+  }, [currentResume, jobTitle, companyName, localJD, storedJobDescription, setStoredJobDescription]);
 
   const handleCopy = () => {
     navigator.clipboard.writeText(editableText);
@@ -164,9 +181,22 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
             />
           </div>
         </div>
+
+        <div className="space-y-1.5">
+          <label className="text-xs font-semibold text-slate-300">
+            Job Description * <span className="text-[10px] text-slate-500 font-normal">(min 30 characters)</span>
+          </label>
+          <Textarea
+            value={localJD}
+            onChange={(e) => setLocalJD(e.target.value)}
+            placeholder="Paste the job posting description here so AI aligns your cover letter to key requirements..."
+            className="min-h-[95px] text-xs bg-slate-900/80 border-white/[0.08] focus:border-cyan-500 text-white rounded-xl"
+          />
+        </div>
+
         <Button
           type="button"
-          disabled={isGenerating || !jobTitle.trim() || !companyName.trim()}
+          disabled={isGenerating || !jobTitle.trim() || !companyName.trim() || localJD.trim().length < 30}
           onClick={() => handleGenerate(false)}
           className="w-full h-10 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50"
         >

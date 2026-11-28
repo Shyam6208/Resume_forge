@@ -126,7 +126,8 @@ async function handleUpdateResume(
     if (!existingResume) {
       // Record missing in DB -> Insert/Upsert new row using valid UUIDs
       const title = body.title || "My Resume";
-      const slug = `${title.toLowerCase().replace(/[^a-z0-9]/g, "-")}-${id.slice(0, 8)}`;
+      const cleanSlugBase = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "resume";
+      const slug = `${cleanSlugBase}-${id.slice(0, 8)}`;
 
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const { error: insertError } = await (supabase.from("resumes") as any).upsert(

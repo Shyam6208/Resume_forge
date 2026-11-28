@@ -71,7 +71,7 @@ export async function middleware(request: NextRequest) {
   if (!user && isProtectedRoute) {
     const targetLogin = pathname.startsWith("/admin") ? "/admin/login" : "/login";
     const loginUrl = new URL(targetLogin, request.url);
-    loginUrl.searchParams.set("redirectTo", pathname);
+    loginUrl.searchParams.set("redirectTo", `${pathname}${request.nextUrl.search}`);
     return NextResponse.redirect(loginUrl);
   }
 

@@ -12,10 +12,11 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage(props: {
-  searchParams?: Promise<{ error?: string }>;
+  searchParams?: Promise<{ error?: string; tab?: string }>;
 }) {
   const searchParams = await props.searchParams;
   const hasAdminError = searchParams?.error === "admin_required";
+  const initialTab = searchParams?.tab === "applications" ? "applications" : "resumes";
   let resumes: Resume[] = [];
   let userEmail = "";
 
@@ -62,6 +63,7 @@ export default async function DashboardPage(props: {
         initialResumes={resumes}
         userEmail={userEmail}
         hasAdminError={hasAdminError}
+        initialTab={initialTab}
       />
     </DashboardSidebar>
   );

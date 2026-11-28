@@ -129,7 +129,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-200 relative overflow-hidden">
+    <div className="min-h-screen bg-[#0B0F17] text-slate-200 relative overflow-hidden portfolio-print-root">
       {/* Top Floating Realtime Bar */}
       <header className="sticky top-0 z-40 bg-[#0B0F17]/90 backdrop-blur-xl border-b border-white/[0.08] px-4 py-3 shadow-lg">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">

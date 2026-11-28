@@ -56,7 +56,7 @@ export function LandingPageClient() {
               { label: "Features", href: "#features" },
               { label: "Templates", href: "/templates" },
               { label: "ATS Checker", href: "/ats-checker" },
-              { label: "How It Works", href: "#how-it-works" },
+              { label: "Career Roadmaps", href: "/career-roadmap" },
               { label: "FAQ", href: "#faq" },
             ].map((item) => (
               <Link
@@ -128,7 +128,7 @@ export function LandingPageClient() {
               { label: "Features", href: "#features" },
               { label: "Templates", href: "/templates" },
               { label: "ATS Checker", href: "/ats-checker" },
-              { label: "How It Works", href: "#how-it-works" },
+              { label: "Career Roadmaps", href: "/career-roadmap" },
               { label: "FAQ", href: "#faq" },
             ].map((item) => (
               <Link

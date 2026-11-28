@@ -39,6 +39,7 @@ interface DashboardClientProps {
   initialResumes: Resume[];
   userEmail?: string;
   hasAdminError?: boolean;
+  initialTab?: "resumes" | "applications";
 }
 
 type SortOption = "updated" | "created" | "score-high" | "score-low" | "name-asc" | "name-desc";
@@ -48,6 +49,7 @@ export function DashboardClient({
   initialResumes = [],
   userEmail = "",
   hasAdminError = false,
+  initialTab = "resumes",
 }: DashboardClientProps) {
   const [resumes, setResumes] = useState<Resume[]>(initialResumes);
 
@@ -61,7 +63,25 @@ export function DashboardClient({
   }, [hasAdminError]);
   
   // Controls state
-  const [mainTab, setMainTab] = useState<"resumes" | "applications">("resumes");
+  const [mainTab, setMainTab] = useState<"resumes" | "applications">(initialTab);
+  const [prevInitialTab, setPrevInitialTab] = useState(initialTab);
+  if (initialTab !== prevInitialTab) {
+    setPrevInitialTab(initialTab);
+    setMainTab(initialTab);
+  }
+
+  const handleTabSwitch = (nextTab: "resumes" | "applications") => {
+    setMainTab(nextTab);
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      if (nextTab === "applications") {
+        url.searchParams.set("tab", "applications");
+      } else {
+        url.searchParams.delete("tab");
+      }
+      window.history.replaceState({}, "", url.toString());
+    }
+  };
   const [searchQuery, setSearchQuery] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("updated");
   const [filterBy, setFilterBy] = useState<FilterOption>("all");
@@ -195,7 +215,7 @@ export function DashboardClient({
         <div className="max-w-7xl mx-auto flex items-center gap-2 pt-2">
           <button
             type="button"
-            onClick={() => setMainTab("resumes")}
+            onClick={() => handleTabSwitch("resumes")}
             className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
               mainTab === "resumes"
                 ? "border-cyan-500 text-foreground"
@@ -213,7 +233,7 @@ export function DashboardClient({
 
           <button
             type="button"
-            onClick={() => setMainTab("applications")}
+            onClick={() => handleTabSwitch("applications")}
             className={`px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 transition-all flex items-center gap-2 ${
               mainTab === "applications"
                 ? "border-amber-500 text-foreground"

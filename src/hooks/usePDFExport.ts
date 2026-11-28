@@ -20,7 +20,14 @@ export function usePDFExport(): UsePDFExportReturn {
   const exportPDF = useCallback(
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     async (targetResumeOverride?: any) => {
-      const resumeToExport = targetResumeOverride || currentResume;
+      const resolvedOverride =
+        typeof targetResumeOverride === "string"
+          ? currentResume?.id === targetResumeOverride
+            ? currentResume
+            : null
+          : targetResumeOverride;
+
+      const resumeToExport = resolvedOverride || currentResume;
 
       if (!resumeToExport) {
         toast.error("No resume available for export");
@@ -33,51 +40,55 @@ export function usePDFExport(): UsePDFExportReturn {
       }
 
       setIsExporting(true);
-      const toastId = toast.loading("Saving resume & generating PDF...");
+      const toastId = toast.loading(
+        resolvedOverride ? "Generating PDF..." : "Saving resume & generating PDF..."
+      );
 
       try {
-        // STEP 1: Auto-persist current structured resume data to Supabase (NO PDF file storage)
         let activeResumeId = resumeToExport.id;
-        const { isValidUUID, generateUUID } = await import("@/utils/uuid");
-        const validId = isValidUUID(activeResumeId) ? activeResumeId : generateUUID();
 
-        const savePayload = {
-          id: validId,
-          title: resumeToExport.title || "My Resume",
-          templateId: resumeToExport.templateId || "minimal-white",
-          templateConfig: resumeToExport.templateConfig || null,
-          targetJob: resumeToExport.targetJob || "",
-          data: resumeToExport.data || {},
-          theme: resumeToExport.theme || {},
-          sectionOrder: resumeToExport.sectionOrder || [],
-          isPublic: resumeToExport.isPublic ?? false,
-        };
+        // Only auto-save to Supabase when exporting the active editor resume (not already-saved dashboard cards)
+        if (!resolvedOverride) {
+          const { isValidUUID, generateUUID } = await import("@/utils/uuid");
+          const validId = isValidUUID(activeResumeId) ? activeResumeId : generateUUID();
 
-        const saveRes = await fetch("/api/resume", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(savePayload),
-        });
+          const savePayload = {
+            id: validId,
+            title: resumeToExport.title || "My Resume",
+            templateId: resumeToExport.templateId || "minimal-white",
+            templateConfig: resumeToExport.templateConfig || null,
+            targetJob: resumeToExport.targetJob || "",
+            data: resumeToExport.data || {},
+            theme: resumeToExport.theme || {},
+            sectionOrder: resumeToExport.sectionOrder || [],
+            isPublic: resumeToExport.isPublic ?? false,
+          };
 
-        if (saveRes.ok) {
-          const savedResult = await saveRes.json();
-          if (savedResult && savedResult.id) {
-            activeResumeId = savedResult.id;
-            // Update editor store with persisted UUID & clear dirty flag
-            if (!targetResumeOverride && currentResume) {
-              setResume({
-                ...currentResume,
-                id: savedResult.id,
-                userId: savedResult.userId || currentResume.userId,
-                updatedAt: savedResult.updatedAt || new Date().toISOString(),
-              });
-              setIsDirty(false);
-              setLastSaved(new Date());
+          const saveRes = await fetch("/api/resume", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(savePayload),
+          });
+
+          if (saveRes.ok) {
+            const savedResult = await saveRes.json();
+            if (savedResult && savedResult.id) {
+              activeResumeId = savedResult.id;
+              if (currentResume) {
+                setResume({
+                  ...currentResume,
+                  id: savedResult.id,
+                  userId: savedResult.userId || currentResume.userId,
+                  updatedAt: savedResult.updatedAt || new Date().toISOString(),
+                });
+                setIsDirty(false);
+                setLastSaved(new Date());
+              }
             }
+          } else {
+            const errData = await saveRes.json().catch(() => ({}));
+            throw new Error("SAVE_FAILED: " + (errData.error || "Couldn't save your resume. Please try again."));
           }
-        } else {
-          const errData = await saveRes.json().catch(() => ({}));
-          throw new Error("SAVE_FAILED: " + (errData.error || "Couldn't save your resume. Please try again."));
         }
 
         // STEP 2: Generate PDF dynamically in memory (0 Gemini calls, 0 PDF storage)

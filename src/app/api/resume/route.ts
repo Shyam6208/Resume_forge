@@ -99,7 +99,8 @@ export async function POST(request: Request) {
 
     const userId = user.id; // Valid PostgreSQL UUID from Supabase Auth Session
     const id = (customId && isValidUUID(customId)) ? customId : generateUUID(); // Valid PostgreSQL UUID
-    const slug = `${title.toLowerCase().replace(/[^a-z0-9]/g, "-")}-${id.slice(0, 8)}`;
+    const cleanSlugBase = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "resume";
+    const slug = `${cleanSlugBase}-${id.slice(0, 8)}`;
     const sectionOrder: SectionKey[] =
       payloadSectionOrder || SECTION_ORDER_BY_USER_TYPE[userType as UserType] || DEFAULT_SECTION_ORDER;
 

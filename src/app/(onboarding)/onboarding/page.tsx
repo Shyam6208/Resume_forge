@@ -114,14 +114,26 @@ function OnboardingContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const templateQuery = searchParams.get("template");
+  const roleQuery = searchParams.get("role") || "";
+
+  const inferUserTypeFromRole = (role: string): UserType | null => {
+    const r = role.toLowerCase();
+    if (!r) return null;
+    if (r.includes("designer") || r.includes("ui/ux")) return "designer";
+    if (r.includes("manager") || r.includes("lead")) return "manager";
+    if (r.includes("teacher") || r.includes("educator")) return "teacher";
+    return "developer";
+  };
 
   const setUserType = useAuthStore((s) => s.setUserType);
   const setOnboardingCompleted = useAuthStore((s) => s.setOnboardingCompleted);
   const setResume = useResumeStore((s) => s.setResume);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
-  const [selectedUserType, setSelectedUserType] = useState<UserType | null>(null);
-  const [targetJob, setTargetJob] = useState("");
+  const [selectedUserType, setSelectedUserType] = useState<UserType | null>(() =>
+    inferUserTypeFromRole(roleQuery)
+  );
+  const [targetJob, setTargetJob] = useState(roleQuery);
   const [startMode, setStartMode] = useState<"quick" | "choose" | "fresh">(
     templateQuery ? "choose" : "quick"
   );
