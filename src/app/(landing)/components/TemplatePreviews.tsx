@@ -176,7 +176,7 @@ export function TemplatePreviews() {
           <Button
             type="button"
             variant="outline"
-            className="h-11 px-6 text-xs bg-card border-white/[0.1] text-foreground hover:bg-white/[0.08] hover:border-cyan-500/30 flex items-center gap-2 rounded-xl transition-all font-bold cursor-pointer"
+            className="h-11 px-6 text-xs bg-card border-white/[0.1] text-foreground hover:bg-white/[0.08] hover:border-violet-400/35 flex items-center gap-2 rounded-xl transition-all font-bold cursor-pointer"
           >
             <span>Browse All Templates ({templates.length})</span>
             <ArrowRight className="w-3.5 h-3.5 text-cyan-400" />
@@ -193,7 +193,7 @@ export function TemplatePreviews() {
             onClick={() => setSelectedCat(cat.id)}
             className={`px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all duration-200 cursor-pointer ${
               selectedCat === cat.id
-                ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20"
+                ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
                 : "bg-card/70 border border-white/[0.06] text-muted-foreground hover:text-foreground hover:bg-card"
             }`}
           >
@@ -237,7 +237,7 @@ export function TemplatePreviews() {
                     <Link href={`/onboarding?template=${tmpl.id}`} className="w-full">
                       <Button
                         type="button"
-                        className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-cyan-500/20 transition-all cursor-pointer"
+                        className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/25 transition-all cursor-pointer"
                       >
                         Use This Template
                       </Button>

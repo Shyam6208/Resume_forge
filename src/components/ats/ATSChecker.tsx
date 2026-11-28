@@ -222,9 +222,9 @@ export function ATSChecker() {
             <Button
               type="button"
               onClick={handleAddMissingSkillsToStore}
-              className="w-full h-9.5 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 transition-all flex items-center justify-center gap-2"
+              className="w-full h-9.5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2"
             >
-              <Sparkles className="w-3.5 h-3.5 text-slate-950" />
+              <Sparkles className="w-3.5 h-3.5 text-white" />
               <span>Add Missing Skills to Skills Section</span>
             </Button>
           )}

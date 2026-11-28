@@ -186,8 +186,8 @@ export function AdminTemplatesClient() {
           </p>
         </div>
         <Link href="/admin/templates/create">
-          <Button type="button" className="h-11 px-5 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-bold rounded-xl flex items-center gap-2 shadow-lg shadow-cyan-500/20 border-0">
-            <Plus className="w-4 h-4 text-slate-950" />
+          <Button type="button" className="h-11 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl flex items-center gap-2 shadow-lg shadow-blue-600/25 border-0">
+            <Plus className="w-4 h-4 text-white" />
             <span>Create New Template</span>
           </Button>
         </Link>
@@ -195,10 +195,10 @@ export function AdminTemplatesClient() {
 
       {/* Tab Switcher */}
       <div className="flex gap-1 bg-card/80 p-1 rounded-2xl border border-white/[0.08] w-fit">
-        <button type="button" onClick={() => setActiveTab("custom")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "custom" ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
+        <button type="button" onClick={() => setActiveTab("custom")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "custom" ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
           Custom Templates ({dbTemplates.length})
         </button>
-        <button type="button" onClick={() => setActiveTab("builtin")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "builtin" ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
+        <button type="button" onClick={() => setActiveTab("builtin")} className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${activeTab === "builtin" ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm" : "text-muted-foreground hover:text-foreground"}`}>
           Built-in ({TEMPLATES.length})
         </button>
       </div>
@@ -235,8 +235,8 @@ export function AdminTemplatesClient() {
               <p className="text-sm font-bold text-foreground">No custom templates yet</p>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">Create your first custom template to make it available for users.</p>
               <Link href="/admin/templates/create">
-                <Button className="mt-2 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-xs font-bold rounded-xl shadow-lg shadow-cyan-500/20 border-0">
-                  <Plus className="w-3.5 h-3.5 mr-1.5 text-slate-950" />Create Template
+                <Button className="mt-2 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-xs font-bold rounded-xl shadow-lg shadow-blue-600/25 border-0">
+                  <Plus className="w-3.5 h-3.5 mr-1.5 text-white" />Create Template
                 </Button>
               </Link>
             </div>
@@ -371,7 +371,7 @@ export function AdminTemplatesClient() {
                               <span className="text-xs text-muted-foreground">resumes ({percentage}%)</span>
                             </div>
                             <div className="w-28 h-1.5 bg-card rounded-full overflow-hidden border border-white/[0.04]">
-                              <div className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full" style={{ width: `${Math.min(100, Number(percentage))}%` }} />
+                              <div className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full" style={{ width: `${Math.min(100, Number(percentage))}%` }} />
                             </div>
                           </div>
                         </td>

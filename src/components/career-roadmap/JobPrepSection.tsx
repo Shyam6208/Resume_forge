@@ -23,7 +23,7 @@ export function JobPrepSection({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.06]">
         <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0">
             <Trophy className="w-5 h-5" />
           </div>
           <div>
@@ -65,7 +65,7 @@ export function JobPrepSection({
                   onClick={() => onToggleTask(item.id)}
                   className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 transition-all cursor-pointer ${
                     isDone
-                      ? "bg-gradient-to-tr from-cyan-500 to-emerald-400 text-slate-950 shadow-xs"
+                      ? "bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 text-white shadow-xs"
                       : "border-2 border-white/20 hover:border-cyan-400 bg-white/[0.04]"
                   }`}
                   aria-label={isDone ? `Mark ${item.title} as incomplete` : `Mark ${item.title} as complete`}

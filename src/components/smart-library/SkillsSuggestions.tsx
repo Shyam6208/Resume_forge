@@ -92,7 +92,7 @@ export function SkillsSuggestions() {
               onClick={() => setActiveCategory(cat)}
               className={`px-2 py-0.5 text-[10px] font-semibold rounded-lg transition-colors ${
                 activeCategory === cat
-                  ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold"
+                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold"
                   : "bg-white/[0.04] text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -118,7 +118,7 @@ export function SkillsSuggestions() {
                   className={`px-2.5 py-1 text-xs rounded-xl border text-left transition-all flex items-center gap-1.5 ${
                     isAdded
                       ? "bg-cyan-500/20 text-cyan-200 border-cyan-500/40 font-semibold shadow-xs"
-                      : "bg-white/[0.04] text-muted-foreground border-white/[0.08] hover:border-cyan-500/30 hover:text-foreground"
+                      : "bg-white/[0.04] text-muted-foreground border-white/[0.08] hover:border-violet-400/35 hover:text-foreground"
                   }`}
                 >
                   {isAdded ? (

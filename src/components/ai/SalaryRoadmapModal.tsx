@@ -115,7 +115,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white">
             <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
@@ -154,7 +154,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
                     onClick={() => setLocation(loc)}
                     className={`px-3 py-1.5 rounded-xl text-xs transition-all border ${
                       location === loc
-                        ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold shadow-sm"
+                        ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-sm"
                         : "bg-white/[0.05] text-slate-300 border-white/[0.08] hover:bg-white/[0.1] hover:text-white"
                     }`}
                   >
@@ -167,12 +167,12 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
             <Button
               onClick={handleEstimate}
               disabled={isLoading || !targetRole.trim()}
-              className="w-full h-10 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 transition-all active:scale-95 disabled:opacity-50"
+              className="w-full h-10 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 transition-all active:scale-95 disabled:opacity-50"
             >
               {isLoading ? (
-                <><Loader2 className="w-4 h-4 mr-2 animate-spin text-slate-950" /> Analyzing...</>
+                <><Loader2 className="w-4 h-4 mr-2 animate-spin text-white" /> Analyzing...</>
               ) : (
-                <><DollarSign className="w-4 h-4 mr-2 text-slate-950" /> Estimate Salary & Build Roadmap</>
+                <><DollarSign className="w-4 h-4 mr-2 text-white" /> Estimate Salary & Build Roadmap</>
               )}
             </Button>
           </div>
@@ -207,7 +207,7 @@ export function SalaryRoadmapModal({ isOpen, onClose }: SalaryRoadmapModalProps)
                   <span className="text-base font-bold text-slate-400">{formatINR(result.salaryRangeINR.max)}</span>
                 </div>
                 <div className="relative h-2 bg-slate-800 rounded-full mt-2 overflow-hidden">
-                  <div className="absolute inset-y-0 left-[20%] right-[20%] bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full" />
+                  <div className="absolute inset-y-0 left-[20%] right-[20%] bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full" />
                   <div className="absolute inset-y-0 left-[45%] w-1 bg-white rounded-full z-10" />
                 </div>
                 <div className="flex justify-between mt-1 text-[10px] text-slate-500">

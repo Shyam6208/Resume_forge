@@ -79,7 +79,7 @@ export function SummaryLibrary() {
       <SheetContent side="right" className="w-full sm:max-w-md overflow-y-auto bg-card/95 border-l border-white/[0.08] backdrop-blur-2xl text-foreground">
         <SheetHeader className="border-b border-white/[0.08] pb-3">
           <div className="flex items-center gap-2.5">
-            <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 text-cyan-400 border border-cyan-500/30">
+            <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-400 border border-cyan-500/30">
               <BookOpen className="w-4 h-4 text-cyan-400" />
             </div>
             <div>
@@ -120,7 +120,7 @@ export function SummaryLibrary() {
             {summaries.map((item) => (
               <div
                 key={item.id}
-                className="p-4 border rounded-2xl bg-card/70 hover:border-cyan-500/30 transition-all space-y-3 shadow-xs border-white/[0.08] backdrop-blur-md"
+                className="p-4 border rounded-2xl bg-card/70 hover:border-violet-400/35 transition-all space-y-3 shadow-xs border-white/[0.08] backdrop-blur-md"
               >
                 <div className="flex items-center justify-between">
                   <Badge variant="outline" className="text-[10px] bg-cyan-500/10 text-cyan-300 border-cyan-500/20 font-semibold">
@@ -136,7 +136,7 @@ export function SummaryLibrary() {
                   type="button"
                   size="sm"
                   onClick={() => handleUseSummary(item.text)}
-                  className="w-full h-8 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold flex items-center justify-center gap-1.5 rounded-xl shadow-md shadow-cyan-500/20"
+                  className="w-full h-8 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold flex items-center justify-center gap-1.5 rounded-xl shadow-md shadow-blue-600/25"
                 >
                   <Copy className="w-3.5 h-3.5" />
                   <span>Use This Summary</span>

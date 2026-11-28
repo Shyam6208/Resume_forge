@@ -51,9 +51,9 @@ export function RoleOptimizerPanel() {
           type="button"
           onClick={optimize}
           disabled={isOptimizing || !selectedRole}
-          className="w-full h-10 text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 rounded-xl shadow-md shadow-cyan-500/20 transition-all flex items-center justify-center gap-2"
+          className="w-full h-10 text-xs font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white rounded-xl shadow-md shadow-blue-600/25 transition-all flex items-center justify-center gap-2"
         >
-          <Rocket className="w-4 h-4 text-slate-950" />
+          <Rocket className="w-4 h-4 text-white" />
           <span>{isOptimizing ? "Analyzing..." : "Optimize My Resume"}</span>
         </Button>
         <p className="text-[10px] text-muted-foreground text-center">
@@ -106,19 +106,19 @@ export function RoleOptimizerPanel() {
           <TabsList className="grid grid-cols-3 h-8 bg-card/80 border border-white/[0.08] p-0.5 rounded-xl mb-4">
             <TabsTrigger
               value="changes"
-              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-emerald-400 data-[state=active]:text-slate-950 data-[state=active]:font-extrabold transition-all"
+              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-extrabold transition-all"
             >
               Changes ({pendingCount})
             </TabsTrigger>
             <TabsTrigger
               value="skills"
-              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-emerald-400 data-[state=active]:text-slate-950 data-[state=active]:font-extrabold transition-all"
+              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-extrabold transition-all"
             >
               Skills Gap
             </TabsTrigger>
             <TabsTrigger
               value="keywords"
-              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:to-emerald-400 data-[state=active]:text-slate-950 data-[state=active]:font-extrabold transition-all"
+              className="text-[10px] font-semibold py-1 rounded-lg data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-extrabold transition-all"
             >
               Keywords
             </TabsTrigger>

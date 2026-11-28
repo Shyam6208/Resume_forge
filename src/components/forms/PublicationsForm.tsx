@@ -77,7 +77,7 @@ export function PublicationsForm() {
     <div className="space-y-5">
       <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
             <BookText className="w-4 h-4 text-cyan-400" />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function PublicationsForm() {
           type="button"
           size="sm"
           onClick={addEntry}
-          className="bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold text-xs rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-1.5 transition-all"
+          className="bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold text-xs rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1.5 transition-all"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Publication</span>

@@ -48,7 +48,7 @@ const FONT_OPTIONS = [
 
 const PRESET_PALETTES = [
   { name: "Slate Corporate", primary: "#1e293b", secondary: "#475569", accent: "#3b82f6" },
-  { name: "Cyan Obsidian", primary: "#0B0F17", secondary: "#1E293B", accent: "#06B6D4" },
+  { name: "Cyan Obsidian", primary: "#05071E", secondary: "#1E293B", accent: "#06B6D4" },
   { name: "Emerald Navy", primary: "#0f172a", secondary: "#334155", accent: "#10b981" },
   { name: "Indigo Purple", primary: "#1e1b4b", secondary: "#312e81", accent: "#6366f1" },
   { name: "Rose Charcoal", primary: "#18181b", secondary: "#3f3f46", accent: "#f43f5e" },
@@ -90,7 +90,7 @@ export function ThemeCustomizer() {
     <Sheet open={isCustomizerOpen} onOpenChange={setIsCustomizerOpen}>
       <SheetContent
         side="right"
-        className="w-full sm:max-w-md bg-[#0B0F17] text-slate-100 border-l border-white/[0.08] p-0 flex flex-col h-full shadow-2xl"
+        className="w-full sm:max-w-md bg-[#05071E] text-slate-100 border-l border-white/[0.08] p-0 flex flex-col h-full shadow-2xl"
       >
         {/* Header */}
         <SheetHeader className="p-4 border-b border-white/[0.08] bg-slate-950/60 flex flex-row items-center justify-between space-y-0">
@@ -227,7 +227,7 @@ export function ThemeCustomizer() {
                 <SelectTrigger className="h-8 text-xs bg-slate-900 border-white/[0.08] text-white rounded-xl">
                   <SelectValue placeholder="Select font family" />
                 </SelectTrigger>
-                <SelectContent className="bg-[#0B0F17] border-white/[0.08] text-slate-200">
+                <SelectContent className="bg-[#05071E] border-white/[0.08] text-slate-200">
                   {FONT_OPTIONS.map((f) => (
                     <SelectItem key={f.value} value={f.value} className="text-xs">
                       {f.label}
@@ -321,7 +321,7 @@ export function ThemeCustomizer() {
                     onClick={() => updateTheme({ pageMargins: margin })}
                     className={`py-1.5 px-2 rounded-xl border text-xs font-semibold capitalize transition-all ${
                       theme.pageMargins === margin
-                        ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold shadow-sm"
+                        ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-sm"
                         : "bg-slate-900 border-white/[0.08] text-slate-400 hover:text-white"
                     }`}
                   >
@@ -380,7 +380,7 @@ export function ThemeCustomizer() {
                     className={`p-3 rounded-xl border text-left flex flex-col justify-between transition-all group relative overflow-hidden ${
                       isSelected
                         ? "bg-cyan-500/10 border-cyan-500/60 ring-1 ring-cyan-500 shadow-md"
-                        : "bg-slate-900/80 border-white/[0.08] hover:border-cyan-500/30 hover:bg-slate-900"
+                        : "bg-slate-900/80 border-white/[0.08] hover:border-violet-400/35 hover:bg-slate-900"
                     }`}
                   >
                     {isSelected && (

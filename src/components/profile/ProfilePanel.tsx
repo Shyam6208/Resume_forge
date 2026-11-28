@@ -171,10 +171,10 @@ export function ProfilePanel() {
           <Button
             type="submit"
             disabled={isSaving}
-            className="h-11 px-6 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="h-11 px-6 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {isSaving ? (
-              <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+              <Loader2 className="w-4 h-4 animate-spin text-white" />
             ) : (
               <Save className="w-4 h-4" />
             )}

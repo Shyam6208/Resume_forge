@@ -13,9 +13,9 @@ export default function TemplatesPage() {
       <header className="sticky top-0 z-40 w-full h-16 bg-background/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2 group">
-            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
+            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
-              Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+              Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
             </span>
           </Link>
           <span className="text-muted-foreground/40 hidden sm:inline">/</span>
@@ -27,7 +27,7 @@ export default function TemplatesPage() {
             <Button
               type="button"
               variant="outline"
-              className="h-9 px-4 text-xs bg-card/60 border-white/[0.08] hover:bg-white/[0.06] hover:border-cyan-500/30 text-foreground font-semibold rounded-xl cursor-pointer"
+              className="h-9 px-4 text-xs bg-card/60 border-white/[0.08] hover:bg-white/[0.06] hover:border-violet-400/35 text-foreground font-semibold rounded-xl cursor-pointer"
             >
               Dashboard
             </Button>
@@ -35,7 +35,7 @@ export default function TemplatesPage() {
           <Link href="/onboarding">
             <Button
               type="button"
-              className="h-9 px-4 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-md shadow-cyan-500/20 cursor-pointer"
+              className="h-9 px-4 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 cursor-pointer"
             >
               Build Resume
             </Button>

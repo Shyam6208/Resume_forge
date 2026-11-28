@@ -256,7 +256,7 @@ export function AdminUsersClient() {
             setLoadingState("loading");
             setRefreshTrigger((p) => p + 1);
           }}
-          className="px-6 py-2.5 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-sm font-bold rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]"
+          className="px-6 py-2.5 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all active:scale-[0.98]"
         >
           Try Again
         </button>
@@ -406,7 +406,7 @@ export function AdminUsersClient() {
                           onClick={() => handlePageChange(p as number)}
                           className={`w-9 h-9 p-0 font-bold rounded-xl text-sm ${
                             page === p 
-                              ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 border-transparent shadow-sm" 
+                              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white border-transparent shadow-sm" 
                               : "bg-card border-white/[0.08] text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
                           }`}
                         >

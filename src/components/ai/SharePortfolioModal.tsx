@@ -168,7 +168,7 @@ export function SharePortfolioModal({ isOpen, onClose }: SharePortfolioModalProp
       <DialogContent className="max-w-lg max-h-[90vh] overflow-y-auto bg-card/95 border-white/[0.08] text-foreground backdrop-blur-2xl shadow-2xl shadow-cyan-950/20 rounded-3xl p-6">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3 text-lg font-bold">
-            <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-400 shadow-md shadow-cyan-500/10">
+            <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-400 shadow-md shadow-cyan-500/10">
               <Globe className="w-5 h-5 text-cyan-400" />
             </div>
             <div>
@@ -193,10 +193,10 @@ export function SharePortfolioModal({ isOpen, onClose }: SharePortfolioModalProp
           </div>
 
           {/* Portfolio Preview Card */}
-          <div className="relative overflow-hidden bg-gradient-to-br from-cyan-950/20 via-card to-emerald-950/10 rounded-2xl p-4 border border-cyan-500/20 shadow-lg shadow-black/20">
+          <div className="relative overflow-hidden bg-gradient-to-br from-cyan-950/25 via-card to-violet-950/20 rounded-2xl p-4 border border-cyan-500/20 shadow-lg shadow-black/20">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center text-slate-950 text-xl font-black shadow-md shadow-cyan-500/20 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center text-white text-xl font-black shadow-md shadow-blue-600/25 shrink-0">
                   {candidateName.charAt(0).toUpperCase()}
                 </div>
                 <div>
@@ -295,7 +295,7 @@ export function SharePortfolioModal({ isOpen, onClose }: SharePortfolioModalProp
               <Button
                 onClick={() => window.open(getFullPortfolioUrl(), "_blank")}
                 size="sm"
-                className="shrink-0 bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-bold text-xs rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-1 transition-all"
+                className="shrink-0 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold text-xs rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1 transition-all"
               >
                 <span>Preview</span>
                 <ExternalLink className="w-3.5 h-3.5" />

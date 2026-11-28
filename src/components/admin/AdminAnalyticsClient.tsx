@@ -219,7 +219,7 @@ export function AdminAnalyticsClient() {
         <p className="text-muted-foreground max-w-md mb-8 whitespace-pre-wrap">{error}</p>
         <button
           onClick={handleRefresh}
-          className="mt-4 px-6 py-2.5 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 text-sm font-bold rounded-xl shadow-lg shadow-cyan-500/20 transition-all active:scale-[0.98]"
+          className="mt-4 px-6 py-2.5 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-sm font-bold rounded-xl shadow-lg shadow-blue-600/25 transition-all active:scale-[0.98]"
         >
           Try Again
         </button>
@@ -363,7 +363,7 @@ export function AdminAnalyticsClient() {
       title: "Total Users",
       value: data.totalUsers,
       icon: Users,
-      gradient: "from-cyan-500/10 to-emerald-500/10",
+      gradient: "from-cyan-500/10 via-blue-500/10 to-violet-500/10",
       borderColor: "border-cyan-500/20",
       iconBg: "bg-cyan-500/10",
       iconColor: "text-cyan-400",
@@ -437,7 +437,7 @@ export function AdminAnalyticsClient() {
                   onClick={() => setDays(range.value)}
                   className={`px-4 py-2 text-xs font-bold rounded-xl transition-all duration-200 ${
                     days === range.value
-                      ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-md shadow-cyan-500/20"
+                      ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25"
                       : "text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
                   }`}
                 >
@@ -558,7 +558,7 @@ export function AdminAnalyticsClient() {
                 { icon: Users, iconColor: "text-muted-foreground", label: "Guest Users", value: data.guestUsers },
                 { icon: Shield, iconColor: "text-amber-400", label: "Admin Users", value: data.adminUsers },
               ].map((item, i) => (
-                <div key={i} className="group flex items-center justify-between p-4 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-cyan-500/30 transition-all duration-200">
+                <div key={i} className="group flex items-center justify-between p-4 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-violet-400/35 transition-all duration-200">
                   <div className="flex flex-col gap-1">
                     <div className="flex items-center gap-3">
                       <item.icon className={`w-5 h-5 ${item.iconColor}`} />
@@ -797,7 +797,7 @@ export function AdminAnalyticsClient() {
                       initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.8 + i * 0.1, type: "spring", stiffness: 200, damping: 20 }}
-                      className="flex items-center justify-between p-3.5 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-cyan-500/30 transition-all duration-200 group"
+                      className="flex items-center justify-between p-3.5 rounded-2xl bg-background/60 border border-white/[0.06] hover:border-violet-400/35 transition-all duration-200 group"
                     >
                       <div className="flex items-center gap-3">
                         <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold ${

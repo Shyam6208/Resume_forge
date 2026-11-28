@@ -251,7 +251,7 @@ export function AICoachPanel() {
       {/* Header Tabs */}
       <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-2.5">
-          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
             <Bot className="w-4 h-4 text-cyan-400" />
           </div>
           <div>
@@ -271,7 +271,7 @@ export function AICoachPanel() {
           onClick={() => setActiveTab("analysis")}
           className={`py-1.5 rounded-lg font-semibold transition-all ${
             activeTab === "analysis"
-              ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20"
+              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
               : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
           }`}
         >
@@ -282,7 +282,7 @@ export function AICoachPanel() {
           onClick={() => setActiveTab("jd-match")}
           className={`py-1.5 rounded-lg font-semibold transition-all ${
             activeTab === "jd-match"
-              ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20"
+              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
               : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
           }`}
         >
@@ -293,7 +293,7 @@ export function AICoachPanel() {
           onClick={() => setActiveTab("skill-gap")}
           className={`py-1.5 rounded-lg font-semibold transition-all ${
             activeTab === "skill-gap"
-              ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20"
+              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
               : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
           }`}
         >
@@ -306,7 +306,7 @@ export function AICoachPanel() {
         <div className="space-y-4">
           {!analysis && (
             <div className="p-5 rounded-2xl bg-card/70 border border-white/[0.08] text-center space-y-3 shadow-lg shadow-black/20">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto shadow-md shadow-cyan-500/10">
+              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto shadow-md shadow-cyan-500/10">
                 <BrainCircuit className="w-6 h-6 animate-pulse" />
               </div>
               <div className="space-y-1">
@@ -319,7 +319,7 @@ export function AICoachPanel() {
                 type="button"
                 disabled={isAnalyzing}
                 onClick={handleRunAnalysis}
-                className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all"
+                className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all"
               >
                 {isAnalyzing ? (
                   <>
@@ -328,7 +328,7 @@ export function AICoachPanel() {
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-slate-950" />
+                    <Sparkles className="w-4 h-4 text-white" />
                     <span>Analyze Resume with AI</span>
                   </>
                 )}
@@ -583,7 +583,7 @@ export function AICoachPanel() {
               type="button"
               disabled={isMatching || jobDescription.trim().length < 30}
               onClick={handleRunJDMatch}
-              className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all"
+              className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all"
             >
               {isMatching ? (
                 <>
@@ -592,7 +592,7 @@ export function AICoachPanel() {
                 </>
               ) : (
                 <>
-                  <Target className="w-4 h-4 text-slate-950" />
+                  <Target className="w-4 h-4 text-white" />
                   <span>Analyze Resume Against JD</span>
                 </>
               )}
@@ -671,7 +671,7 @@ export function AICoachPanel() {
               <Button
                 type="button"
                 onClick={() => setActiveTab("jd-match")}
-                className="w-full h-9 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold rounded-xl shadow-md shadow-cyan-500/20"
+                className="w-full h-9 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25"
               >
                 Go to JD Matcher
               </Button>
@@ -691,7 +691,7 @@ export function AICoachPanel() {
                   setActiveTab("jd-match");
                   handleRunJDMatch();
                 }}
-                className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold rounded-xl shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2"
+                className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2"
               >
                 {isMatching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Target className="w-4 h-4" />}
                 <span>Analyze Job</span>

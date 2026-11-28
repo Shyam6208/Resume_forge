@@ -156,12 +156,12 @@ export function CareerPathSelector({
                 className={`group cursor-pointer rounded-2xl p-5 border transition-all duration-200 flex flex-col justify-between relative overflow-hidden ${
                   isSelected
                     ? "bg-gradient-to-b from-card via-card to-cyan-500/[0.06] border-cyan-500/50 shadow-lg shadow-cyan-500/10 ring-1 ring-cyan-500/30"
-                    : "bg-card/80 hover:bg-card border-white/[0.08] hover:border-cyan-500/30 hover:shadow-md"
+                    : "bg-card/80 hover:bg-card border-white/[0.08] hover:border-violet-400/35 hover:shadow-md"
                 }`}
               >
                 {/* Active Selection Glow Pill */}
                 {isSelected && (
-                  <div className="absolute top-0 right-0 px-3 py-1 bg-gradient-to-l from-cyan-500 to-emerald-400 text-slate-950 font-black text-[10px] uppercase tracking-wider rounded-bl-xl shadow-xs">
+                  <div className="absolute top-0 right-0 px-3 py-1 bg-gradient-to-l from-cyan-500 via-blue-600 to-violet-600 text-white font-black text-[10px] uppercase tracking-wider rounded-bl-xl shadow-xs">
                     Viewing Active
                   </div>
                 )}
@@ -172,7 +172,7 @@ export function CareerPathSelector({
                     <div
                       className={`w-11 h-11 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105 ${
                         isSelected
-                          ? "bg-gradient-to-tr from-cyan-500/25 to-emerald-500/25 border border-cyan-500/40 text-cyan-300"
+                          ? "bg-gradient-to-tr from-cyan-500/25 via-blue-500/20 to-violet-500/25 border border-cyan-500/40 text-cyan-300"
                           : "bg-white/[0.05] border border-white/[0.08] text-foreground group-hover:text-cyan-400"
                       }`}
                     >
@@ -240,7 +240,7 @@ export function CareerPathSelector({
                       </div>
                       <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300"
+                          className="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 rounded-full transition-all duration-300"
                           style={{ width: `${progress.percentage}%` }}
                         />
                       </div>
@@ -252,8 +252,8 @@ export function CareerPathSelector({
                     type="button"
                     className={`w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition-all ${
                       isSelected
-                        ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 shadow-md shadow-cyan-500/20"
-                        : "bg-white/[0.05] hover:bg-cyan-500/15 hover:border-cyan-500/30 border border-white/[0.08] text-foreground hover:text-cyan-300"
+                        ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25"
+                        : "bg-white/[0.05] hover:bg-cyan-500/15 hover:border-violet-400/35 border border-white/[0.08] text-foreground hover:text-cyan-300"
                     }`}
                   >
                     <span>{hasProgress ? "Continue Learning" : "Explore Roadmap"}</span>

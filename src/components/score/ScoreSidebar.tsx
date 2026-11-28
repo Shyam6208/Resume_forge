@@ -52,7 +52,7 @@ export function ScoreSidebar({ className = "", defaultTab = "score" }: ScoreSide
 
   return (
     <aside
-      className={`w-full max-w-sm h-full bg-[#0B0F17] border-l border-white/[0.08] flex flex-col overflow-hidden text-slate-100 ${className}`}
+      className={`w-full max-w-sm h-full bg-[#05071E] border-l border-white/[0.08] flex flex-col overflow-hidden text-slate-100 ${className}`}
     >
       <Tabs
         value={activeTab}
@@ -64,28 +64,28 @@ export function ScoreSidebar({ className = "", defaultTab = "score" }: ScoreSide
           <TabsList className="grid grid-cols-4 flex-1 h-9 bg-slate-900/80 border border-white/[0.08] p-1 rounded-xl">
             <TabsTrigger
               value="score"
-              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400 data-[state=active]:to-emerald-400 data-[state=active]:text-slate-950 data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
+              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
             >
               <BarChart3 className="w-3 h-3 shrink-0" />
               <span className="truncate">Score</span>
             </TabsTrigger>
             <TabsTrigger
               value="ats"
-              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400 data-[state=active]:to-emerald-400 data-[state=active]:text-slate-950 data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
+              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
             >
               <Target className="w-3 h-3 shrink-0" />
               <span className="truncate">ATS</span>
             </TabsTrigger>
             <TabsTrigger
               value="ai"
-              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400 data-[state=active]:to-emerald-400 data-[state=active]:text-slate-950 data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
+              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
             >
               <Bot className="w-3 h-3 shrink-0" />
               <span className="truncate">Coach</span>
             </TabsTrigger>
             <TabsTrigger
               value="optimize"
-              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-400 data-[state=active]:to-emerald-400 data-[state=active]:text-slate-950 data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
+              className="text-[10px] sm:text-[11px] font-semibold py-1 px-1 data-[state=active]:bg-gradient-to-r data-[state=active]:from-cyan-500 data-[state=active]:via-blue-600 data-[state=active]:to-violet-600 data-[state=active]:text-white data-[state=active]:font-bold data-[state=active]:shadow-sm rounded-lg transition-all flex items-center justify-center gap-1"
             >
               <Crosshair className="w-3 h-3 shrink-0" />
               <span className="truncate">Optimize</span>

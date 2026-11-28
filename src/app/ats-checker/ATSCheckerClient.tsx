@@ -8,11 +8,11 @@ import { ArrowRight } from "lucide-react";
 
 export function ATSCheckerClient() {
   return (
-    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-cyan-500 selection:text-slate-950">
+    <div className="min-h-screen bg-background text-foreground flex flex-col font-sans selection:bg-blue-600 selection:text-white">
       {/* Header */}
       <header className="sticky top-0 z-40 h-16 bg-background/85 backdrop-blur-xl border-b border-white/[0.08] px-4 sm:px-8 flex items-center justify-between shadow-sm">
         <Link href="/" className="flex items-center gap-2.5 group">
-          <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
+          <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
           <span className="font-black text-base text-foreground tracking-tight">
             ResumeForge
           </span>
@@ -34,10 +34,10 @@ export function ATSCheckerClient() {
           <Link href="/onboarding">
             <Button
               type="button"
-              className="h-9 px-4 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20 flex items-center gap-1.5 border-0 cursor-pointer"
+              className="h-9 px-4 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 flex items-center gap-1.5 border-0 cursor-pointer"
             >
               <span>Build Free Resume</span>
-              <ArrowRight className="w-3.5 h-3.5 text-slate-950" />
+              <ArrowRight className="w-3.5 h-3.5 text-white" />
             </Button>
           </Link>
         </div>

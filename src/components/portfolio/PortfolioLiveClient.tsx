@@ -130,9 +130,9 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-200 relative overflow-hidden portfolio-print-root">
+    <div className="min-h-screen bg-[#05071E] text-slate-200 relative overflow-hidden portfolio-print-root">
       {/* Top Floating Realtime Bar */}
-      <header className="sticky top-0 z-40 bg-[#0B0F17]/90 backdrop-blur-xl border-b border-white/[0.08] px-4 py-3 shadow-lg">
+      <header className="sticky top-0 z-40 bg-[#05071E]/90 backdrop-blur-xl border-b border-white/[0.08] px-4 py-3 shadow-lg">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3">
           {/* Brand & Live Indicator */}
           <div className="flex items-center gap-2.5 min-w-0">
@@ -176,7 +176,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
 
             <button
               onClick={handlePrint}
-              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold text-xs flex items-center gap-1.5 shadow-md shadow-cyan-500/20 transition-all active:scale-95"
+              className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold text-xs flex items-center gap-1.5 shadow-md shadow-blue-600/25 transition-all active:scale-95"
               title="Print or Save PDF"
             >
               <Printer className="w-4 h-4" />
@@ -199,7 +199,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
 
           <div className="flex flex-col sm:flex-row items-start gap-6 relative z-10">
             {/* Avatar */}
-            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-cyan-400 via-teal-400 to-emerald-400 flex items-center justify-center text-slate-950 text-3xl sm:text-4xl font-black shrink-0 shadow-xl shadow-cyan-500/25">
+            <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center text-white text-3xl sm:text-4xl font-black shrink-0 shadow-xl shadow-blue-600/25">
               {candidateName.charAt(0).toUpperCase()}
             </div>
 
@@ -349,7 +349,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
               {resumeData.projects.map((proj, i) => (
                 <div
                   key={i}
-                  className="bg-slate-950/60 rounded-2xl p-5 border border-white/[0.06] hover:border-cyan-500/30 transition-all flex flex-col justify-between"
+                  className="bg-slate-950/60 rounded-2xl p-5 border border-white/[0.06] hover:border-violet-400/35 transition-all flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2 mb-2">
@@ -422,7 +422,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
                       {skills.map((skill, j) => (
                         <span
                           key={j}
-                          className="px-3 py-1 text-xs bg-white/[0.05] text-slate-200 rounded-lg border border-white/[0.08] font-medium hover:border-cyan-500/30 transition-colors"
+                          className="px-3 py-1 text-xs bg-white/[0.05] text-slate-200 rounded-lg border border-white/[0.08] font-medium hover:border-violet-400/35 transition-colors"
                         >
                           {skill}
                         </span>
@@ -485,7 +485,7 @@ export function PortfolioLiveClient({ initialResume }: PortfolioLiveClientProps)
       {/* QR Code Modal */}
       {showQRModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-          <div className="bg-[#0B0F17]/95 border border-white/[0.08] backdrop-blur-2xl rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-center">
+          <div className="bg-[#05071E]/95 border border-white/[0.08] backdrop-blur-2xl rounded-3xl p-6 max-w-sm w-full space-y-4 shadow-2xl text-center">
             <div className="space-y-1">
               <h3 className="text-base font-bold text-white flex items-center justify-center gap-2">
                 <QrCode className="w-5 h-5 text-cyan-400" />

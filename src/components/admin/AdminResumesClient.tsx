@@ -325,7 +325,7 @@ export function AdminResumesClient() {
           </div>
           <Button
             onClick={handleRefresh}
-            className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20"
+            className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25"
           >
             <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
             Try Again
@@ -498,7 +498,7 @@ export function AdminResumesClient() {
                           onClick={() => handlePageChange(p as number)}
                           className={`w-9 h-9 p-0 font-bold rounded-xl text-sm ${
                             page === p 
-                              ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 border-transparent shadow-sm" 
+                              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white border-transparent shadow-sm" 
                               : "bg-card border-white/[0.08] text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
                           }`}
                         >

@@ -172,7 +172,7 @@ export function ImproveWithAIButton({
 
       {/* Diff & Review Modal */}
       <Dialog open={showDiffModal} onOpenChange={setShowDiffModal}>
-        <DialogContent className="w-[95vw] max-w-2xl bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 shadow-2xl">
+        <DialogContent className="w-[95vw] max-w-2xl bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 shadow-2xl">
           <DialogHeader>
             <DialogTitle className="text-base font-bold text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-cyan-400" />
@@ -225,7 +225,7 @@ export function ImproveWithAIButton({
               type="button"
               size="sm"
               onClick={handleApplyChanges}
-              className="h-9 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold px-4 flex items-center gap-1.5 rounded-xl shadow-md shadow-cyan-500/20 transition-all"
+              className="h-9 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold px-4 flex items-center gap-1.5 rounded-xl shadow-md shadow-blue-600/25 transition-all"
             >
               <Check className="w-4 h-4" />
               <span>Apply AI Improvements</span>

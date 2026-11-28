@@ -80,7 +80,7 @@ export function SkillsForm() {
     <div className="space-y-5">
       <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
+          <div className="p-2 rounded-xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-400 border border-cyan-500/30 shadow-md shadow-cyan-500/10">
             <Cpu className="w-4 h-4 text-cyan-400" />
           </div>
           <div>
@@ -113,7 +113,7 @@ export function SkillsForm() {
               onClick={() => setActiveCategory(cat.key)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-xl transition-all flex items-center gap-1.5 ${
                 isActive
-                  ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20"
+                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
                   : "bg-card/80 text-muted-foreground hover:text-foreground hover:bg-white/[0.04] border border-white/[0.06]"
               }`}
             >
@@ -121,7 +121,7 @@ export function SkillsForm() {
               {count > 0 && (
                 <span
                   className={`px-1.5 py-0.2 text-[10px] rounded-full font-bold ${
-                    isActive ? "bg-slate-950/20 text-slate-950" : "bg-white/[0.08] text-muted-foreground"
+                    isActive ? "bg-white/20 text-white" : "bg-white/[0.08] text-muted-foreground"
                   }`}
                 >
                   {count}
@@ -153,7 +153,7 @@ export function SkillsForm() {
                 addSkillToCategory(tagInput);
                 setTagInput("");
               }}
-              className="bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-bold text-xs shrink-0 rounded-xl shadow-md shadow-cyan-500/20"
+              className="bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold text-xs shrink-0 rounded-xl shadow-md shadow-blue-600/25"
             >
               <Plus className="w-4 h-4 mr-1" />
               Add
@@ -203,7 +203,7 @@ export function SkillsForm() {
                     className={`px-2.5 py-1 text-xs rounded-xl border transition-all ${
                       isAdded
                         ? "bg-card/40 text-muted-foreground/40 border-white/[0.04] cursor-not-allowed"
-                        : "bg-white/[0.04] hover:bg-cyan-500/10 border-white/[0.08] hover:border-cyan-500/30 text-muted-foreground hover:text-cyan-300 cursor-pointer shadow-xs"
+                        : "bg-white/[0.04] hover:bg-cyan-500/10 border-white/[0.08] hover:border-violet-400/35 text-muted-foreground hover:text-cyan-300 cursor-pointer shadow-xs"
                     }`}
                   >
                     {isAdded ? `✓ ${preset}` : `+ ${preset}`}

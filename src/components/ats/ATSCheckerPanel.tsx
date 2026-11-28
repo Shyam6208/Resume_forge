@@ -300,10 +300,10 @@ export function ATSCheckerPanel({ embedded = false }: ATSCheckerPanelProps) {
             <Link href="/onboarding" className="w-full sm:w-auto">
               <Button
                 type="button"
-                className="h-11 px-6 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 w-full border-0 active:scale-[0.98] cursor-pointer"
+                className="h-11 px-6 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 w-full border-0 active:scale-[0.98] cursor-pointer"
               >
                 <span>Fix &amp; Build in ResumeForge</span>
-                <ArrowRight className="w-4 h-4 text-slate-950" />
+                <ArrowRight className="w-4 h-4 text-white" />
               </Button>
             </Link>
           </div>
@@ -320,7 +320,7 @@ export function ATSCheckerPanel({ embedded = false }: ATSCheckerPanelProps) {
                 onClick={() => setInputMode("upload")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   inputMode === "upload"
-                    ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm"
+                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -332,7 +332,7 @@ export function ATSCheckerPanel({ embedded = false }: ATSCheckerPanelProps) {
                 onClick={() => setInputMode("paste")}
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   inputMode === "paste"
-                    ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm"
+                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -496,7 +496,7 @@ export function ATSCheckerPanel({ embedded = false }: ATSCheckerPanelProps) {
               onClick={() => setActiveTab("overview")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "overview"
-                  ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm"
+                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                   : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
               }`}
             >
@@ -507,7 +507,7 @@ export function ATSCheckerPanel({ embedded = false }: ATSCheckerPanelProps) {
               onClick={() => setActiveTab("keywords")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "keywords"
-                  ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm"
+                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                   : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
               }`}
             >
@@ -518,7 +518,7 @@ export function ATSCheckerPanel({ embedded = false }: ATSCheckerPanelProps) {
               onClick={() => setActiveTab("structure")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeTab === "structure"
-                  ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm"
+                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                   : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
               }`}
             >
@@ -535,7 +535,7 @@ export function ATSCheckerPanel({ embedded = false }: ATSCheckerPanelProps) {
                 </div>
                 <div className="h-2 w-full bg-card rounded-full overflow-hidden border border-white/[0.04]">
                   <div
-                    className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full"
+                    className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full"
                     style={{ width: `${analysis.keywordScore}%` }}
                   />
                 </div>

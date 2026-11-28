@@ -102,7 +102,7 @@ export function MobileSectionNav() {
             onClick={() => handleSectionSelect(sectionKey)}
             className={`shrink-0 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold transition-all whitespace-nowrap ${
               isActive
-                ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold shadow-md shadow-cyan-500/20"
+                ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-md shadow-blue-600/25"
                 : "bg-white/[0.05] border border-white/[0.08] text-slate-300 hover:text-white hover:bg-white/[0.1]"
             }`}
           >

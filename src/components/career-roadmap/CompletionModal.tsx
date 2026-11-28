@@ -19,7 +19,7 @@ export function CompletionModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="relative max-w-lg w-full rounded-3xl bg-[#0B0F17] border border-cyan-500/40 shadow-2xl p-6 sm:p-8 space-y-6 text-center overflow-hidden">
+      <div className="relative max-w-lg w-full rounded-3xl bg-[#05071E] border border-cyan-500/40 shadow-2xl p-6 sm:p-8 space-y-6 text-center overflow-hidden">
         {/* Decorative Top Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-gradient-to-b from-cyan-500/30 to-transparent blur-3xl pointer-events-none" />
 
@@ -33,7 +33,7 @@ export function CompletionModal({
         </button>
 
         {/* Trophy Icon */}
-        <div className="relative mx-auto w-20 h-20 rounded-3xl bg-gradient-to-tr from-cyan-500/30 to-emerald-400/30 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-xl shadow-cyan-500/20">
+        <div className="relative mx-auto w-20 h-20 rounded-3xl bg-gradient-to-tr from-cyan-500/30 via-blue-500/25 to-violet-500/30 border border-cyan-400/40 flex items-center justify-center text-cyan-300 shadow-xl shadow-blue-600/25">
           <Trophy className="w-10 h-10 animate-bounce" />
           <div className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-emerald-400 text-slate-950 flex items-center justify-center text-[10px] font-black">
             ✓
@@ -72,7 +72,7 @@ export function CompletionModal({
           <Link
             href={`/onboarding?role=${encodeURIComponent(roadmap.title)}`}
             onClick={onClose}
-            className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-black text-sm shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-black text-sm shadow-lg shadow-blue-600/25 flex items-center justify-center gap-2 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             <FileText className="w-4 h-4 stroke-[2.5]" />
             <span>Generate ATS Resume for {roadmap.title}</span>

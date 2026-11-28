@@ -42,9 +42,9 @@ export function HeroSection() {
     <section className="relative flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 pt-28 sm:pt-32 pb-16 sm:pb-20">
       {/* Ambient Background Glows */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[780px] h-[520px] bg-gradient-to-b from-blue-600/14 via-cyan-500/10 to-transparent rounded-full blur-[140px] -z-10" />
-        <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] bg-emerald-500/8 rounded-full blur-[130px] -z-10" />
-        <div className="absolute top-1/2 right-1/4 w-[420px] h-[420px] bg-indigo-500/10 rounded-full blur-[140px] -z-10" />
+        <div className="absolute top-12 left-1/2 -translate-x-1/2 w-[780px] h-[520px] bg-gradient-to-b from-blue-600/18 via-cyan-500/10 to-transparent rounded-full blur-[140px] -z-10" />
+        <div className="absolute top-1/3 left-1/4 w-[380px] h-[380px] bg-cyan-500/10 rounded-full blur-[130px] -z-10" />
+        <div className="absolute top-1/2 right-1/4 w-[420px] h-[420px] bg-violet-600/14 rounded-full blur-[140px] -z-10" />
       </div>
 
       {/* Subtle Technical Grid */}
@@ -89,7 +89,7 @@ export function HeroSection() {
           <h1 className="text-[clamp(2.15rem,4.1vw+0.5rem,4.15rem)] font-black text-foreground tracking-[-0.035em] leading-[1.06]">
             Architected to beat ATS parsers.{" "}
             <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">
               Engineered to land the offer.
             </span>
           </h1>
@@ -109,7 +109,7 @@ export function HeroSection() {
           <Link href={buildLink} className="w-full sm:w-auto">
             <Button
               type="button"
-              className="w-full sm:w-auto h-12 px-8 text-sm bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-cyan-500/20 transition-all hover:shadow-cyan-500/35 hover:scale-[1.02] flex items-center justify-center gap-2 group cursor-pointer"
+              className="w-full sm:w-auto h-12 px-8 text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/25 transition-all hover:shadow-violet-500/30 hover:scale-[1.02] flex items-center justify-center gap-2 group cursor-pointer"
             >
               <span>Build Free Resume</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -172,7 +172,7 @@ export function HeroSection() {
           className="relative w-full max-w-5xl mt-6 text-left"
         >
           {/* Ambient Glow behind Studio Window */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-emerald-500/20 rounded-3xl blur-xl opacity-75 -z-10" />
+          <div className="absolute -inset-1 bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-violet-500/20 rounded-3xl blur-xl opacity-75 -z-10" />
 
           {/* Floating Proof Pill Badges (xl+ only to prevent overlap on 1024px) */}
           <motion.div
@@ -239,11 +239,11 @@ export function HeroSection() {
                       onClick={() => setActiveTab(tab.id as ShowcaseTab)}
                       className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                         isActive
-                          ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold shadow-md shadow-cyan-500/20"
+                          ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-md shadow-blue-600/25"
                           : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
                       }`}
                     >
-                      <Icon className={`w-3.5 h-3.5 ${isActive ? "text-slate-950" : "text-cyan-400"}`} />
+                      <Icon className={`w-3.5 h-3.5 ${isActive ? "text-white" : "text-cyan-400"}`} />
                       <span>{tab.label}</span>
                     </button>
                   );
@@ -428,7 +428,7 @@ export function HeroSection() {
                               <span className="font-semibold text-foreground">{m.score}</span>
                             </div>
                             <div className="h-1.5 w-full bg-white/[0.06] rounded-full overflow-hidden">
-                              <div className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full" style={{ width: m.score }} />
+                              <div className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full" style={{ width: m.score }} />
                             </div>
                           </div>
                         ))}
@@ -465,11 +465,11 @@ export function HeroSection() {
                         <span className="text-[10px] font-mono text-muted-foreground mr-2">01:42 / 02:00</span>
                         <div className="flex items-center gap-0.5 h-6">
                           <span className="w-1 bg-cyan-400 rounded-full eq-bar-1" />
-                          <span className="w-1 bg-teal-400 rounded-full eq-bar-2" />
-                          <span className="w-1 bg-emerald-400 rounded-full eq-bar-3" />
-                          <span className="w-1 bg-cyan-400 rounded-full eq-bar-4" />
-                          <span className="w-1 bg-teal-400 rounded-full eq-bar-5" />
-                          <span className="w-1 bg-emerald-400 rounded-full eq-bar-2" />
+                          <span className="w-1 bg-sky-400 rounded-full eq-bar-2" />
+                          <span className="w-1 bg-blue-500 rounded-full eq-bar-3" />
+                          <span className="w-1 bg-violet-400 rounded-full eq-bar-4" />
+                          <span className="w-1 bg-purple-400 rounded-full eq-bar-5" />
+                          <span className="w-1 bg-sky-400 rounded-full eq-bar-2" />
                         </div>
                       </div>
                     </div>
@@ -519,7 +519,7 @@ export function HeroSection() {
 
                       <div className="p-4 rounded-xl bg-card border border-white/[0.06] space-y-2">
                         <div className="flex items-center gap-3">
-                          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 to-emerald-400 flex items-center justify-center font-bold text-slate-950 text-sm">
+                          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center font-bold text-white text-sm">
                             AM
                           </div>
                           <div>
@@ -581,7 +581,7 @@ export function HeroSection() {
                               <span className="text-cyan-400">{track.pct}%</span>
                             </div>
                             <div className="h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
-                              <div className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full" style={{ width: `${track.pct}%` }} />
+                              <div className="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 rounded-full" style={{ width: `${track.pct}%` }} />
                             </div>
                           </div>
                         ))}
@@ -605,7 +605,7 @@ export function HeroSection() {
                         <span className="text-xs text-muted-foreground">Java, Python &amp; Data Analyst included</span>
                         <Link
                           href="/career-roadmap"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold text-xs shadow-md shadow-cyan-500/20"
+                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold text-xs shadow-md shadow-blue-600/25"
                         >
                           <span>Explore Roadmaps</span>
                           <ArrowRight className="w-3.5 h-3.5" />

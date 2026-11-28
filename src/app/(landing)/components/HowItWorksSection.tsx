@@ -119,7 +119,7 @@ export function HowItWorksSection() {
                   <div
                     className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-xs transition-colors ${
                       isCurrent
-                        ? "bg-gradient-to-tr from-cyan-500 to-emerald-400 text-slate-950 shadow-md shadow-cyan-500/20"
+                        ? "bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25"
                         : "bg-white/[0.05] text-muted-foreground"
                     }`}
                   >
@@ -201,7 +201,7 @@ export function HowItWorksSection() {
           <Link href="/onboarding">
             <Button
               type="button"
-              className="h-10 px-6 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+              className="h-10 px-6 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 transition-all flex items-center gap-1.5 cursor-pointer"
             >
               <span>Build Watermark-Free Resume</span>
               <ArrowRight className="w-3.5 h-3.5" />

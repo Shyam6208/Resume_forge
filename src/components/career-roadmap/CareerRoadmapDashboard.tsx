@@ -198,7 +198,7 @@ export function CareerRoadmapDashboard() {
               onClick={() => setViewMode("detail")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 viewMode === "detail"
-                  ? "bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-300 border border-cyan-500/30 shadow-xs"
+                  ? "bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-300 border border-cyan-500/30 shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -210,7 +210,7 @@ export function CareerRoadmapDashboard() {
               onClick={() => setViewMode("browse")}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
                 viewMode === "browse"
-                  ? "bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 text-cyan-300 border border-cyan-500/30 shadow-xs"
+                  ? "bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-violet-500/20 text-cyan-300 border border-cyan-500/30 shadow-xs"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >

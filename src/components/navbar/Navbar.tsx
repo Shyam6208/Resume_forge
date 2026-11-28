@@ -63,9 +63,9 @@ export function Navbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
+            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
-              Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+              Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
             </span>
           </Link>
 
@@ -215,7 +215,7 @@ export function Navbar() {
                 </Link>
                 <Link
                   href="/login"
-                  className="px-4 py-2 text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 rounded-xl transition-all shadow-md shadow-cyan-500/20"
+                  className="px-4 py-2 text-sm font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white rounded-xl transition-all shadow-md shadow-blue-600/25"
                 >
                   Get Started Free
                 </Link>
@@ -259,7 +259,7 @@ export function Navbar() {
                 <div className="pt-2 space-y-2">
                   <Link
                     href="/login"
-                    className="block w-full text-center px-4 py-2.5 text-sm font-extrabold bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 rounded-xl transition-all shadow-md shadow-cyan-500/20"
+                    className="block w-full text-center px-4 py-2.5 text-sm font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white rounded-xl transition-all shadow-md shadow-blue-600/25"
                     onClick={() => setIsMobileMenuOpen(false)}
                   >
                     Get Started Free

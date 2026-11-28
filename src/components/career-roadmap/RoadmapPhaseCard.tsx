@@ -52,7 +52,7 @@ export function RoadmapPhaseCard({
           <div
             className={`w-10 h-10 rounded-2xl flex items-center justify-center font-black text-sm shrink-0 transition-transform ${
               isAllCompleted
-                ? "bg-gradient-to-tr from-cyan-500 to-emerald-400 text-slate-950 shadow-md shadow-cyan-500/20"
+                ? "bg-gradient-to-tr from-cyan-500 via-blue-600 to-violet-600 text-white shadow-md shadow-blue-600/25"
                 : "bg-white/[0.06] text-white border border-white/[0.08]"
             }`}
           >
@@ -94,7 +94,7 @@ export function RoadmapPhaseCard({
             </div>
             <div className="w-full h-1.5 bg-white/[0.06] rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-300"
+                className="h-full bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-500 rounded-full transition-all duration-300"
                 style={{ width: `${percentage}%` }}
               />
             </div>

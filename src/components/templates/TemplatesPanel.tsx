@@ -193,7 +193,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
         </div>
       ) : (
         <div className="relative rounded-3xl p-6 sm:p-10 border border-white/[0.08] bg-card/60 backdrop-blur-xl overflow-hidden space-y-4 text-center max-w-4xl mx-auto shadow-2xl shadow-black/40">
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-emerald-500/20 blur-3xl rounded-full pointer-events-none" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gradient-to-r from-cyan-500/20 via-blue-500/15 to-violet-500/20 blur-3xl rounded-full pointer-events-none" />
 
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold">
             <ShieldCheck className="w-4 h-4 text-cyan-400" />
@@ -237,7 +237,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold capitalize whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isSelected
-                    ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-md shadow-cyan-500/20"
+                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-md shadow-blue-600/25"
                     : "bg-background/80 border border-white/[0.06] text-muted-foreground hover:text-foreground hover:bg-white/[0.05]"
                 }`}
               >
@@ -295,7 +295,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
                     <Link href={`/onboarding?template=${tmpl.id}`} className="w-full">
                       <Button
                         type="button"
-                        className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-1.5 cursor-pointer"
+                        className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-1.5 cursor-pointer"
                       >
                         <span>Use This Template</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -330,7 +330,7 @@ export function TemplatesPanel({ embedded = false }: TemplatesPanelProps) {
                   <Link href={`/onboarding?template=${tmpl.id}`} className="block pt-2">
                     <Button
                       type="button"
-                      className="w-full h-9 text-xs bg-white/[0.06] hover:bg-gradient-to-r hover:from-cyan-500 hover:to-emerald-400 hover:text-slate-950 text-foreground font-bold rounded-xl transition-all border border-white/[0.08] hover:border-transparent flex items-center justify-center gap-1.5 cursor-pointer"
+                      className="w-full h-9 text-xs bg-white/[0.06] hover:bg-gradient-to-r hover:from-cyan-500 hover:via-blue-600 hover:to-violet-600 hover:text-white text-foreground font-bold rounded-xl transition-all border border-white/[0.08] hover:border-transparent flex items-center justify-center gap-1.5 cursor-pointer"
                     >
                       <span>Select Template</span>
                       <ArrowRight className="w-3.5 h-3.5" />

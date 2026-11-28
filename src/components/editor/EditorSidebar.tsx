@@ -86,7 +86,7 @@ export function EditorSidebar() {
   };
 
   return (
-    <div className="w-full bg-[#0B0F17] border-r border-white/[0.08] flex flex-col h-full text-slate-300">
+    <div className="w-full bg-[#05071E] border-r border-white/[0.08] flex flex-col h-full text-slate-300">
       <div className="p-3.5 border-b border-white/[0.08]">
         <h3 className="text-xs font-bold text-white uppercase tracking-wider">
           Resume Sections
@@ -109,7 +109,7 @@ export function EditorSidebar() {
               key={sectionKey}
               className={`group flex items-center justify-between px-3 py-2.5 min-h-[42px] rounded-xl cursor-pointer text-xs transition-all ${
                 isActive
-                  ? "bg-gradient-to-r from-cyan-500/15 to-emerald-500/10 border border-cyan-500/30 text-cyan-300 font-bold shadow-sm"
+                  ? "bg-gradient-to-r from-cyan-500/15 via-blue-500/12 to-violet-500/15 border border-cyan-500/30 text-cyan-300 font-bold shadow-sm"
                   : isAdded
                   ? "hover:bg-white/[0.05] text-slate-300 hover:text-white"
                   : "hover:bg-white/[0.03] text-slate-500 hover:text-slate-400"
@@ -174,7 +174,7 @@ export function EditorSidebar() {
               <Plus className="w-3.5 h-3.5 text-cyan-400" />
               <span>Add Optional Section</span>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="start" className="w-52 bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 p-1.5 rounded-2xl shadow-2xl">
+            <DropdownMenuContent align="start" className="w-52 bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 p-1.5 rounded-2xl shadow-2xl">
               {availableToAdd.map((key) => {
                 const config = SECTION_CONFIG[key];
                 return (

@@ -59,12 +59,12 @@ export function RoadmapHeader({
   return (
     <div className="rounded-3xl bg-card border border-white/[0.08] p-5 sm:p-7 space-y-6 relative overflow-hidden shadow-xl">
       {/* Background Subtle Gradient Glow */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-cyan-500/10 via-emerald-500/5 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-cyan-500/10 via-violet-500/8 to-transparent rounded-full blur-3xl pointer-events-none" />
 
       {/* Top Bar: Icon, Title, and Action Buttons */}
       <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 relative z-10">
         <div className="flex items-start gap-4">
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-cyan-500/20 to-emerald-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/10">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-cyan-500/20 via-blue-500/15 to-violet-500/20 border border-cyan-500/30 text-cyan-300 flex items-center justify-center shrink-0 shadow-lg shadow-cyan-500/10">
             <RoadmapIconRenderer name={roadmap.iconName} className="w-7 h-7 sm:w-8 sm:h-8" />
           </div>
 
@@ -98,7 +98,7 @@ export function RoadmapHeader({
 
           <Link
             href={`/onboarding?role=${encodeURIComponent(roadmap.title)}`}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 transition-all hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold text-xs shadow-md shadow-blue-600/25 transition-all hover:scale-105 active:scale-95"
           >
             <FileText className="w-3.5 h-3.5 stroke-[2.5]" />
             <span>Create Tailored Resume</span>
@@ -227,7 +227,7 @@ export function RoadmapHeader({
 
         <div className="w-full h-3 bg-white/[0.06] rounded-full overflow-hidden p-0.5">
           <div
-            className="h-full bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 rounded-full transition-all duration-500 shadow-sm shadow-cyan-500/30"
+            className="h-full bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 rounded-full transition-all duration-500 shadow-sm shadow-violet-500/25"
             style={{ width: `${stats.completionPercentage}%` }}
           />
         </div>

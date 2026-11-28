@@ -120,7 +120,7 @@ export function EditorToolbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full h-14 bg-[#0B0F17]/95 backdrop-blur-xl border-b border-white/[0.08] px-2 sm:px-4 flex items-center justify-between text-slate-200 min-w-0 shadow-lg">
+    <header className="sticky top-0 z-40 w-full h-14 bg-[#05071E]/95 backdrop-blur-xl border-b border-white/[0.08] px-2 sm:px-4 flex items-center justify-between text-slate-200 min-w-0 shadow-lg">
       {/* Left: Home Logo + Back + Title + Save Indicator */}
       <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0 flex-1">
         <Link
@@ -180,7 +180,7 @@ export function EditorToolbar() {
                   toast.success("Resume saved successfully!");
                 }
               }}
-              className="h-7 text-[11px] px-3 bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-bold hover:opacity-90 transition-all rounded-lg shadow-sm"
+              className="h-7 text-[11px] px-3 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold hover:opacity-90 transition-all rounded-lg shadow-sm"
             >
               {isManualSaving ? (
                 <>
@@ -263,7 +263,7 @@ export function EditorToolbar() {
             <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
             <span className="font-semibold">AI Tools</span>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-52 p-2 bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
+          <PopoverContent align="end" className="w-52 p-2 bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
             <button
               type="button"
               onClick={() => setIsCoverLetterOpen(true)}
@@ -343,7 +343,7 @@ export function EditorToolbar() {
             <Palette className="w-3.5 h-3.5 text-cyan-400" />
             <span className="hidden lg:inline font-semibold">Templates</span>
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-[min(16rem,calc(100vw-2rem))] p-3 bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-2 rounded-2xl shadow-2xl">
+          <PopoverContent align="end" className="w-[min(16rem,calc(100vw-2rem))] p-3 bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-2 rounded-2xl shadow-2xl">
             <h4 className="text-xs font-bold text-white border-b border-white/[0.08] pb-1.5">
               Select Resume Template
             </h4>
@@ -355,7 +355,7 @@ export function EditorToolbar() {
                   onClick={() => updateTemplateId(tmpl.id, tmpl.templateConfig || null)}
                   className={`w-full text-left p-2 rounded-xl text-xs flex items-center justify-between transition-all ${
                     currentResume?.templateId === tmpl.id
-                      ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold shadow-sm"
+                      ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-sm"
                       : "hover:bg-white/[0.06] text-slate-300"
                   }`}
                 >
@@ -420,7 +420,7 @@ export function EditorToolbar() {
           >
             <MoreVertical className="w-4 h-4" />
           </PopoverTrigger>
-          <PopoverContent align="end" className="w-[min(220px,calc(100vw-2rem))] p-2 bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
+          <PopoverContent align="end" className="w-[min(220px,calc(100vw-2rem))] p-2 bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-200 space-y-1 rounded-2xl shadow-2xl">
             {/* Save status on mobile */}
             {currentResume?.isTemporary ? (
               <button
@@ -575,10 +575,10 @@ export function EditorToolbar() {
           size="sm"
           disabled={isExportingPDF || isManualSaving}
           onClick={handlePDFExport}
-          className="h-8 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-1 sm:gap-1.5 transition-all active:scale-95"
+          className="h-8 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-1 sm:gap-1.5 transition-all active:scale-95"
         >
           {isExportingPDF || (isManualSaving && currentResume?.isTemporary) ? (
-            <Loader2 className="w-3.5 h-3.5 animate-spin text-slate-950" />
+            <Loader2 className="w-3.5 h-3.5 animate-spin text-white" />
           ) : (
             <Download className="w-3.5 h-3.5" />
           )}

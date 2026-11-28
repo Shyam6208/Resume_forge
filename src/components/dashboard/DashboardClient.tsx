@@ -387,7 +387,7 @@ export function DashboardClient({
                       type="button"
                       variant="outline"
                       onClick={() => setIsUploadModalOpen(true)}
-                      className="h-10 px-5 text-xs bg-card border-white/[0.08] hover:bg-white/[0.06] hover:border-cyan-500/30 text-foreground/80 font-semibold rounded-xl shadow-sm flex items-center gap-2 w-full sm:w-auto transition-colors cursor-pointer"
+                      className="h-10 px-5 text-xs bg-card border-white/[0.08] hover:bg-white/[0.06] hover:border-violet-400/35 text-foreground/80 font-semibold rounded-xl shadow-sm flex items-center gap-2 w-full sm:w-auto transition-colors cursor-pointer"
                     >
                       <Upload className="w-4 h-4 text-cyan-400" />
                       <span>Upload Existing Resume</span>
@@ -395,7 +395,7 @@ export function DashboardClient({
                     <Link href="/onboarding" className="w-full sm:w-auto shrink-0">
                       <Button
                         type="button"
-                        className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+                        className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Create New Resume</span>
@@ -542,7 +542,7 @@ export function DashboardClient({
                     <Link href="/onboarding" className="w-full sm:w-auto">
                       <Button
                         type="button"
-                        className="h-12 px-8 text-sm bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-xl shadow-lg shadow-cyan-500/20 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+                        className="h-12 px-8 text-sm bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-xl shadow-lg shadow-blue-600/25 flex items-center gap-2 w-full transition-transform hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <Plus className="w-4 h-4" />
                         <span>Create New Resume</span>

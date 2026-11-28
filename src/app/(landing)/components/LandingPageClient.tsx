@@ -51,9 +51,9 @@ export function LandingPageClient() {
         >
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
+            <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
-              Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+              Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
             </span>
           </Link>
 
@@ -83,7 +83,7 @@ export function LandingPageClient() {
                 <Link href="/onboarding" className="hidden sm:block">
                   <Button
                     type="button"
-                    className="h-8 sm:h-9 px-4 sm:px-5 text-xs bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-full shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 sm:h-9 px-4 sm:px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-full shadow-md shadow-blue-600/25 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>New Resume</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -102,7 +102,7 @@ export function LandingPageClient() {
                 <Link href="/login?redirectTo=/onboarding">
                   <Button
                     type="button"
-                    className="h-8 sm:h-9 px-4 sm:px-5 text-xs bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold rounded-full shadow-md shadow-cyan-500/20 transition-all flex items-center gap-1.5 cursor-pointer"
+                    className="h-8 sm:h-9 px-4 sm:px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold rounded-full shadow-md shadow-blue-600/25 transition-all flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>Start Free</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -150,7 +150,7 @@ export function LandingPageClient() {
                   <Link
                     href="/onboarding"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="block w-full text-center px-4 py-2.5 text-xs font-extrabold bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 rounded-xl"
+                    className="block w-full text-center px-4 py-2.5 text-xs font-extrabold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white rounded-xl"
                   >
                     Create New Resume
                   </Link>

@@ -115,7 +115,7 @@ export function OptimizationDashboard({
           <Button
             type="button"
             onClick={onReviewChanges}
-            className="w-full h-9 text-xs font-bold bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 rounded-xl shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all"
+            className="w-full h-9 text-xs font-bold bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all"
           >
             <ArrowRight className="w-3.5 h-3.5" />
             <span>Review Changes ({pendingCount})</span>

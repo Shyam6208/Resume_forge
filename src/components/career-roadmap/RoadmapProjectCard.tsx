@@ -19,7 +19,7 @@ export function RoadmapProjectCard({
       className={`rounded-2xl p-5 border transition-all duration-200 relative overflow-hidden ${
         isCompleted
           ? "bg-emerald-500/[0.04] border-emerald-500/30 shadow-md"
-          : "bg-gradient-to-br from-card via-card to-white/[0.02] border-white/[0.08] hover:border-cyan-500/30"
+          : "bg-gradient-to-br from-card via-card to-white/[0.02] border-white/[0.08] hover:border-violet-400/35"
       }`}
     >
       {/* Background Accent Pill */}

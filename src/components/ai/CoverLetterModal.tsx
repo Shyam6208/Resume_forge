@@ -147,7 +147,7 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="w-[95vw] max-w-3xl bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+      <DialogContent className="w-[95vw] max-w-3xl bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 p-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
         <DialogHeader>
           <DialogTitle className="text-base font-bold text-white flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
@@ -198,16 +198,16 @@ export function CoverLetterModal({ isOpen, onClose }: CoverLetterModalProps) {
           type="button"
           disabled={isGenerating || !jobTitle.trim() || !companyName.trim() || localJD.trim().length < 30}
           onClick={() => handleGenerate(false)}
-          className="w-full h-10 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50"
+          className="w-full h-10 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-50"
         >
           {isGenerating ? (
             <>
-              <Loader2 className="w-4 h-4 animate-spin text-slate-950" />
+              <Loader2 className="w-4 h-4 animate-spin text-white" />
               <span>Generating Cover Letter...</span>
             </>
           ) : (
             <>
-              <Sparkles className="w-4 h-4 text-slate-950" />
+              <Sparkles className="w-4 h-4 text-white" />
               <span>Generate AI Cover Letter</span>
             </>
           )}

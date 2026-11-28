@@ -90,7 +90,7 @@ export function StatsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.06] hover:border-cyan-500/30 transition-all duration-300 group shadow-lg shadow-black/20"
+                className="p-5 sm:p-6 rounded-2xl bg-card border border-white/[0.06] hover:border-violet-400/35 transition-all duration-300 group shadow-lg shadow-black/20"
               >
                 <div className="flex items-center justify-between mb-3">
                   <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 group-hover:scale-105 transition-transform">

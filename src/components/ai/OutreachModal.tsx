@@ -123,7 +123,7 @@ export function OutreachModal({ isOpen, onClose }: OutreachModalProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[#0B0F17]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-[#05071E]/95 border-white/[0.08] backdrop-blur-2xl text-slate-100 shadow-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white">
             <div className="p-2 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
@@ -179,12 +179,12 @@ export function OutreachModal({ isOpen, onClose }: OutreachModalProps) {
             <Button
               onClick={handleGenerate}
               disabled={isLoading || !targetRole.trim() || !companyName.trim()}
-              className="w-full h-10 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 transition-all active:scale-95 disabled:opacity-50"
+              className="w-full h-10 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 transition-all active:scale-95 disabled:opacity-50"
             >
               {isLoading ? (
-                <><Loader2 className="w-4 h-4 mr-2 animate-spin text-slate-950" /> Generating Messages...</>
+                <><Loader2 className="w-4 h-4 mr-2 animate-spin text-white" /> Generating Messages...</>
               ) : (
-                <><Sparkles className="w-4 h-4 mr-2 text-slate-950" /> Generate All 3 Messages</>
+                <><Sparkles className="w-4 h-4 mr-2 text-white" /> Generate All 3 Messages</>
               )}
             </Button>
           </div>
@@ -201,11 +201,11 @@ export function OutreachModal({ isOpen, onClose }: OutreachModalProps) {
                   onClick={() => setActiveTab(tab.id)}
                   className={`flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg text-xs font-semibold transition-all ${
                     activeTab === tab.id
-                      ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold shadow-sm"
+                      ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-sm"
                       : "text-slate-400 hover:text-white hover:bg-white/[0.04]"
                   }`}
                 >
-                  <span className={activeTab === tab.id ? "text-slate-950" : tab.color}>{tab.icon}</span>
+                  <span className={activeTab === tab.id ? "text-white" : tab.color}>{tab.icon}</span>
                   <span className="hidden sm:inline">{tab.label}</span>
                 </button>
               ))}
@@ -266,12 +266,12 @@ export function OutreachModal({ isOpen, onClose }: OutreachModalProps) {
                     "full"
                   );
                 }}
-                className="flex-1 h-10 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20"
+                className="flex-1 h-10 bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25"
               >
                 {copiedField === "full" ? (
-                  <><Check className="w-4 h-4 mr-1.5 text-slate-950" /> Copied Full Message</>
+                  <><Check className="w-4 h-4 mr-1.5 text-white" /> Copied Full Message</>
                 ) : (
-                  <><Copy className="w-4 h-4 mr-1.5 text-slate-950" /> Copy Full Message</>
+                  <><Copy className="w-4 h-4 mr-1.5 text-white" /> Copy Full Message</>
                 )}
               </Button>
               <Button

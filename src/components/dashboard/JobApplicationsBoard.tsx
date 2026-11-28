@@ -322,7 +322,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
               onClick={() => setViewMode("kanban")}
               className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
                 viewMode === "kanban"
-                  ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm"
+                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -333,7 +333,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
               onClick={() => setViewMode("list")}
               className={`px-3.5 py-1.5 rounded-lg font-bold transition-all ${
                 viewMode === "list"
-                  ? "bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 shadow-sm"
+                  ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -344,9 +344,9 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
           <Button
             type="button"
             onClick={() => openAddModal("applied")}
-            className="h-11 px-4 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20 active:scale-[0.98] flex items-center gap-1.5 border-0"
+            className="h-11 px-4 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 active:scale-[0.98] flex items-center gap-1.5 border-0"
           >
-            <Plus className="w-4 h-4 text-slate-950" />
+            <Plus className="w-4 h-4 text-white" />
             <span>Track Application</span>
           </Button>
         </div>
@@ -461,7 +461,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
                   {colApps.length === 0 && (
                     <div
                       onClick={() => openAddModal(colKey)}
-                      className="border border-dashed border-white/[0.08] rounded-xl p-4 text-center cursor-pointer hover:border-cyan-500/30 hover:bg-cyan-500/[0.02] transition-all flex flex-col items-center justify-center gap-1 text-muted-foreground group"
+                      className="border border-dashed border-white/[0.08] rounded-xl p-4 text-center cursor-pointer hover:border-violet-400/35 hover:bg-cyan-500/[0.02] transition-all flex flex-col items-center justify-center gap-1 text-muted-foreground group"
                     >
                       <Plus className="w-4 h-4 text-muted-foreground group-hover:text-cyan-400 transition-colors" />
                       <span className="text-[11px] group-hover:text-foreground transition-colors">
@@ -705,7 +705,7 @@ export function JobApplicationsBoard({ resumes }: JobApplicationsBoardProps) {
                 <Button
                   type="submit"
                   size="sm"
-                  className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20"
+                  className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25"
                 >
                   {editingApp ? "Save Changes" : "Add Application"}
                 </Button>

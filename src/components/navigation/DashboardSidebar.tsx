@@ -142,7 +142,7 @@ function SidebarNavList({
               variant === "mobile" ? "px-3.5" : "px-3"
             } py-2.5 rounded-xl text-xs font-semibold transition-all group ${
               active
-                ? "bg-gradient-to-r from-cyan-500/15 to-emerald-500/15 border border-cyan-500/30 text-white shadow-xs"
+                ? "bg-gradient-to-r from-cyan-500/15 via-blue-500/15 to-violet-500/15 border border-cyan-500/30 text-white shadow-xs"
                 : "text-muted-foreground hover:text-foreground hover:bg-white/[0.04]"
             }`}
           >
@@ -194,9 +194,9 @@ export function DashboardSidebar({
             {isMobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
           <Link href="/" className="flex items-center gap-2 group">
-            <BrandLogoIcon size={28} className="w-7 h-7 rounded-lg shadow-md shadow-cyan-500/20" />
+            <BrandLogoIcon size={28} className="w-7 h-7 rounded-lg shadow-md shadow-blue-600/25" />
             <span className="font-extrabold text-base tracking-tight text-foreground">
-              Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+              Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
             </span>
           </Link>
         </div>
@@ -223,9 +223,9 @@ export function DashboardSidebar({
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-4 border-b border-white/[0.06]">
             <Link href="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-2">
-              <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-cyan-500/20" />
+              <BrandLogoIcon size={32} className="w-8 h-8 rounded-lg shadow-md shadow-blue-600/25" />
               <span className="font-extrabold text-base tracking-tight text-foreground">
-                Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+                Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
               </span>
             </Link>
             <button
@@ -238,7 +238,7 @@ export function DashboardSidebar({
           </div>
 
           <Link href="/onboarding" onClick={() => setIsMobileOpen(false)}>
-            <button className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 hover:opacity-95 transition-all">
+            <button className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold text-xs shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 hover:opacity-95 transition-all">
               <Plus className="w-4 h-4" />
               <span>Create New Resume</span>
             </button>
@@ -287,15 +287,15 @@ export function DashboardSidebar({
         <div className="space-y-6">
           <div className="flex items-center justify-between pb-2">
             <Link href="/" className="flex items-center gap-2.5 group">
-              <BrandLogoIcon size={32} className="w-8 h-8 rounded-xl shadow-md shadow-cyan-500/20 group-hover:scale-105 transition-transform" />
+              <BrandLogoIcon size={32} className="w-8 h-8 rounded-xl shadow-md shadow-blue-600/25 group-hover:scale-105 transition-transform" />
               <span className="font-black text-lg tracking-tight text-foreground">
-                Resume<span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">Forge</span>
+                Resume<span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">Forge</span>
               </span>
             </Link>
           </div>
 
           <Link href="/onboarding" className="block">
-            <button className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 font-extrabold text-xs shadow-md shadow-cyan-500/20 flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
+            <button className="w-full h-10 px-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-extrabold text-xs shadow-md shadow-blue-600/25 flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
               <Plus className="w-4 h-4 stroke-[3]" />
               <span>Create New Resume</span>
             </button>
@@ -309,7 +309,7 @@ export function DashboardSidebar({
             />
           </Suspense>
 
-          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-emerald-500/5 to-transparent border border-cyan-500/20 space-y-1.5">
+          <div className="p-3.5 rounded-2xl bg-gradient-to-br from-cyan-500/10 via-violet-500/8 to-transparent border border-cyan-500/20 space-y-1.5">
             <div className="flex items-center gap-2 text-cyan-300 text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5" />
               <span>All-in-One Workspace</span>

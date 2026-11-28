@@ -125,8 +125,8 @@ export function AdminReliabilityClient() {
             <p className="text-sm font-bold text-foreground">Unable to check system health.</p>
             <p className="text-xs text-muted-foreground">{errorMessage}</p>
           </div>
-          <Button onClick={handleRefresh} className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20">
-            <RefreshCw className="w-3.5 h-3.5 mr-1.5 text-slate-950" />
+          <Button onClick={handleRefresh} className="h-10 px-5 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25">
+            <RefreshCw className="w-3.5 h-3.5 mr-1.5 text-white" />
             Try Again
           </Button>
         </div>

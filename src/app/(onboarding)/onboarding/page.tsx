@@ -228,10 +228,10 @@ function OnboardingContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0F17] text-slate-100 flex flex-col justify-between p-4 sm:p-8 relative overflow-hidden">
+    <div className="min-h-screen bg-[#05071E] text-slate-100 flex flex-col justify-between p-4 sm:p-8 relative overflow-hidden">
       {/* Background Ambient Glows */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/6 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-b from-cyan-500/10 via-emerald-500/5 to-transparent rounded-full blur-[140px] -z-10" />
+        <div className="absolute top-1/6 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-gradient-to-b from-cyan-500/10 via-violet-500/8 to-transparent rounded-full blur-[140px] -z-10" />
       </div>
 
       {/* Header & Step Indicator */}
@@ -250,7 +250,7 @@ function OnboardingContent() {
         {/* Animated Progress Bar */}
         <div className="w-full h-1.5 bg-slate-900/80 border border-white/[0.04] rounded-full overflow-hidden">
           <motion.div
-            className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full shadow-sm"
+            className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full shadow-sm"
             initial={{ width: "33%" }}
             animate={{ width: step === 1 ? "33%" : step === 2 ? "66%" : "100%" }}
             transition={{ type: "spring", stiffness: 100, damping: 15 }}
@@ -294,7 +294,7 @@ function OnboardingContent() {
                       className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between gap-3 relative group ${
                         isSelected
                           ? "bg-cyan-500/10 border-cyan-500 ring-2 ring-cyan-500/40 shadow-lg shadow-cyan-950/40"
-                          : "bg-slate-900/60 border-white/[0.08] hover:border-cyan-500/30 hover:bg-slate-850/80"
+                          : "bg-slate-900/60 border-white/[0.08] hover:border-violet-400/35 hover:bg-slate-850/80"
                       }`}
                     >
                       {isSelected && (
@@ -331,7 +331,7 @@ function OnboardingContent() {
                   type="button"
                   disabled={!selectedUserType}
                   onClick={() => setStep(2)}
-                  className="h-10 px-6 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50"
+                  className="h-10 px-6 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50"
                 >
                   <span>Next: Target Job</span>
                   <ArrowRight className="w-4 h-4" />
@@ -385,7 +385,7 @@ function OnboardingContent() {
                   type="button"
                   disabled={!targetJob.trim()}
                   onClick={() => setStep(3)}
-                  className="h-10 px-6 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50"
+                  className="h-10 px-6 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-md shadow-blue-600/25 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50"
                 >
                   <span>Next: Choose Template</span>
                   <ArrowRight className="w-4 h-4" />
@@ -422,7 +422,7 @@ function OnboardingContent() {
                   className={`p-5 rounded-2xl border text-left flex flex-col justify-between gap-4 transition-all relative ${
                     startMode === "quick"
                       ? "bg-cyan-500/10 border-cyan-500 ring-2 ring-cyan-500/40 shadow-lg"
-                      : "bg-slate-900/60 border-white/[0.08] hover:border-cyan-500/30"
+                      : "bg-slate-900/60 border-white/[0.08] hover:border-violet-400/35"
                   }`}
                 >
                   <div className="p-3 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20 w-fit">
@@ -448,7 +448,7 @@ function OnboardingContent() {
                   className={`p-5 rounded-2xl border text-left flex flex-col justify-between gap-4 transition-all relative ${
                     startMode === "choose"
                       ? "bg-cyan-500/10 border-cyan-500 ring-2 ring-cyan-500/40 shadow-lg"
-                      : "bg-slate-900/60 border-white/[0.08] hover:border-cyan-500/30"
+                      : "bg-slate-900/60 border-white/[0.08] hover:border-violet-400/35"
                   }`}
                 >
                   <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 w-fit">
@@ -469,7 +469,7 @@ function OnboardingContent() {
                   className={`p-5 rounded-2xl border text-left flex flex-col justify-between gap-4 transition-all relative ${
                     startMode === "fresh"
                       ? "bg-cyan-500/10 border-cyan-500 ring-2 ring-cyan-500/40 shadow-lg"
-                      : "bg-slate-900/60 border-white/[0.08] hover:border-cyan-500/30"
+                      : "bg-slate-900/60 border-white/[0.08] hover:border-violet-400/35"
                   }`}
                 >
                   <div className="p-3 rounded-xl bg-white/[0.05] text-slate-300 border border-white/[0.08] w-fit">
@@ -502,8 +502,8 @@ function OnboardingContent() {
                           onClick={() => setSelectedTemplateId(tmpl.id)}
                           className={`p-3 rounded-xl border text-left transition-all ${
                             isSelected
-                              ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-bold shadow-md shadow-cyan-500/20"
-                              : "bg-slate-900/80 border-white/[0.08] text-slate-300 hover:border-cyan-500/30"
+                              ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold shadow-md shadow-blue-600/25"
+                              : "bg-slate-900/80 border-white/[0.08] text-slate-300 hover:border-violet-400/35"
                           }`}
                         >
                           <span className="text-[10px] font-bold block opacity-75 uppercase">
@@ -535,10 +535,10 @@ function OnboardingContent() {
                   type="button"
                   disabled={isCreating}
                   onClick={handleFinish}
-                  className="h-11 px-8 text-xs bg-gradient-to-r from-cyan-400 to-emerald-400 hover:opacity-90 text-slate-950 font-bold rounded-xl shadow-lg shadow-cyan-500/20 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50"
+                  className="h-11 px-8 text-xs bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:opacity-95 text-white font-bold rounded-xl shadow-lg shadow-blue-600/25 flex items-center gap-2 transition-all active:scale-95 disabled:opacity-50"
                 >
                   <span>Build My Resume Now</span>
-                  <Sparkles className="w-4 h-4 text-slate-950" />
+                  <Sparkles className="w-4 h-4 text-white" />
                 </Button>
               </div>
             </motion.div>
@@ -560,7 +560,7 @@ export default function OnboardingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0B0F17] flex items-center justify-center text-slate-400">
+        <div className="min-h-screen bg-[#05071E] flex items-center justify-center text-slate-400">
           <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
         </div>
       }

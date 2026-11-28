@@ -38,7 +38,7 @@ export function FeaturesSection() {
   return (
     <section id="features" className="py-20 sm:py-24 px-4 sm:px-6 max-w-6xl mx-auto relative">
       {/* Background glow behind Bento */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-gradient-to-r from-blue-600/10 via-cyan-500/8 to-emerald-500/10 blur-[160px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[700px] h-[450px] bg-gradient-to-r from-cyan-500/10 via-blue-600/10 to-violet-500/12 blur-[160px] pointer-events-none -z-10" />
 
       {/* Section Header */}
       <div className="space-y-4 max-w-2xl mb-14">
@@ -48,7 +48,7 @@ export function FeaturesSection() {
         </div>
         <h2 className="text-3xl sm:text-5xl font-black text-foreground tracking-[-0.025em] leading-[1.1]">
           Tools that turn cold applications{" "}
-          <span className="bg-gradient-to-r from-cyan-400 to-emerald-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 bg-clip-text text-transparent">
             into confirmed offers.
           </span>
         </h2>
@@ -67,7 +67,7 @@ export function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45 }}
-          className="md:col-span-8 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-6 group relative overflow-hidden"
+          className="md:col-span-8 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-300 flex flex-col justify-between space-y-6 group relative overflow-hidden"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -97,7 +97,7 @@ export function FeaturesSection() {
                 onClick={() => setTailorState("after")}
                 className={`px-3 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                   tailorState === "after"
-                    ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 font-extrabold shadow-sm"
+                    ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-extrabold shadow-sm"
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
@@ -156,7 +156,7 @@ export function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.08 }}
-          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
+          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
@@ -191,7 +191,7 @@ export function FeaturesSection() {
                     <span className="font-mono text-foreground font-semibold">{item.val}%</span>
                   </div>
                   <div className="h-1.5 w-full bg-white/[0.06] rounded-full overflow-hidden">
-                    <div className="h-full bg-gradient-to-r from-cyan-400 to-emerald-400 rounded-full" style={{ width: `${item.val}%` }} />
+                    <div className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-violet-400 rounded-full" style={{ width: `${item.val}%` }} />
                   </div>
                 </div>
               ))}
@@ -210,7 +210,7 @@ export function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.12 }}
-          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
+          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
@@ -233,13 +233,13 @@ export function FeaturesSection() {
 
             <div className="h-10 flex items-center justify-center gap-1 bg-card rounded-lg px-3">
               <span className="w-1 bg-cyan-400 rounded-full eq-bar-1" />
-              <span className="w-1 bg-teal-400 rounded-full eq-bar-2" />
-              <span className="w-1 bg-emerald-400 rounded-full eq-bar-3" />
+              <span className="w-1 bg-sky-400 rounded-full eq-bar-2" />
+              <span className="w-1 bg-blue-500 rounded-full eq-bar-3" />
+              <span className="w-1 bg-violet-400 rounded-full eq-bar-4" />
+              <span className="w-1 bg-purple-400 rounded-full eq-bar-5" />
+              <span className="w-1 bg-blue-500 rounded-full eq-bar-3" />
+              <span className="w-1 bg-sky-400 rounded-full eq-bar-2" />
               <span className="w-1 bg-cyan-400 rounded-full eq-bar-4" />
-              <span className="w-1 bg-teal-400 rounded-full eq-bar-5" />
-              <span className="w-1 bg-emerald-400 rounded-full eq-bar-3" />
-              <span className="w-1 bg-cyan-400 rounded-full eq-bar-2" />
-              <span className="w-1 bg-teal-400 rounded-full eq-bar-4" />
             </div>
 
             <p className="text-[11px] text-muted-foreground line-clamp-2">
@@ -259,7 +259,7 @@ export function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.16 }}
-          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
+          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
@@ -280,7 +280,7 @@ export function FeaturesSection() {
                   onClick={() => setExportFormat(fmt)}
                   className={`flex-1 py-1 rounded text-[11px] font-bold uppercase transition-all cursor-pointer ${
                     exportFormat === fmt
-                      ? "bg-gradient-to-r from-cyan-500 to-emerald-400 text-slate-950 shadow-sm"
+                      ? "bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white shadow-sm"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
@@ -309,7 +309,7 @@ export function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.2 }}
-          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
+          className="md:col-span-4 p-6 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center gap-3">
             <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
@@ -343,7 +343,7 @@ export function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.24 }}
-          className="md:col-span-7 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
+          className="md:col-span-7 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
@@ -395,7 +395,7 @@ export function FeaturesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.45, delay: 0.28 }}
-          className="md:col-span-5 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-cyan-500/30 transition-all duration-300 flex flex-col justify-between space-y-5 group"
+          className="md:col-span-5 p-6 sm:p-7 rounded-2xl bg-card border border-white/[0.08] hover:border-violet-400/35 transition-all duration-300 flex flex-col justify-between space-y-5 group"
         >
           <div className="space-y-2">
             <div className="flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider">
@@ -417,7 +417,7 @@ export function FeaturesSection() {
             <button
               type="button"
               onClick={handleCopyOutreach}
-              className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-emerald-400 hover:from-cyan-400 hover:to-emerald-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-cyan-500/20 cursor-pointer"
+              className="w-full px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:via-blue-500 hover:to-violet-500 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-blue-600/25 cursor-pointer"
             >
               {copiedOutreach ? (
                 <>
